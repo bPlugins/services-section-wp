@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { __ } from "@wordpress/i18n";
 import { withSelect } from "@wordpress/data";
 import { InspectorControls } from "@wordpress/block-editor";
@@ -17,10 +16,7 @@ import {
   InlineDetailMediaUpload,
   HelpPanel,
 } from "../../../../../../../bpl-tools/Components";
-import {
-  BorderControl,
-  SpaceControl,
-} from "../../../../../../../bpl-tools/Components/Deprecated";
+import { BorderControl } from "../../../../../../../bpl-tools/Components/Deprecated";
 import {
   pxUnit,
   perUnit,
@@ -28,11 +24,10 @@ import {
 } from "../../../../../../../bpl-tools/utils/options";
 
 import { pluginSlug, servicesDocs } from "../../../../../utils/data";
-import { RangeControl } from "@wordpress/components";
 import { updateData } from "../../../../../../../bpl-tools/utils/functions";
-import { BControlPro, AboutProModal } from "../../../../../../../bpl-tools/ProControls";
+import AdvertiseCard from "../../../../../../../bpl-tools/ProControls/AdvertiseCard";
 
-const Settings = ({ attributes, setAttributes, layout, isPremium, siteURL }) => {
+const Settings = ({ attributes, setAttributes, layout, siteURL }) => {
   const {
     background,
     hoverBG,
@@ -61,7 +56,6 @@ const Settings = ({ attributes, setAttributes, layout, isPremium, siteURL }) => 
     iconHovColor = "#000",
     iconBgColor = "#0000",
     iconBgHovColor = "#0000",
-    isOpenInNewTab = false,
     upIcon,
     iconWidth,
     iconBorder,
@@ -92,11 +86,9 @@ const Settings = ({ attributes, setAttributes, layout, isPremium, siteURL }) => 
     linkBGHovColor,
   } = attributes;
 
-  const { width, height, bg, opacity, hovOpacity, border } = circleBefore;
+  const { width, height, bg } = circleBefore;
 
-  const siteLocation = `${siteURL}/wp-admin/edit.php?post_type=services_section&page=ssb_demo_page#pricing`;
-  const [isProModalOpen, setIsProModalOpen] = useState(false);
-  const premiumProps = { isPremium, setIsProModalOpen };
+  const pricingLink = `${siteURL}/wp-admin/edit.php?post_type=services_section&page=ssb_demo_page#/pricing`;
 
   return (
    <>
@@ -227,30 +219,6 @@ const Settings = ({ attributes, setAttributes, layout, isPremium, siteURL }) => 
                   })
                 }
               />
-
-              <BControlPro
-                className="mt10"
-                label={__("Padding:", "services-section")}
-                value={contentBox?.padding}
-                onChange={(val) =>
-                  setAttributes({
-                    contentBox: updateData(contentBox, val, "padding"),
-                  })
-                }
-                Component={SpaceControl}
-                {...premiumProps}
-              />
-              <BControlPro
-                label={__("Border:", "services-section")}
-                value={contentBox?.border}
-                onChange={(val) =>
-                  setAttributes({
-                    contentBox: updateData(contentBox, val, "border"),
-                  })
-                }
-                Component={BorderControl}
-                {...premiumProps}
-              />
             </>
           )}
           {layout === "layout6" && (
@@ -264,23 +232,10 @@ const Settings = ({ attributes, setAttributes, layout, isPremium, siteURL }) => 
                   })
                 }
               />
-
-              <BControlPro
-                className="mt10"
-                label={__("Radius:", "services-section")}
-                labelPosition="left"
-                value={cardData.radius}
-                onChange={(val) =>
-                  setAttributes({
-                    cardData: updateData(cardData, val, "radius"),
-                  })
-                }
-                units={[pxUnit(), perUnit(), emUnit()]}
-                Component={UnitControl}
-                {...premiumProps}
-              />
             </>
           )}
+
+          <AdvertiseCard className="mt20" planLink={pricingLink} />
         </PanelBody>
       )}
 
@@ -363,46 +318,7 @@ const Settings = ({ attributes, setAttributes, layout, isPremium, siteURL }) => 
               })
             }
           />
-          <BControlPro
-            label={__("Border:", "services-section")}
-            value={border}
-            onChange={(val) =>
-              setAttributes({
-                circleBefore: updateData(circleBefore, val, "border"),
-              })
-            }
-            Component={BorderControl}
-            {...premiumProps}
-          />
-          <BControlPro
-            className="mt10"
-            label={__("Opacity:", "services-section")}
-            value={opacity}
-            onChange={(val) =>
-              setAttributes({
-                circleBefore: updateData(circleBefore, val, "opacity"),
-              })
-            }
-            min={0}
-            max={1}
-            step={0.1}
-            Component={RangeControl}
-            {...premiumProps}
-          />
-          <BControlPro
-            label={__("Hover Opacity:", "services-section")}
-            value={hovOpacity}
-            onChange={(val) =>
-              setAttributes({
-                circleBefore: updateData(circleBefore, val, "hovOpacity"),
-              })
-            }
-            min={0}
-            max={1}
-            step={0.1}
-            Component={RangeControl}
-            {...premiumProps}
-          />
+          <AdvertiseCard className="mt20" planLink={pricingLink} />
         </PanelBody>
       )}
 
@@ -416,14 +332,6 @@ const Settings = ({ attributes, setAttributes, layout, isPremium, siteURL }) => 
           <TextControl
             value={link}
             onChange={(val) => setAttributes({ link: val })}
-          />
-          <BControlPro
-            className="mt15"
-            label={__("Open in New Tab?", "services-section")}
-            checked={isOpenInNewTab}
-            onChange={(val) => setAttributes({ isOpenInNewTab: val })}
-            Component={ToggleControl}
-            {...premiumProps}
           />
 
           {"button" === linkIn && (
@@ -450,132 +358,11 @@ const Settings = ({ attributes, setAttributes, layout, isPremium, siteURL }) => 
               />
             </>
           )}
+
+          <AdvertiseCard className="mt20" planLink={pricingLink} />
         </PanelBody>
       )}
     </InspectorControls>
-
-    <AboutProModal
-        isProModalOpen={isProModalOpen}
-        setIsProModalOpen={setIsProModalOpen}
-        link={siteLocation}
-      >
-        <li>
-          <strong>
-            {__("Advanced Layout Variations:", "services-section")}
-          </strong>
-          {__(
-            "Unlock exclusive layouts like Layout 2 to Layout 8 with unique styles and structures.",
-            "services-section"
-          )}
-        </li>
-
-        <li>
-          <strong>
-            {__("Pro-Level Padding & Spacing Controls:", "services-section")}
-          </strong>
-          {__(
-            "Set custom padding and spacing per side with more flexibility using Pro controls.",
-            "services-section"
-          )}
-        </li>
-
-        <li>
-          <strong>
-            {__("Enhanced Border Customization:", "services-section")}
-          </strong>
-          {__(
-            "Access full border controls including individual side styles and advanced radius options.",
-            "services-section"
-          )}
-        </li>
-
-        <li>
-          <strong>
-            {__("Animation Direction Settings:", "services-section")}
-          </strong>
-          {__(
-            "Enable directional animation control for layout-specific designs like Layout 4.",
-            "services-section"
-          )}
-        </li>
-
-        <li>
-          <strong>
-            {__("Border Div Customization (Layout 8):", "services-section")}
-          </strong>
-          {__(
-            "Toggle and style an additional decorative border layer behind items.",
-            "services-section"
-          )}
-        </li>
-
-        <li>
-          <strong>
-            {__("Advanced Shadow Effects:", "services-section")}
-          </strong>
-          {__(
-            "Apply smooth box shadows and hover transitions for more modern aesthetics.",
-            "services-section"
-          )}
-        </li>
-
-        <li>
-          <strong>
-            {__("Flexible Linking Options:", "services-section")}
-          </strong>
-          {__(
-            "Enable links on items and choose where they apply — on button, title, or entire box.",
-            "services-section"
-          )}
-        </li>
-        <li>
-          <strong>
-            {__("Open in New Tab:", "services-section")}
-          </strong>
-          {__(
-            "Choose whether links open in a new browser tab.",
-            "services-section"
-          )}
-        </li>
-        <li>
-          <strong>
-            {__("Opacity:", "services-section")}
-          </strong>
-          {__(
-            "Control the transparency level of the circle background.",
-            "services-section"
-          )}
-        </li>
-        <li>
-          <strong>
-            {__("Hover Opacity:", "services-section")}
-          </strong>
-          {__(
-            "Set the transparency when hovering over the circle.",
-            "services-section"
-          )}
-        </li>
-        <li>
-          <strong>
-            {__("Radius:", "services-section")}
-          </strong>
-          {__(
-            "Control the corner roundness of the box.",
-            "services-section"
-          )}
-        </li>
-        <li>
-          <strong>
-            {__("Border:", "services-section")}
-          </strong>
-          {__(
-            "Customize the border style, width, and color.",
-            "services-section"
-          )}
-        </li>
-
-    </AboutProModal>
-
    </>
   );
 };

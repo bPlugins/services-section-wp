@@ -3,15 +3,13 @@ import { withSelect } from "@wordpress/data";
 import Settings from "./Settings/Settings";
 import Style from "../Common/Style";
 import LayoutSwitch from "./LayoutSwitch";
-import { usePremiumInEditor } from '../../../../../../bpl-tools/hooks';
 
 const Edit = (props) => {
   const { attributes, setAttributes, clientId, layout } = props;
-  const { isPremium } = usePremiumInEditor("ssbUtils", "ssbPremiumChecker");
 
   return (
     <>
-      <Settings {...{attributes,setAttributes,layout,isPremium}} />
+      <Settings {...{attributes,setAttributes,layout}} />
 
       <div {...useBlockProps({className: layout })} >
         <Style {...{attributes, id: `block-${clientId}`, layout}} />

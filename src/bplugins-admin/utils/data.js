@@ -4,18 +4,14 @@ const slug = 'services-section';
 
 
 export const dashboardInfo = (info) => {
-	const { version, isPremium, hasPro, licenseActiveNonce, action, nonce, adminUrl, deleteDataOnUninstall, uninstallNonce } = info;
-
-	const proSuffix = isPremium ? ' Pro' : '';
+	const { version, adminUrl, deleteDataOnUninstall, uninstallNonce } = info;
 
 	return {
-		name: `Services Section${proSuffix}`,
-		displayName: `Services Section Block${proSuffix} - Showcase Service Details in Grid or Columns`,
+		name: 'Services Section',
+		displayName: 'Services Section Block - Showcase Service Details in Grid or Columns',
 		description: 'Use Services Section Block to provide services of your business to clients with customizable settings.',
 		slug,
 		version,
-		isPremium,
-		hasPro,
 		displayOurPlugins: true,
 		media: {
 			logo: `https://ps.w.org/${slug}/assets/icon-128x128.png`,
@@ -36,9 +32,6 @@ export const dashboardInfo = (info) => {
 			plan_id: 30791,
 			public_key: 'pk_e9793d569da544eb6078cf6a751f1',
 		},
-		licenseActiveNonce,
-		action,
-		nonce,
 		adminUrl,
 		deleteDataOnUninstall,
 		uninstallNonce,

@@ -1,22 +1,5 @@
 import { __ } from "@wordpress/i18n";
 
-import { selectableBlocks } from "./blocks";
-
-/**
- * Buttons rendered by the parent selector block (src/blocks/parent/Edit.js).
- *
- * Derived from the block registry so a new block never has to be listed twice.
- * `className` doubles as the build/blocks folder name, which is what the selector
- * matches against SSB_BLOCK_DATA.disabledBlocks and what the per-block button
- * colours in parent/editor.scss key off.
- */
-export const servicesTemplates = selectableBlocks.map(({ name, block, title, icon }) => ({
-  name: title,
-  block,
-  icon,
-  className: name,
-}));
-
 export const layouts = [
   { label: __("Default", "services-section"), value: "default" },
   { label: __("Layout 1", "services-section"), value: "layout1" },

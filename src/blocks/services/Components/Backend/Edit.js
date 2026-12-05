@@ -3,19 +3,17 @@ import { withSelect } from "@wordpress/data";
 import Settings from "./Settings/Settings";
 import Style from "../Common/Style";
 import { prefix } from "../../../../utils/data";
-import { usePremiumInEditor } from '../../../../../../bpl-tools/hooks';
 import ClipBoard from "../../../../components/ClipBoard";
 
 const Edit = (props) => {
   const { attributes, setAttributes, clientId, currentPostId, CPTType } = props;
   const { layout, columns } = attributes;
-  const { isPremium } = usePremiumInEditor("ssbUtils", "ssbPremiumChecker");
 
   const shortcode = `[services_section id=${currentPostId}]`;
 
   return (
     <>
-      <Settings {...{attributes,setAttributes, clientId, isPremium}} />
+      <Settings {...{attributes,setAttributes, clientId}} />
 
       <div {...useBlockProps()}>
         { CPTType === "services_section" && <ClipBoard {...{shortcode}} />}

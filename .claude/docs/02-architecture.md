@@ -1,0 +1,81 @@
+# 02 — Architecture
+
+## Folder tree (excluding node_modules / vendor internals)
+```
+services-section/
+├── plugin.php                 Bootstrap: constants, Freemius lite init (ss_fs), requires, plugin action links
+├── index.php                  "Silence is golden"
+├── package.json / package-lock.json / webpack.config.js / .eslintrc.js / .gitignore (node_modules only)
+├── readme.txt                 WordPress.org readme (changelog lives here)
+├── readme.md, todo.txt        Empty files
+├── bash.exe.stackdump         Stray msys crash dump (junk, committed)
+├── services-section-block.zip Stray 3.3 MB release zip (committed)
+├── includes/
+│   ├── ssbPlugin/plugin.php               SSBPlugin loader → instantiates the 6 classes below
+│   ├── ssbPlugin/inc/Init.php             SSB\Init: registers services + service, block category
+│   ├── ssbPlugin/inc/Enqueue.php          SSB\Enqueue: fontAwesome handle, admin assets
+│   ├── ssbPlugin/inc/ShortCode.php        SSB\Shortcode: CPT services_section + [services_section]
+│   ├── ssbPlugin/inc/AdminMenu.php        SSB\AdminMenu: "Help & Demos" submenu container
+│   ├── ssbPlugin/inc/CustomColumn.php     SSB\CustomColumn: ShortCode column in CPT list
+│   ├── ssbPlugin/inc/RestAPI.php          SSB\RestAPI: uninstall-option AJAX only
+│   ├── admin/Deal.php                     SSB\Deal: Black Friday sale page + helpers
+│   ├── class-services-section-promo-banner.php  SSB_PromoBanner: BFCM admin notice
+│   └── assets/css/font-awesome.min.css + webfonts/  Font Awesome 6.4.2 (brands/regular/solid)
+├── languages/                 .pot, en_US .po/.mo, JSON script translation files
+├── vendor/freemius-lite/      Lite Freemius SDK (the only SDK)
+├── src/
+│   ├── blocks/services/       Parent block (editor bundle entry; also imports ../service)
+│   ├── blocks/service/        Child block (8 layouts)
+│   ├── bplugins-admin/        Admin dashboard React app (dashboard.js) + CPT list helper (post.js)
+│   ├── components/ClipBoard.js(+scss)  Shortcode copier shown in the CPT editor
+│   ├── custom_css/_layout2..8.scss     Service layout SCSS partials (imported in services/style.scss)
+│   └── utils/                 data.js, options.js, themes.js, icons.js, sanitizeURL.js, functions.js
+└── build/                     Compiled output (committed). PHP registers build/blocks/services + build/blocks/service
+```
+
+Removed on 2026-12-05: `includes/utility/functions.php`, `includes/LicenseActivation.php`, `vendor/freemius/`, `src/blocks/index.js`,
+`src/blocks/parent/`, the 8 Pro block folders, `src/utils/blocks.js`, `src/utils/blockIcons.js`, `src/bplugins-admin/utils/blocks.js`,
+`src/bplugins-admin/hooks/`. A full backup of the pre-cleanup plugin was kept outside the repo (session scratchpad tar).
+
+Sibling dependency: `../bpl-tools/` (shared bPlugins component, utility and admin library). See docs/09.
+
+## Boot sequence (PHP)
+1. `plugin.php`
+   - If `ss_fs` already exists (another copy is active, for example the Pro plugin), it calls `ss_fs()->set_basename(true, __FILE__)` and stops (unchanged logic; the lite SDK also has `set_basename`).
+   - Defines `SSB_VERSION` (on `localhost` `time()`, else `'1.4.8'`), `SSB_DIR_URL`, `SSB_DIR_PATH`.
+   - `ss_fs()` always requires `vendor/freemius-lite/start.php` and calls `fs_lite_dynamic_init($ssbConfig)` with `is_premium => false`, then fires `do_action('ss_fs_loaded')`.
+   - Requires `ssbPlugin/plugin.php`, `admin/Deal.php` and `class-services-section-promo-banner.php`.
+   - Adds plugin action links: "Help & Demos", then a BFCM deal link (when `SSB\Deal::isActive()`) or else "Upgrade to Pro" (skipped when `SSB_PromoBanner::is_pro_active()`).
+2. `ssbPlugin/plugin.php` instantiates `SSB\Init`, `AdminMenu`, `Enqueue`, `ShortCode`, `CustomColumn` and `RestAPI`.
+3. On `init`, `Init` registers `build/blocks/services` and `build/blocks/service`, and `Shortcode::onInit()` registers the CPT.
+
+## Editor data flow
+There is no licence or premium data in the editor any more (no `SSB_BLOCK_DATA`, no `ssbUtils` setting, no `ssbPremiumChecker`,
+no `usePremiumInEditor`, no `wp-api` dependency). The inspector is static. The only server value the editor reads is the site URL
+(`select('core').getSite()`), which builds the AdvertiseCard pricing link.
+
+## Render and hydration model
+```
+Editor:  Edit.js renders <Style/> (runtime <style>) + markup components (editable)
+Save:    services → <InnerBlocks.Content/>   (children are serialised in post content)
+         service  → null
+Server:  render.php → <div {wrapper attrs} id="unique" data-attributes='{json}'>…</div>
+Front:   view.js (DOMContentLoaded) → JSON.parse(data-attributes) → createRoot(el).render(<Style/>+markup)
+         → removes data-attributes
+```
+- The service markup (`LayoutSwitch` + `Common/Layouts/*`) is shared between editor and frontend; Title/Desc have separate Backend and Frontend components.
+- CSS values are generated at runtime by `Components/Common/Style.js` and scoped to `#<id>`. Only structural CSS lives in SCSS.
+- Consequence: **frontend content requires JavaScript**. Without JS, service items render empty.
+
+### services/service hydration specifics
+- `services/render.php` outputs the wrapper, an empty `.ssbServicesStyle` div (the React style mount point), and `.ssbServices <layout> columns-*` containing `$content` (the rendered child blocks), passed through `wp_kses_post`.
+- `service/render.php` outputs an empty wrapper with JSON attributes. Its `link` is passed through `esc_url` first.
+- `service/view.js` reads the **parent's** `data-attributes` (`el.parentElement.parentElement`) to get `layout`. `services/view.js` removes that attribute after mounting its styles. This works only because the child view script registers its DOMContentLoaded listener first (see docs/10).
+
+## Places that list layouts or templates (keep in sync)
+- `src/utils/options.js` → `layouts` (all 9 values; labels still say "- Pro" for 2–8, but only shown if the block already uses that layout).
+- `src/blocks/services/.../Settings.js` → `selectableLayouts = ['default','layout1']`.
+- `src/utils/data.js` → `handleLayoutAttributes()` presets (only `default` and `layout1` remain, the only ones selectable).
+- `src/utils/themes.js` → 9 toolbar templates.
+- `src/blocks/service/Components/{Backend,Frontend}/LayoutSwitch.js` + `Common/Layouts/*` + `src/custom_css/_layoutN.scss` (all 8 kept).
+- `src/bplugins-admin/utils/data.js` → `demoInfo` (demo links, still lists Pro block demos as marketing).

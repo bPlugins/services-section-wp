@@ -23,23 +23,9 @@ if ( ! class_exists( 'SSB_PromoBanner' ) ) {
 		 * --------------------------------------------------------- */
 
 		/**
-		 * Check whether Services Section Pro is installed and active
-		 * or a premium license/build is active.
+		 * Check whether the Services Section Pro plugin is installed and active.
 		 */
 		public static function is_pro_active(): bool {
-
-			// Check existing Services Section premium license/trial status.
-			if ( function_exists( 'ssbIsPremium' ) && ssbIsPremium() ) {
-				return true;
-			}
-
-			// Detect Freemius Pro-only build (has full Freemius SDK without freemius-lite).
-			if (
-				defined( 'SSB_HAS_FRMS' ) && SSB_HAS_FRMS &&
-				defined( 'SSB_DIR_PATH' ) && ! file_exists( SSB_DIR_PATH . 'vendor/freemius-lite/start.php' )
-			) {
-				return true;
-			}
 
 			// Check if the Services Section Pro plugin is installed and active.
 			if ( ! function_exists( 'is_plugin_active' ) ) {

@@ -20,7 +20,6 @@ export const themes = () => [
 
                 <!-- wp:services-section/service {"background":{"color":"#0000","type":"solid"},"hoverBG":{"type":"solid","image":{"url":"https://i.imgur.com/i6qCSdM.png"},"overlayColor":"#0000","position":"bottom left","size":"auto","repeat":"no-repeat","color":"#0000"},"icon":{"class":"fa-brands fa-wordpress","fontSize":70,"colorType":"gradient","gradient":"linear-gradient(135deg, #7f246b, #c70d2b)","color":"#000"},"iconHovColor":"#7f246b","iconBorder":{"width":"1px","color":"#777","side":"bottom","radius":"0px"},"titleColor":"#fff","titleHovColor":"#fff","descColor":"#777","descHovColor":"#777","linkIn":"title"} /-->
                 <!-- /wp:services-section/services -->`,
-        isPro: true,
     },
     {
         label: "Layout-2",
@@ -32,7 +31,6 @@ export const themes = () => [
 
                 <!-- wp:services-section/service {"background":{"color":"#191229","type":"solid"},"hoverBG":{"type":"solid","image":{"url":"https://i.imgur.com/i6qCSdM.png"},"overlayColor":"#0000","position":"bottom left","size":"auto","repeat":"no-repeat","color":"#212824"},"icon":{"class":"fa-solid fa-coins","fontSize":70,"colorType":"solid","gradient":"linear-gradient(135deg, #7f246b, #c70d2b)","color":"#ffd800"},"iconHovColor":"#76C410","iconBorder":{"width":"0px","color":"#0000","side":"all","radius":"0px"},"titleColor":"#0000","titleHovColor":"#fff","descColor":"#0000","descHovColor":"#fff","linkIn":"service"} /-->
                 <!-- /wp:services-section/services -->`,
-        isPro: true,
     },
     {
         label: "Layout-3",
@@ -44,7 +42,6 @@ export const themes = () => [
 
                 <!-- wp:services-section/service {"background":{"color":"#F7F2F296","type":"solid"},"hoverBG":{"type":"solid","image":{"url":"https://i.imgur.com/i6qCSdM.png"},"overlayColor":"#0000","position":"bottom left","size":"auto","repeat":"no-repeat","color":"#212824"},"icon":{"class":"fas fa-laptop-code","fontSize":30,"colorType":"solid","gradient":"linear-gradient(135deg, #7f246b, #c70d2b)","color":"#fff"},"iconHovColor":"#ff4500","iconBgColor":"#ff4500","iconBgHovColor":"#ffff","iconBorder":{"width":"0px","color":"#0000","side":"all","radius":"5px"},"titleHovColor":"#fff","descHovColor":"#fff","circleBefore":{"width":"150px","height":"150px","bg":"#ff4500","opacity":0.5,"hovOpacity":1,"border":{"width":"6px","style":"solid","color":"#504f93","radius":"50%"}},"linkIn":"service"} /-->
                 <!-- /wp:services-section/services -->`,
-        isPro: true,
     },
     {
         label: "Layout-4",
@@ -56,7 +53,6 @@ export const themes = () => [
 
                 <!-- wp:services-section/service {"background":{"color":"#ffffff","type":"solid"},"hoverBG":{"type":"solid","image":{"url":"https://i.imgur.com/i6qCSdM.png"},"overlayColor":"#0000","position":"bottom left","size":"auto","repeat":"no-repeat","color":"#0000"},"icon":{"class":"fa-solid fa-cubes","fontSize":40,"colorType":"solid","gradient":"linear-gradient(135deg, #7f246b, #c70d2b)","color":"#ffffff"},"iconHovColor":"#37473A","iconBgColor":"#37473A","iconBgHovColor":"#ffffff","iconBorder":{"width":"0px","color":"#0000","side":"all","radius":"50%"},"titleHovColor":"#ffffff","descHovColor":"#ffffff","linkIn":"service"} /-->
                 <!-- /wp:services-section/services -->`,
-        isPro: true,
     },
     {
         label: "Layout-5",
@@ -68,7 +64,6 @@ export const themes = () => [
 
                 <!-- wp:services-section/service {"background":{"color":"#ffffff","type":"gradient","gradient":"linear-gradient(transparent 65%, #fa5b0f 65%)"},"hoverBG":{"type":"solid","image":{"url":"https://i.imgur.com/i6qCSdM.png"},"overlayColor":"#0000","position":"bottom left","size":"auto","repeat":"no-repeat","color":"#0000"},"icon":{"class":"fa-brands fa-java","fontSize":50,"colorType":"solid","gradient":"linear-gradient(135deg, #7f246b, #c70d2b)","color":"#fff"},"iconHovColor":"#fff","iconBgColor":"#fa5b0f","iconBgHovColor":"#fa5b0f","iconBorder":{"width":"0px","color":"#0000","side":"all","radius":""},"titleColor":"#fff","titleHovColor":"#fff","descColor":"#fff","descHovColor":"#fff","linkIn":"title"} /-->
                 <!-- /wp:services-section/services -->`,
-        isPro: true,
     },
     {
         label: "Layout-6",
@@ -80,7 +75,6 @@ export const themes = () => [
 
                 <!-- wp:services-section/service {"background":{"color":"#249eff","type":"solid","gradient":"linear-gradient(transparent 65%, #fa5b0f 65%)"},"hoverBG":{"type":"solid","image":{"url":"https://i.imgur.com/i6qCSdM.png"},"overlayColor":"#0000","position":"bottom left","size":"auto","repeat":"no-repeat","color":"#249eff"},"icon":{"class":"fa-solid fa-charging-station","fontSize":60,"colorType":"solid","gradient":"linear-gradient(135deg, #7f246b, #c70d2b)","color":"#249eff"},"iconHovColor":"#fff","iconBorder":{"width":"0px","color":"#0000","side":"all","radius":""},"titleColor":"#ffffff","titleHovColor":"#ffffff","descColor":"#f6f6f6","descHovColor":"#f6f6f6","linkIn":"title"} /-->
                 <!-- /wp:services-section/services -->`,
-        isPro: true,
     },
     {
         label: "Layout-7",
@@ -92,7 +86,6 @@ export const themes = () => [
 
                 <!-- wp:services-section/service {"background":{"color":"#9CD6A661","type":"solid","gradient":"linear-gradient(transparent 65%, #fa5b0f 65%)"},"hoverBG":{"type":"solid","image":{"url":"https://i.imgur.com/i6qCSdM.png"},"overlayColor":"#0000","position":"bottom left","size":"auto","repeat":"no-repeat","color":"#b9d1bd61"},"icon":{"class":"fa-brands fa-wordpress","fontSize":50,"colorType":"solid","gradient":"linear-gradient(135deg, #7f246b, #c70d2b)","color":"white"},"iconHovColor":"white","iconBgColor":"#5DBB6DA6","iconBgHovColor":"#7EA384F2","iconBorder":{"width":"0px","color":"#0000","side":"all","radius":"10px"},"titleColor":"#555","titleHovColor":"#555","descColor":"#555","descHovColor":"#555","linkIn":"service"} /-->
                 <!-- /wp:services-section/services -->`,
-        isPro: true,
     },
     {
         label: "Layout-8",
@@ -104,6 +97,5 @@ export const themes = () => [
 
                 <!-- wp:services-section/service {"background":{"color":"#B7C0B473","type":"solid","gradient":"linear-gradient(transparent 65%, #fa5b0f 65%)"},"hoverBG":{"type":"solid","image":{"url":"https://i.imgur.com/i6qCSdM.png"},"overlayColor":"#0000","position":"bottom left","size":"auto","repeat":"no-repeat","color":"#0000"},"icon":{"class":"fa-solid fa-bag-shopping","fontSize":50,"colorType":"solid","gradient":"linear-gradient(135deg, #7f246b, #c70d2b)","color":"#21759b"},"iconHovColor":"white","iconBgColor":"#f0f9ff","iconBgHovColor":"#21759b","iconBorder":{"width":"0px","color":"#0000","side":"all","radius":"50%"},"titleColor":"#23282d","titleHovColor":"#21759b","descColor":"#646970","descHovColor":"#646970","linkIn":"service"} /-->
                 <!-- /wp:services-section/services -->`,
-        isPro: true,
     },
 ]

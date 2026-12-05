@@ -14,26 +14,9 @@ class Enqueue {
      * `fontAwesome` is registered (never enqueued here) so the `services` block can
      * list the handle in its block.json `style` array — WordPress then loads it only
      * on pages where the block is actually present.
-     *
-     * SSB_BLOCK_DATA is the editor data channel, read as window.SSB_BLOCK_DATA in
-     * src/blocks/index.js and the parent selector.
      */
     function ssb_enqueue_block_assets() {
         wp_register_style( 'fontAwesome', SSB_DIR_URL . 'includes/assets/css/font-awesome.min.css', [], '6.4.2' );
-
-        $disabled_blocks = get_option( 'ssbBlocks', [] );
-        if ( ! is_array( $disabled_blocks ) ) {
-            $disabled_blocks = [];
-        }
-
-        wp_localize_script(
-            'wp-blocks',
-            'SSB_BLOCK_DATA',
-            [
-                'disabledBlocks' => $disabled_blocks,
-                'isPremium'      => ssbIsPremium(),
-            ]
-        );
     }
 
     function ssb_admin_enqueue_script( $screen ) {

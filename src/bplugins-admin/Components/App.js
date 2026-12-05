@@ -4,19 +4,14 @@ import Welcome from '../../../../bpl-tools/Admin/Welcome';
 import Demos from '../../../../bpl-tools/Admin/Demos';
 import Pricing from '../../../../bpl-tools/Admin/Pricing';
 import FeatureCompare from '../../../../bpl-tools/Admin/FeatureCompare';
-import Activation from '../../../../bpl-tools/Admin/Activation';
 import OurPlugins from '../../../../bpl-tools/Admin/OurPlugins';
 import Settings from '../../../../bpl-tools/Admin/Settings';
-import Blocks from '../../../../bpl-tools/Admin/Blocks';
 
 import Layout from './Layout';
 import { demoInfo, pricingInfo, welcomeInfo } from '../utils/data';
-import useBlocksSettings from '../hooks/useBlocksSettings';
-import blocks from '../utils/blocks';
 
 const App = (props) => {
-	const { isPremium, hasPro, adminUrl, action, nonce } = props;
-	const { data, internalStatus, saveToBackend } = useBlocksSettings(action, nonce);
+	const { adminUrl } = props;
 
 	return <Router>
 		<Routes>
@@ -25,23 +20,11 @@ const App = (props) => {
 
 				<Route path='welcome' element={<Welcome {...props} {...welcomeInfo(adminUrl)} />} />
 
-				{/* Block toggle management — always visible */}
-				<Route path='blocks' element={<Blocks
-					{...props}
-					pageTitle='All Blocks'
-					allBlocks={blocks}
-					disabledBlocks={data}
-					status={internalStatus}
-					onChange={saveToBackend}
-				/>} />
-
 				<Route path='demos' element={<Demos demoInfo={demoInfo} {...props} />} />
 
-				{!isPremium && <Route path='pricing' element={<Pricing pricingInfo={pricingInfo} options={{}} {...props} />} />}
+				<Route path='pricing' element={<Pricing pricingInfo={pricingInfo} options={{}} {...props} />} />
 
-				{!isPremium && <Route path='feature-comparison' element={<FeatureCompare plans={['free', 'pro']} {...props} />} />}
-
-				{hasPro && <Route path='activation' element={<Activation {...props} />} />}
+				<Route path='feature-comparison' element={<FeatureCompare plans={['free', 'pro']} {...props} />} />
 
 				<Route path='our-plugins' element={<OurPlugins {...props} />} />
 
