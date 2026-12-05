@@ -1,0 +1,50 @@
+&.layout8 {
+  .#{$childPrefix} {
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    padding: 30px;
+    .border {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      transform: scaleX(0.3);
+      transform-origin: 0 0;
+      transition: transform 0.4s ease;
+    }
+    .icon {
+      width: 70px;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      transition: all 0.3s ease;
+    }
+    .title {
+      font-size: 22px;
+      margin: 0 0 15px 0;
+      transition: color 0.3s ease;
+    }
+    .description {
+      font-size: 16px;
+      line-height: 1.6;
+      margin: 0 0 25px 0;
+      flex-grow: 1;
+    }
+
+    &:hover {
+      transform: translateY(-5px);
+      .border {
+        transform: scaleX(1);
+      }
+      .icon {
+        transform: scale(1.1);
+      }
+      
+    }
+  }
+
+}

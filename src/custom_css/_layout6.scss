@@ -1,0 +1,57 @@
+&.layout6 {
+  .#{$childPrefix} {
+    .cardData {
+      position: absolute;
+      inset: 10px;
+      .icon {
+        position: absolute;
+        top: 0;
+        left: 0;
+        border-bottom-right-radius: 50%;
+        height: 140px;
+        width: 140px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        &::before {
+          content: "";
+          position: absolute;
+          bottom: -30px;
+          left: 0;
+          height: 30px;
+          width: 30px;
+          border-top-left-radius: 30px;
+          background: transparent;
+        }
+
+        &::after {
+          content: "";
+          position: absolute;
+          right: -30px;
+          top: 0;
+          height: 30px;
+          width: 30px;
+          border-top-left-radius: 30px;
+          background: transparent;
+        }
+        i {
+          position: absolute;
+          inset: 10px;
+          border-radius: 10px;
+          border-top-left-radius: 50%;
+          border-bottom-right-radius: 50%;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          transition: all 0.5s;
+        }
+      }
+    }
+    .cardContent {
+      position: sticky;
+      margin-top: 140px;
+    }
+   
+}
+}

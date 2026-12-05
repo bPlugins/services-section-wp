@@ -1,0 +1,50 @@
+&.layout3 {
+  .#{$childPrefix} {
+      position: relative;
+      padding: 40px 30px;
+      overflow: hidden;
+      .content {
+        position: relative;
+        z-index: 20;
+        .icon {
+          display: inline-block;
+          margin-bottom: 26px;
+          width: 70px;
+          height: 70px;
+          line-height: 70px;
+          text-align: center;
+          transition: all 0.3s;
+        }
+        .title {
+          margin-bottom: 18px;
+          font-weight: 700;
+          font-size: 23px;
+          transition: color 0.3s;
+        }
+        .description {
+          margin-bottom: 20px;
+          font-size: 14px;
+          transition: color 0.3s;
+        }
+      }
+      .circle-before {
+        position: absolute;
+        top: 0;
+        right: 0px;
+        transform: translate(40%, -40%);
+        z-index: 10;
+        transition: all 0.6s;
+      }
+      &:hover {
+        .circle-before {
+          width: 100% !important;
+          height: 100% !important;
+          transform: none;
+          border: 0 !important;
+          border-radius: 0 !important;
+        }
+      }
+  
+    }
+  
+}

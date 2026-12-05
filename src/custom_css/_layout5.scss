@@ -1,0 +1,36 @@
+&.layout5 {
+  .#{$childPrefix}{
+    padding: 0 15px 15px;
+    border-radius: 0 0 150px 150px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+    &:hover {
+      color: #999;
+      transform: scale(1.05);
+      .icon {
+        transform: rotate(360deg);
+      }
+    }
+    .contentBox {
+      background: #fff;
+      padding: 0 20px 20px;
+      border-radius: 15px 15px 150px 150px;
+      border-top: 15px solid #fa5b0f;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+      .icon {
+        border-radius: 0 0 50px 50px;
+        line-height: 80px;
+        height: 80px;
+        width: 85px;
+        margin: 0 auto 25px;
+        transition: transform 0.5s ease-in-out;
+      }
+      .description {
+        font-size: 14px;
+        margin: 0 0 15px;
+        padding: 5px 20px;
+      }
+    }
+  }
+}
+

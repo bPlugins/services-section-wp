@@ -1,0 +1,52 @@
+&.layout7{
+  .#{$childPrefix}{
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    padding: 40px 20px 140px 20px !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    clip-path: polygon( 50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25% );
+    .icon {
+      padding: 10px !important;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 15px auto !important;
+      i {
+        font-size: 24px;
+      }
+    }
+    .title {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+    .description {
+      font-size: 14px;
+      flex-grow: 1; 
+      padding: 0 10px;
+    }
+    
+    &:hover {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      transform: scale(1.05);
+  
+      .icon {
+        transition: transform 0.5s ease-in-out;
+        transform: rotate(360deg);
+      }
+    }
+  
+    &:not(:hover) {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+  
+      .icon {
+        transform: rotate(0deg);
+        transition: transform 0.5s ease-in-out;
+      }
+    }
+  
+}
+}

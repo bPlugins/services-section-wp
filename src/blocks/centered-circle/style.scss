@@ -1,0 +1,94 @@
+
+
+.wp-block-services-section-centered-circle {
+	box-sizing: border-box;
+
+	* {
+		box-sizing: border-box;
+	}
+	a{
+		outline: none !important;
+	}
+
+	.bpCenteredCircle {
+		// Base typography of the original design. Overridable by the Typography controls.
+		font-family: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+		line-height: 1.6;
+
+		&__grid {
+			display: grid;
+			margin-left: auto;
+			margin-right: auto;
+		}
+
+		&__item {
+			// Flex column so `align-items` can position the fixed-width ring and the
+			// max-width description. Auto margins would beat alignment, so they are
+			// deliberately not used for centring.
+			position: relative;
+			display: flex;
+			flex-direction: column;
+			min-width: 0;
+		}
+
+		&__connector {
+			// Geometry comes from the runtime CSS via calc() on custom properties.
+			// Hidden until the Connector Line option turns it on.
+			display: none;
+			position: absolute;
+			z-index: 0;
+			pointer-events: none;
+		}
+
+		&__ring {
+			// Above the connector, and the containing block for the dashed ring.
+			position: relative;
+			z-index: 1;
+			display: grid;
+			place-items: center;
+			flex: none;
+		}
+
+		&__ringDash {
+			position: absolute;
+			pointer-events: none;
+		}
+
+		&__iconInner {
+			display: grid;
+			place-items: center;
+			flex: none;
+
+			// Only bites when this node is rendered as an <a> (Link → Icon). Inert for
+			// the default <div>, whose only child is an SVG.
+			text-decoration: none;
+
+			svg {
+				display: block;
+
+				// Outline icons declare fill="none" and paint with stroke="currentColor".
+				// Solid icon sets have no fill at all, so give only those a currentColor fill.
+				&:not([fill='none']) {
+					fill: currentColor;
+				}
+			}
+		}
+
+		&__title,
+		&__desc {
+			margin: 0;
+			padding: 0;
+		}
+
+		// The card-level title link. Scoped as a descendant of __title (0,3,0) so it
+		// outranks theme rules like `.entry-content a` (0,2,0), and deliberately NOT
+		// written as a bare `__title a` — that would also strip the styling from an
+		// author's own inline RichText link.
+		&__title {
+			.bpCenteredCircle__titleLink {
+				color: inherit;
+				text-decoration: none;
+			}
+		}
+	}
+}

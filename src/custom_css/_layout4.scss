@@ -1,0 +1,39 @@
+&.layout4 {
+    .#{$childPrefix} {
+      overflow: hidden;
+      padding: 30px;
+      position: relative;
+      z-index: 1;
+      transition: all 0.35s ease-in-out;
+      i {
+        border-radius: 50%;
+        font-size: 40px;
+        height: 80px;
+        line-height: 80px;
+        text-align: center;
+        width: 80px;
+      }
+
+      .title,
+      .description {
+        transition: all 0.35s ease-in-out;
+      }
+
+      &::after {
+        content: "" !important;
+        position: absolute !important;
+        width: 100% !important;
+        height: 100% !important;
+        transition: all 0.35s ease-in-out !important;
+        z-index: -1 !important;
+      }
+
+      &:hover {
+        &::after {
+          left: 0 !important;
+          top: 0 !important;
+        }
+      }
+    }
+  }
+

@@ -1,0 +1,21 @@
+$primaryColor: #4527a4;
+
+.bBlocksInspectorInfo {
+	padding: 6px;
+
+	a {
+		text-decoration: none;
+		font-weight: 700;
+	}
+}
+
+.wp-block-services-section-minimal-features {
+	.selectHelp {
+		color: #616063;
+	}
+
+	// The whole-card link is inert in the editor, so don't imply otherwise.
+	.bpMinimalFeatures__item {
+		cursor: default !important;
+	}
+}

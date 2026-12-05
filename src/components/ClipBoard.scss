@@ -1,0 +1,34 @@
+// Styles for the shared shortcode copier. Previously nested under
+// `.wp-block-services-section-services` in that block's editor.scss; lifted out
+// unchanged so every Services block picks them up.
+.clipBoard {
+	.clipBtnWrapper {
+		text-align: center;
+		margin-bottom: 30px;
+		box-shadow: 0px !important;
+
+		p {
+			font-size: 16px;
+			font-weight: 500;
+		}
+
+		button {
+			border: none;
+			background: rgb(69, 39, 164);
+			color: rgb(255, 255, 255);
+			width: 100%;
+			display: flex;
+			justify-content: center;
+			font-size: 15px;
+			padding: 10px;
+			border-radius: 5px;
+			cursor: pointer;
+			transition: 0.3s;
+
+			&:hover {
+				background: rgb(69, 39, 164);
+				color: rgb(255, 255, 255);
+			}
+		}
+	}
+}
