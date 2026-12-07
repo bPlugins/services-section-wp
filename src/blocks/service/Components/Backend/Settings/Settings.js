@@ -1,5 +1,4 @@
 import { __ } from "@wordpress/i18n";
-import { withSelect } from "@wordpress/data";
 import { InspectorControls } from "@wordpress/block-editor";
 import {
   PanelBody,
@@ -25,9 +24,9 @@ import {
 
 import { pluginSlug, servicesDocs } from "../../../../../utils/data";
 import { updateData } from "../../../../../../../bpl-tools/utils/functions";
-import AdvertiseCard from "../../../../../../../bpl-tools/ProControls/AdvertiseCard";
+import { DEFAULT_HOVER_IMAGE, resolveHoverBG, unresolveHoverBG } from "../../../../../utils/hoverBG";
 
-const Settings = ({ attributes, setAttributes, layout, siteURL }) => {
+const Settings = ({ attributes, setAttributes, layout }) => {
   const {
     background,
     hoverBG,
@@ -88,8 +87,6 @@ const Settings = ({ attributes, setAttributes, layout, siteURL }) => {
 
   const { width, height, bg } = circleBefore;
 
-  const pricingLink = `${siteURL}/wp-admin/edit.php?post_type=services_section&page=ssb_demo_page#/pricing`;
-
   return (
    <>
     <InspectorControls>
@@ -111,11 +108,11 @@ const Settings = ({ attributes, setAttributes, layout, siteURL }) => {
           layout !== "layout5" && (
             <Background
               label={__("Hover Background:", "services-section")}
-              value={hoverBG}
-              onChange={(val) => setAttributes({ hoverBG: val })}
+              value={resolveHoverBG(hoverBG)}
+              onChange={(val) => setAttributes({ hoverBG: unresolveHoverBG(val) })}
               defaults={{
                 type: "image",
-                image: { url: "https://i.imgur.com/i6qCSdM.png" },
+                image: { url: DEFAULT_HOVER_IMAGE },
                 overlayColor: "#0000",
                 position: "bottom left",
                 size: "auto",
@@ -234,8 +231,6 @@ const Settings = ({ attributes, setAttributes, layout, siteURL }) => {
               />
             </>
           )}
-
-          <AdvertiseCard className="mt20" planLink={pricingLink} />
         </PanelBody>
       )}
 
@@ -318,7 +313,6 @@ const Settings = ({ attributes, setAttributes, layout, siteURL }) => {
               })
             }
           />
-          <AdvertiseCard className="mt20" planLink={pricingLink} />
         </PanelBody>
       )}
 
@@ -358,8 +352,6 @@ const Settings = ({ attributes, setAttributes, layout, siteURL }) => {
               />
             </>
           )}
-
-          <AdvertiseCard className="mt20" planLink={pricingLink} />
         </PanelBody>
       )}
     </InspectorControls>
@@ -367,10 +359,4 @@ const Settings = ({ attributes, setAttributes, layout, siteURL }) => {
   );
 };
 
-export default withSelect((select) => {
-  const { getSite } = select("core");
-
-  return {
-    siteURL: getSite()?.url || ""
-  };
-})(Settings);
+export default Settings;

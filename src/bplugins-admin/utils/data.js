@@ -1,10 +1,8 @@
-import { __, sprintf } from '@wordpress/i18n';
-
 const slug = 'services-section';
 
 
 export const dashboardInfo = (info) => {
-	const { version, adminUrl, deleteDataOnUninstall, uninstallNonce } = info;
+	const { version, adminUrl, deleteDataOnUninstall, uninstallNonce, pluginUrl = '' } = info;
 
 	return {
 		name: 'Services Section',
@@ -14,9 +12,11 @@ export const dashboardInfo = (info) => {
 		version,
 		displayOurPlugins: true,
 		media: {
-			logo: `https://ps.w.org/${slug}/assets/icon-128x128.png`,
-			banner: `https://ps.w.org/${slug}/assets/banner-772x250.png`,
-			thumbnail: `https://ps.w.org/services-section/assets/icon.svg?rev=3623350`,
+			// Bundled with the plugin, so the dashboard loads no remote media: logo.png and services-section.svg are the same files
+			// browsers got from ps.w.org/services-section/assets/icon-128x128.png and icon.svg. (The remote "banner" entry was
+			// dropped: no dashboard component displays it.)
+			logo: `${pluginUrl}assets/images/logo.png`,
+			thumbnail: `${pluginUrl}assets/images/services-section.svg`,
 			// proThumbnail: `https://bplugins.com/wp-content/themes/b-technologies/assets/images/products/${slug}-pro.png`,
 			// video: 'https://youtu.be/n3B4SpbDS30',
 			// isYoutube: true
@@ -35,6 +35,7 @@ export const dashboardInfo = (info) => {
 		adminUrl,
 		deleteDataOnUninstall,
 		uninstallNonce,
+		pluginUrl,
 		startButton: {
 			label: 'Start Now',
 			url: 'wp-admin/post-new.php?post_type=services_section'
@@ -196,8 +197,7 @@ export const welcomeInfo = (adminUrl = '') => ({
 			type: 'fix',
 			version: '1.4.4 - 09 April, 26',
 			list: [
-				'<strong>Fix:</strong> Class naming conflict and namespace resolution issue in LicenseActivation.',
-				'<strong>Update:</strong> Freemius SDK to latest version.'
+				'<strong>Fix:</strong> Class naming conflict and namespace resolution issue in LicenseActivation.'
 			],
 		},
 		{
@@ -230,12 +230,12 @@ export const welcomeInfo = (adminUrl = '') => ({
 	changelogsReadMoreLabel: 'View More Changelogs',
 
 	proFeatures: [
-		'Advanced Layout Variations (Layouts 2–8)',
-		'Pro-Level Padding & Spacing Controls',
-		'Enhanced Border Customization (individual sides, radius options)',
+		'8 extra blocks: Centered Circle, Elegant Cards, Feature Spotlight, Glow Cards, Layered Cards, Minimal Features, Ribbon Cards, Vertical Timeline',
+		'Padding & Spacing Controls',
+		'Border Customization (individual sides, radius options)',
 		'Animation Direction Settings (e.g., Layout 4)',
-		'Advanced Shadow Effects with hover transitions',
-		'Flexible Linking Options (button, title, or full box)',
+		'Shadow Effects with hover transitions',
+		'Show/Hide Icon, Title and Description',
 		'Open in New Tab option',
 		'Opacity & Hover Opacity Controls',
 	],
@@ -435,8 +435,8 @@ export const demoInfo = {
 	]
 }
 
-export const pricingInfo = {
-	logo: `https://ps.w.org/${slug}/assets/icon-128x128.png`,
+export const pricingInfo = (pluginUrl = '') => ({
+	logo: `${pluginUrl}assets/images/logo.png`,
 	pluginId: 18628,
 	planId: 30791,
 	licenses: [
@@ -450,53 +450,4 @@ export const pricingInfo = {
 	featured: {
 		selected: 3,
 	}
-}
-
-// Sale page (the "Black Friday" submenu). Dates, discount and coupon come from PHP (SSB\Deal).
-export const dealPageInfo = (info) => {
-	const { version, endTime = 0, discount = 0, upTo = 0, coupon = '', dashboardUrl = '' } = info;
-	const { media, freemius } = dashboardInfo({ version });
-	const utm = 'utm_source=admin&utm_medium=deal-page&utm_campaign=bfcm2026';
-
-	const endDate = new Date(endTime).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
-
-	return {
-		name: 'Services Section',
-		version,
-		media,
-		freemius,
-		deal: {
-			endTime,
-			discount,
-			upTo,
-			coupon,
-			label: __('Black Friday · Cyber Monday', 'services-section'),
-			licenses: [1, 3, null],
-			featured: 'unlimited',
-			cycles: ['lifetime'],
-			hero: {
-				description: __('You are on the free version. Upgrade at our lowest price of the year and unlock Layouts 2–8, advanced shadow and hover effects, and flexible item linking.', 'services-section')
-			},
-			spotlight: {
-				licenses: 1,
-				cycle: 'lifetime',
-				items: [
-					{ title: __('Layouts 2–8 with Pro Styles', 'services-section'), description: __('Seven extra service layouts with premium styling', 'services-section') },
-					{ title: __('Advanced Shadow & Hover Effects', 'services-section'), description: __('Layered shadows with smooth hover transitions', 'services-section') },
-					{ title: __('Flexible Item Linking Options', 'services-section'), description: __('Link the button, the title or the whole box', 'services-section') },
-					{ title: __('Full Border & Radius Control', 'services-section'), description: __('Set each side\'s border and corner radius', 'services-section') },
-					{ title: __('Advanced Padding & Spacing', 'services-section'), description: __('Fine-tune padding and gaps on every element', 'services-section') },
-					{ title: __('Directional Animation Settings', 'services-section'), description: __('Choose which way the card animations play', 'services-section') }
-				]
-			},
-			pricingUrl: `https://bplugins.com/products/${slug}/pricing/?${utm}`,
-			supportUrl: 'https://bplugins.com/support/',
-			dashboardUrl,
-			terms: sprintf(
-				/* translators: %s: Last day of the sale. */
-				__('Sale ends %s. Prices are in USD.', 'services-section'),
-				endDate
-			)
-		}
-	};
-};
+});

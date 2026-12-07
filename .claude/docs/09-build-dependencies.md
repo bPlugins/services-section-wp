@@ -9,7 +9,7 @@
 | `lint:css` / `lint:js` / `format` | wp-scripts equivalents |
 | `i18n-pot` | `wp i18n make-pot . languages/services-section.pot --exclude="src"` then copies it to `services-section-en_US.po` |
 | `i18n-json` / `i18n-mo` / `i18n` | make-json (`--no-purge`), make-mo, all three |
-| `plugin-zip` | `wp-scripts plugin-zip` |
+| `plugin-zip` | `wp-scripts plugin-zip`. Since 2026-12-06 `package.json` has a `files` list (plugin.php, uninstall.php, index.php, readme.txt, assets (since 2026-12-06), build, includes, languages, src, webpack, webpack.config.js, package-lock.json; package.json is always added). Without it, plugin-zip looked for `services-section.php` and the zip had no `plugin.php` (review #7). `.gitignore` keeps `*.map` and `*.zip` out. Tested 2026-12-06 in a scratch copy: 140 files, `plugin.php`, `uninstall.php`, both `render.php`, `includes/`, `src/` present; no `.map`, `node_modules` or `.claude`. The zip is written to the current folder: make it in a copy, not in the plugin folder. |
 | `bundle` | lint → build → i18n → plugin-zip |
 | `packages-update` | wp-scripts packages-update |
 
@@ -21,12 +21,18 @@ The `i18n` scripts need **WP-CLI** on PATH.
 - Entries: `defaultConfig.entry()` (auto-discovers `src/blocks/services|service/block.json` and their `file:` scripts) plus
   `admin-dashboard: ./src/bplugins-admin/dashboard.js` and `admin-post: ./src/bplugins-admin/post.js`.
 - Adds `ESLintPlugin` (lint errors appear during the build).
+- `StripRemoteFontImportPlugin` (`webpack/`): drops the bpl-tools Google Fonts `@import` from emitted CSS (admin fonts are local).
+- Since 2026-12-06 (WordPress.org review):
+  - `webpack.NormalModuleReplacementPlugin` swaps `bpl-tools/Components/CustomCodeEditor/CustomCodeEditor.js` for `webpack/stubs/CustomCodeEditor.js` (`() => null`). The Components barrel exported it, so Ace + its HTML snippets + htmlhint (remote URL strings such as cdnjs html5shiv and apple.com QuickTime) were in `blocks/services/index.js`. SSB never renders the code editor. `index.js` went from 1,125,686 to 219,549 bytes; the asset dependencies are unchanged (review #2).
+  - `StripUnusedCssRulesPlugin` (`webpack/`): removes CSS rules whose selectors **all** contain `.labelPro` (bpl-tools Pro badge, never rendered here). Only the 2 rules in `blocks/services/index.css` go (review #50). Runs after minification.
+  - `StripNoticeHidingRulePlugin` (`webpack/`, 2026-12-06, compliance checklist): removes the bpl-tools rule `.notice, .fs-notice, … { display: none !important }` from `admin-dashboard.css`, so other plugins' admin notices are no longer hidden on the dashboard page. Warns if the rule is not found.
+  - `AssetPhpGuardPlugin` (`webpack/`, 2026-12-06): every generated `*.asset.php` starts with `<?php if ( ! defined( 'ABSPATH' ) ) { exit; } return …` (array unchanged).
 - `optimization: {}` replaces the default optimization object. Check whether minification still happens in production before relying on it.
 - `--webpack-copy-php` copies `render.php` files into `build/`.
 
 ## Build outputs (build/)
 `admin-dashboard.{js,css,asset.php}`, `admin-post.{…}`, `bpl-icons-{bootstrap,fontawesome,lucid}.js` (icon library chunks from bpl-tools),
-`images/save-45|60.*.png` (deal page images), and per block `block.json`, `render.php`, `view.{js,css}`.
+`images/service-hover-bg.*.png`, and per block `block.json`, `render.php`, `view.{js,css}`. (The DealPage images `save-45|60` went on 2026-12-06.)
 `blocks/services/index.{js,css}` is the free editor bundle (services + service).
 
 **State:** rebuilt with `npm run build` (production) on 2026-12-05 after the Pro cleanup. `build/blocks/` contains only `services/` and `service/`
@@ -39,19 +45,19 @@ eslint:recommended + plugin:react/recommended. Globals: wp, jQuery, Swiper, Lott
 ## Dependencies
 - runtime: `react-router-dom` ^7 (dashboard). `immer` ^10 is still listed but **unused** since the Pro blocks were removed (left in package.json to avoid an unrelated lockfile change).
 - dev: `@wordpress/scripts` ^27.9, block-editor ^14, blocks ^13.5, components ^28.5, compose, data, i18n, `eslint-webpack-plugin`,
-  `gulp` + `gulp-freemius-deploy`. There is no gulpfile in the repo, so the Freemius deploy step lives elsewhere or is unused.
+  `gulp` (no gulpfile in the repo). `gulp-freemius-deploy` was removed from package.json/package-lock.json on 2026-12-06.
 - **bpl-tools** (`../bpl-tools`, its own package.json v1.0.1 with deps such as @dnd-kit, dompurify, immer 11, react-ace). It is imported
   by relative path (`../../../../bpl-tools/...`), so it **must sit next to this plugin folder** at build time. Modules used:
   `Components` (Label, Background, Device, Typography, HelpPanel, ColorControl, BplBlockPreview, IconControl, IconLibrary,
   InlineDetailMediaUpload …), `Components/Deprecated` (BorderControl, SpaceControl, ShadowControl), `ProControls/AdvertiseCard`
   (imported directly by file path), `utils/{getCSS,common,options,functions,data}`, `Admin/*` (Welcome, Demos, Pricing,
-  FeatureCompare, OurPlugins, Settings, Header, DealPage + styles). No longer used: BControlPro, SelectControlPro, AboutProModal,
+  FeatureCompare, OurPlugins, Settings, Header + styles; DealPage no longer since 2026-12-06). No longer used: BControlPro, SelectControlPro, AboutProModal,
   usePremiumInEditor, useWPAjax, Admin/Activation, Admin/Blocks.
   bpl-tools is shared with other bPlugins products, so treat changes there as cross-plugin changes.
 
 ## Freemius
-- Only `vendor/freemius-lite` (plugin header `@fs_free_only /vendor/freemius-lite`). `vendor/freemius` (full SDK) was deleted on 2026-12-05,
-  together with the `@fs_premium_only` header line. `ss_fs()` always uses `fs_lite_dynamic_init` with `is_premium => false`.
+- **2026-12-07:** dashboard rebuilt with bpl-tools v2.0.0 (pulled, not edited). The Checkout JS is gone: buy buttons are `checkout.freemius.com` links in a new tab; demo cards open bblockswp.com in a new tab (no iframe). Only `build/admin-dashboard.{js,css,asset.php}` changed; `build/blocks/` is still the 4f63ee3 build. The line below is history.
+- No SDK since 2026-12-06: `vendor/freemius-lite` and the `ss_fs()` init were deleted (`vendor/freemius` went on 2026-12-05). Only the Freemius Checkout JS remains, bundled into `build/admin-dashboard.js` from `bpl-tools/Admin/lib/fs` for the Pricing/Compare/Deal buy buttons.
 
 ## i18n
 - `languages/services-section.pot` (~900 lines), `services-section-en_US.po/.mo`, 11 `services-section-en_US-<md5>.json` script translation files.
@@ -63,6 +69,6 @@ eslint:recommended + plugin:react/recommended. Globals: wp, jQuery, Swiper, Lott
 
 ## Release checklist (inferred)
 1. Bump the version in the `plugin.php` header, the `SSB_VERSION` fallback, and readme `Stable tag`. Add a readme changelog entry.
-2. `npm run bundle` (or `build` + `i18n` + `plugin-zip`).
+2. `npm run bundle` (or `build` + `i18n` + `plugin-zip`). Use this one way for every release (the `files` list decides the zip content; `wp dist-archive .` would use `.distignore` instead). Check that the zip contains `plugin.php`.
 3. Confirm `build/` is a production build.
-4. Deploy through Freemius (this is the free edition only; the Pro plugin ships separately).
+4. Deploy to WordPress.org SVN (free edition only; the Pro plugin ships separately).

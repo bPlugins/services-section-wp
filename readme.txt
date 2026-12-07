@@ -1,13 +1,13 @@
-=== Services Section Block – present your services in clean grids and columns ===
-Contributors: bplugins, abuhayat, freemius, shihabshamim
+=== Services Section - Block ===
+Contributors: bplugins, abuhayat, shihabshamim
 Tags: block, our service, services section, services template, service card
 Tested up to: 7.1
-Stable tag: 1.4.8
+Stable tag: 1.5.0
 Requires PHP: 7.4
 Requires at least: 6.5
 Donate link: https://www.buymeacoffee.com/abuhayat
 License: GPLv3 or later
-License URI: http://www.gnu.org/licenses/gpl-3.0.html
+License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
 Services section block for Gutenberg – build a professional "Our Services" section with icons, templates, layouts, and custom colors. No code needed.
 
@@ -21,36 +21,36 @@ Services section block for Gutenberg – build a professional "Our Services" sec
 
 **Services Section Block** adds a new block to the Block Editor that lets you create a professional-looking services or "OUR SERVICE" section in minutes. It is very effective at presenting your services nicely, with many options to decorate your section using any colors you like.
 
-Pick an icon from the built-in icon library (or upload your own PNG, JPEG, or JPG), start from a ready-made template, and fine-tune typography for titles and descriptions until the section matches your brand.
+Pick an icon from the built-in icon library (or upload your own PNG, JPEG, or JPG), start from a ready-made template, and fine-tune colors and layout until the section matches your brand.
 
 ### Free Features
 
+- **9 Layouts:** Default and Layout 1 to Layout 8, all included and selectable.
+- **9 Built-in Templates:** Start from a ready-made design with one click from the block toolbar.
 - **Icon Library:** Select the icon of your choice from the built-in library, or upload any image in PNG, JPEG, or JPG format as a service icon.
-- **Built-in Templates:** Start from ready-made templates whenever you want to present your services.
-- **Customizable Elements:** Apply custom typography to the title and description.
-- **Color Options:** Decorate your service section using any color you like.
+- **Responsive Columns:** Set the number of columns separately for desktop, tablet and mobile.
+- **Backgrounds:** Section background, item background and hover background.
+- **Links:** Add a link to every service and choose where it applies – the whole item, the title, or the button.
+- **Color Options:** Icon, title, description and link colors, including hover colors.
+- **Layout Options:** Extra options for specific layouts (circle size and color, sliding background, content box and card colors, border accent color).
+- **Shortcode:** Save a services section once and show it anywhere with `[services_section id="123"]`.
 
-### Pro Version – Unlock Advanced Layouts & Styling
+### Services Section Pro (separate plugin)
+
+Everything listed above is free and fully functional. **Services Section Pro** is a separate plugin that adds more:
 
 [**Get Pro Version**](https://bplugins.com/products/services-section/pricing)
 
-- **Advanced Layout Variations:** Unlock exclusive layouts (Layout 2 to Layout 8) with unique styles and structures.
-- **Pro-Level Padding & Spacing Controls:** Set custom padding and spacing per side with more flexibility.
-- **Enhanced Border Customization:** Full border controls including individual side styles and advanced radius options.
-- **Animation Direction Settings:** Directional animation control for layout-specific designs like Layout 4.
-- **Border Div Customization (Layout 8):** Toggle and style an additional decorative border layer behind items.
-- **Advanced Shadow Effects:** Smooth box shadows and hover transitions for modern aesthetics.
-- **Flexible Linking Options:** Enable links on items and choose where they apply – button, title, or entire box.
-- **Open in New Tab:** Choose whether links open in a new browser tab.
-- **Opacity & Hover Opacity:** Control the transparency of the circle background, including on hover.
-- **Radius & Border:** Control corner roundness and customize border style, width, and color.
+- **8 Extra Blocks:** Centered Circle, Elegant Cards, Feature Spotlight, Glow Cards, Layered Cards, Minimal Features, Ribbon Cards and Vertical Timeline.
+- **Advanced Styling Controls:** Spacing, borders, shadows and typography controls for the Services Section block.
+- **Element Controls:** Show or hide the icon, title and description, open links in a new tab, and set the sliding direction of Layout 4.
 
 ### How to Use Services Section Block – Quick Start
 
 1. Install and activate the **Services Section Block** plugin.
-2. In the Gutenberg editor, add the **Services Section** block from the **Widgets** block category.
+2. In the Gutenberg editor, add the **Services Section** block from the **Services Section** block category.
 3. Add your services, choose icons from the library or upload your own images.
-4. Pick a template and adjust colors and typography from the right-side settings sidebar.
+4. Pick a layout or template and adjust columns and colors from the right-side settings sidebar.
 5. Publish – enjoy!
 
 ### Use Cases
@@ -58,7 +58,7 @@ Pick an icon from the built-in icon library (or upload your own PNG, JPEG, or JP
 - **Agencies & Freelancers:** Present design, development, or marketing services in a clean grid.
 - **Local Businesses:** Showcase what you offer with icons and short descriptions.
 - **Corporate Sites:** Build a polished "Our Services" page section with consistent branding.
-- **Landing Pages:** Highlight key offerings with linked service cards (Pro).
+- **Landing Pages:** Highlight key offerings with linked service cards.
 
 Did you like this plugin? Do you have a feature request? [Please share your feedback with us](mailto:support@bplugins.com 'Send feedback')
 
@@ -99,7 +99,7 @@ Did you like this plugin? Do you have a feature request? [Please share your feed
 
 = Is Services Section Block free? =
 
-Yes, Services Section Block is a free Gutenberg block plugin. A Pro version with advanced layouts and styling controls is also available.
+Yes. Services Section Block is free, and every feature included in it works without a license. A separate Pro plugin with extra blocks and styling controls is also available.
 
 = Does it work with any WordPress theme? =
 
@@ -115,7 +115,7 @@ Yes. Several built-in templates are included so you can present your services qu
 
 = Can I add links to service items? =
 
-Yes, in the Pro version you can enable links on items and choose where they apply – on the button, the title, or the entire box – and whether they open in a new tab.
+Yes. Add a link to each service and choose where it applies – the whole item, the title, or the button.
 
 = Can I change block settings? =
 
@@ -124,6 +124,10 @@ Yes, you can change all block settings from the right sidebar of the Gutenberg b
 = How many times can I reuse the block? =
 
 You can use the block an unlimited number of times across posts and pages.
+
+= Does the plugin connect to external services? =
+
+Only in the cases listed in the **External services** section below. Block output on your site does not depend on any external service.
 
 = Where can I get support? =
 
@@ -144,17 +148,65 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 11. Layout 7
 12. Layout 8
 13. ShortCode
-14. Centered Circle
-15. Elegant Cards
-16. Feature Spotlight
-17. Glow Cards
-18. Layered Cards
-19. Minimal Features
-20. Ribbon Cards
-21. Vertical Timeline
+14. Centered Circle (Pro plugin only)
+15. Elegant Cards (Pro plugin only)
+16. Feature Spotlight (Pro plugin only)
+17. Glow Cards (Pro plugin only)
+18. Layered Cards (Pro plugin only)
+19. Minimal Features (Pro plugin only)
+20. Ribbon Cards (Pro plugin only)
+21. Vertical Timeline (Pro plugin only)
 
+
+== Source code and build ==
+
+The compiled JavaScript and CSS in `build/` are made from the human-readable source in the `src/` folder of this plugin, with `@wordpress/scripts` (webpack).
+
+* Plugin source: https://github.com/bPlugins/services-section-wp
+* The shared bPlugins UI library that the source imports, **bpl-tools** (GPL): https://github.com/bPlugins/bpl-tools. In this release the admin dashboard (`build/admin-dashboard.*`) is built with bpl-tools version 2.0.0 (https://github.com/bPlugins/bpl-tools/tree/v2.0.0), and the block files (`build/blocks/`) with bpl-tools commit `4f63ee3` (https://github.com/bPlugins/bpl-tools/commit/4f63ee38fec0034621560829b70966cdf3fb2592).
+
+To build: put the `bpl-tools` folder next to this plugin's folder (both inside `wp-content/plugins`), run `npm install` in both folders, then run `npm run build` in this plugin's folder.
+
+== External services ==
+
+This plugin connects to the following external services. Nothing is sent from the visitor-facing pages of your site, except the Google Fonts case below.
+
+**bPlugins product API (api.bplugins.com)**
+Used to show current prices and plan details on the plugin's admin pages *Help & Demos → Pricing* and *Feature Comparison*.
+When an administrator opens one of these pages, the browser requests the public product data of this plugin (plugin ID 18628). No personal data is sent. Like any browser request, it reveals the administrator's IP address, browser user agent and, through the browser's Referer/Origin headers, your site's address.
+Provided by bPlugins: [Terms of Service](https://bplugins.com/terms-of-service/), [Privacy Policy](https://bplugins.com/privacy-policy/).
+
+**Freemius Checkout (checkout.freemius.com)**
+The buy buttons on the Pricing and Feature Comparison pages are links that open the Freemius hosted checkout page in a new browser tab, to complete a purchase of the Pro plugin. No Freemius script is included in the plugin, and nothing is sent before an administrator clicks a buy button. The data entered in the checkout is sent to Freemius.
+[Freemius Terms](https://freemius.com/terms/), [Freemius Privacy Policy](https://freemius.com/privacy/).
+
+**Google Fonts (fonts.googleapis.com)**
+Only for blocks whose saved typography uses a Google font family (a setting that earlier versions or the Pro plugin could save). The visitor's browser then loads that font from Google, which reveals the visitor's IP address and browser user agent to Google. Blocks without such a setting load no font from Google.
+[Google Fonts Terms](https://developers.google.com/fonts/terms), [Google Privacy Policy](https://policies.google.com/privacy).
+
+**bBlocks demo site (bblockswp.com)**
+Each card on the *Help & Demos → Demos* admin page is a link that opens a live demo on bblockswp.com in a new browser tab. The dashboard itself never loads the demo site (no frame), so nothing is sent to bblockswp.com unless an administrator clicks a demo card. After the click the browser opens the demo page like any other website, which reveals the administrator's IP address and browser user agent; the link uses `rel="noopener noreferrer"`, so your site's address is not sent as the referrer.
+[bPlugins Terms of Service](https://bplugins.com/terms-of-service/), [bPlugins Privacy Policy](https://bplugins.com/privacy-policy/).
+
+**WordPress.org (ps.w.org, api.wordpress.org)**
+The *Our Plugins* admin page lists bPlugins plugins from the WordPress.org plugins API and shows their icons from the WordPress.org plugin directory. This plugin's own icon on the admin pages is bundled with the plugin. Like any browser request, these requests reveal the administrator's IP address, browser user agent and, through the browser's Referer header, your site's address.
+[WordPress.org Privacy Policy](https://wordpress.org/about/privacy/).
+
+== Credits ==
+
+* Font Awesome Free 6.4.2 icons and fonts (bundled) – Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT – https://fontawesome.com/license/free
+* Lato and Roboto fonts used by the admin dashboard (bundled) – SIL Open Font License 1.1 – https://openfontlicense.org
 
 == Changelog ==
+
+= 1.5.0 - 05 December, 26 =
+* **Changed:** The plugin now contains only free code. All 9 layouts are selectable, and no feature is locked or checks a license.
+* **Removed:** Pro blocks, license activation and premium checks (Pro features ship in the separate Services Section Pro plugin).
+* **Improved:** The default hover background image and the admin dashboard fonts are now bundled with the plugin instead of loaded from external hosts.
+* **Improved:** Blocks updated to Block API version 3 for the iframe editor.
+* **Improved:** Demos in the admin dashboard open on the demo site in a new tab instead of inside the dashboard, and buy buttons open the Freemius hosted checkout in a new tab (no checkout script is bundled anymore).
+* **Improved:** Direct access protection for all PHP files, an uninstall routine for the "delete data on uninstall" setting, and coding standards fixes.
+* **Docs:** Added the External services section.
 
 = 1.4.8 - 02 December, 26 =
 * **New:** Added a Black Friday deal page with live sale prices; the promotional banner and plugin action link now open it.
@@ -171,7 +223,6 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 = 1.4.4 - 09 April, 26 =
 * **Fixed:** Class naming conflict and namespace resolution issue in LicenseActivation.
-* **Updated:** Freemius SDK to latest version.
 
 = 1.4.3 - 28 Feb, 26 =
 * Update brand new dashboard with license activation support

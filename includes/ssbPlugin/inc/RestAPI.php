@@ -2,6 +2,8 @@
 
 namespace SSB;
 
+if ( ! defined( 'ABSPATH' ) ) { exit; }
+
 class RestAPI {
     function __construct() {
         add_action('wp_ajax_ssbSaveUninstallOption', [$this, 'ssbSaveUninstallOption']);

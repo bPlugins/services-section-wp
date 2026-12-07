@@ -5,6 +5,20 @@
 	"author": "Wasek Bellah",
 	"license": "ISC",
 	"main": "build/services/index.js",
+	"files": [
+		"plugin.php",
+		"uninstall.php",
+		"index.php",
+		"readme.txt",
+		"assets",
+		"build",
+		"includes",
+		"languages",
+		"src",
+		"webpack",
+		"webpack.config.js",
+		"package-lock.json"
+	],
 	"scripts": {
 		"packages-update": "wp-scripts packages-update",
 		"lint": "eslint src",
@@ -33,7 +47,6 @@
 		"@wordpress/i18n": "^5.5.0",
 		"@wordpress/scripts": "^27.9.0",
 		"eslint-webpack-plugin": "^4.2.0",
-		"gulp": "^5.0.0",
-		"gulp-freemius-deploy": "^1.0.11"
+		"gulp": "^5.0.0"
 	}
 }

@@ -2,6 +2,8 @@
 
 namespace SSB;
 
+if ( ! defined( 'ABSPATH' ) ) { exit; }
+
 class CustomColumn {
     function __construct() {
         add_filter('manage_services_section_posts_columns', [$this, 'ssb_ManageColumns'], 10);
@@ -10,16 +12,16 @@ class CustomColumn {
 
     function ssb_ManageColumns($defaults){
         unset($defaults['date']);
-        $defaults['shortcode'] = 'ShortCode';
-        $defaults['date'] = 'Date';
+        $defaults['shortcode'] = __( 'ShortCode', 'services-section' );
+        $defaults['date'] = __( 'Date', 'services-section' );
         return $defaults;
     }
 
     function ssb_ManageCustomColumns($column_name, $post_ID){
         if ($column_name == 'shortcode') {
             echo '<div class="bPlAdminShortcode" id="bPlAdminShortcode-' . esc_attr($post_ID) . '">
-                    <input value="[services_section id=' . esc_attr($post_ID) . ']" onclick="copyBPlAdminShortcode(\'' . esc_attr($post_ID) . '\')" readonly>
-                    <span class="tooltip">Copy To Clipboard</span>
+                    <input value="[services_section id=' . esc_attr($post_ID) . ']" data-ssb-shortcode-id="' . esc_attr($post_ID) . '" readonly>
+                    <span class="tooltip">' . esc_html__( 'Copy To Clipboard', 'services-section' ) . '</span>
                   </div>';
         }
     }

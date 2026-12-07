@@ -72,7 +72,7 @@ remain (the layout2–8 cases were removed because those values can no longer be
 | Attribute | Default | Panel / condition |
 |---|---|---|
 | background `{color:'#0000'}` | Service Settings → Background |
-| hoverBG (image `https://i.imgur.com/i6qCSdM.png`, bottom left, no-repeat) | Hover Background (hidden for layout3/4/5) |
+| hoverBG (image token `ssb-default-hover-bg` → bundled `build/images/service-hover-bg.*.png`; old content saved with the Imgur URL is matched by the file name `/i6qCSdM.png`; bottom left, no-repeat) | Hover Background (hidden for layout3/4/5) |
 | afterBackground `{color:'#37473A'}` | After Background (layout4 only), the sliding `::after` |
 | animationDirection `left` | no control (was in the parent panel) |
 | contentBox (bg #6A3434, padding, top border 15px #fa5b0f) | Content Box Settings (layout5): Background only; padding/border no control |

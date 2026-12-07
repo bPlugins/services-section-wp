@@ -1,5 +1,5 @@
 {
-  "apiVersion": 2,
+  "apiVersion": 3,
   "name": "services-section/services",
   "title": "Services Section",
   "description": "Display your business services in a clean, responsive, and customizable section.",
@@ -158,7 +158,7 @@
   },
   "editorScript": "file:./index.js",
   "editorStyle": "file:./index.css",
-  "style": ["file:./view.css", "fontAwesome"],
+  "style": ["file:./view.css", "ssb-font-awesome"],
   "render": "file:./render.php",
   "viewScript": "file:./view.js"
 }

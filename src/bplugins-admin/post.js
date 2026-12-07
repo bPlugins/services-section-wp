@@ -1,13 +1,30 @@
+import { __ } from '@wordpress/i18n';
+
 import './post.scss';
 
-window.copyBPlAdminShortcode = id => {
-	var input = document.querySelector('#bPlAdminShortcode-' + id + ' input');
-	var tooltip = document.querySelector('#bPlAdminShortcode-' + id + ' .tooltip');
+const copyShortcode = id => {
+	const input = document.querySelector('#bPlAdminShortcode-' + id + ' input');
+	const tooltip = document.querySelector('#bPlAdminShortcode-' + id + ' .tooltip');
+	if (!input || !tooltip) {
+		return;
+	}
+
 	input.select();
 	input.setSelectionRange(0, 30);
 	document.execCommand('copy');
-	tooltip.innerHTML = wp.i18n.__('Copied Successfully!', 'advanced-post-block');
+	tooltip.textContent = __('Copied Successfully!', 'services-section');
 	setTimeout(() => {
-		tooltip.innerHTML = wp.i18n.__('Copy To Clipboard', 'advanced-post-block');
+		tooltip.textContent = __('Copy To Clipboard', 'services-section');
 	}, 1500);
-}
+};
+
+// Kept for backward compatibility with markup that calls it directly.
+window.copyBPlAdminShortcode = copyShortcode;
+
+// ShortCode column in the Services Section posts list (SSB\CustomColumn).
+document.addEventListener('click', e => {
+	const input = e.target.closest?.('.bPlAdminShortcode input[data-ssb-shortcode-id]');
+	if (input) {
+		copyShortcode(input.dataset.ssbShortcodeId);
+	}
+});

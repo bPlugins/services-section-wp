@@ -1,0 +1,12 @@
+# Files and folders excluded from the release package.
+# src/, package.json and webpack.config.js stay in the package so the compiled build/ can be reproduced.
+/.git
+/.github
+/.claude
+/node_modules
+.distignore
+.gitignore
+.eslintrc.js
+*.zip
+*.map
+*.stackdump

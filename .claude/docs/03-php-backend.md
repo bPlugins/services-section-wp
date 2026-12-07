@@ -3,7 +3,7 @@
 ## Constants (plugin.php)
 | Constant | Value |
 |---|---|
-| `SSB_VERSION` | `time()` when `$_SERVER['HTTP_HOST'] === 'localhost'`, else `'1.4.8'` |
+| `SSB_VERSION` | `time()` when `$_SERVER['HTTP_HOST'] === 'localhost'`, else `'1.5.0'` (HTTP_HOST sanitized) |
 | `SSB_DIR_URL` | `plugin_dir_url(__FILE__)` |
 | `SSB_DIR_PATH` | `plugin_dir_path(__FILE__)` |
 
@@ -12,11 +12,11 @@
 ## Global functions
 | Function | File | Purpose |
 |---|---|---|
-| `ss_fs()` | plugin.php | Freemius singleton. Always requires `vendor/freemius-lite/start.php` and calls `fs_lite_dynamic_init()`. Config: id 18628, slug `services-section`, premium_slug `services-section-pro`, **`is_premium => false`**, trial 7 days (`is_require_payment` true), menu slug `edit.php?post_type=services_section`, first-path `…&page=ssb_demo_page#/welcome`, support false. In lite, `can_use_premium_code()` returns `lc->isPipe ?? false` (false on this free plugin). |
-| `ssbPluginActionLinks($links,$file)` | plugin.php | Adds `bfcm-deal` (if `Deal::isActive()`), else `ssb-go-pro` "Upgrade to Pro" unless `SSB_PromoBanner::is_pro_active()`. |
+| `ssbPluginActionLinks($links,$file)` | plugin.php | Adds `ssb-go-pro` "Upgrade to Pro" (`…/pricing/?utm_source=admin&utm_medium=plugins`). The `bfcm-deal` branch and the `utm_campaign=bfcm2026` parameter were removed on 2026-12-06. |
+| (closure on `plugin_action_links_…`) | plugin.php | "Help & Demos" link. Since 2026-12-06 the URL goes through `esc_url()` and the text through `esc_html__( 'Help & Demos', 'services-section' )` (translatable; displays the same). |
 
-Removed: `ssbIsPremium()` and the plugin-editor restriction (`includes/utility/functions.php` deleted). The plugin header has only
-`@fs_free_only /vendor/freemius-lite` (the `@fs_premium_only` line was removed).
+Removed: `ssbIsPremium()` and the plugin-editor restriction (`includes/utility/functions.php` deleted). The plugin header has
+no `@fs_*` deploy tags (both removed; `@fs_free_only` and the `ss_fs()` Freemius-lite init went on 2026-12-06).
 
 ## Classes
 
@@ -29,16 +29,17 @@ Removed: `ssbIsPremium()` and the plugin-editor restriction (`includes/utility/f
 
 ### `SSB\Enqueue` (inc/Enqueue.php)
 - `enqueue_block_assets`: registers the style `fontAwesome` → `includes/assets/css/font-awesome.min.css` (v6.4.2), loaded where `services/block.json` `style` lists it. (`SSB_BLOCK_DATA` localisation removed.)
-- `admin_enqueue_scripts($screen)`: when `$typenow === 'services_section'`, it enqueues fontAwesome, `build/blocks/services/view.css`, `build/admin-post.js|css`. On `services_section_page_ssb_demo_page` or `services_section_page_services-section-deal` it also enqueues `build/admin-dashboard.js|css` (deps react, react-dom, wp-util; the `.asset.php` is not used).
+- `admin_enqueue_scripts($screen)`: when `$typenow === 'services_section'`, it enqueues fontAwesome, `build/blocks/services/view.css`, `build/admin-post.js|css`. On `services_section_page_ssb_demo_page` it also enqueues `build/admin-dashboard.js|css` (deps react, react-dom, wp-util; the `.asset.php` is not used).
 
 ### `SSB\Shortcode` (inc/ShortCode.php), see docs/06
-- `init` → registers the CPT `services_section` with template `[['services-section/services']]` (always), `template_lock => 'all'`.
+- `init` → registers the CPT `services_section` with template `[['services-section/services']]` (always). No `template_lock` since 2026-12-06 (review #48).
+- `displayContent()`: a CPT post renders all its top-level blocks; another post renders its first block only when that is `services-section/services` (review #38). Details in docs/06.
 - `add_shortcode('services_section', 'ssb_shortcode')`.
 - `use_block_editor_for_post` (priority 999) forces Gutenberg for this CPT.
 
 ### `SSB\AdminMenu` (inc/AdminMenu.php)
 - Submenu under `edit.php?post_type=services_section`: "Help & Demos" (orange), cap `manage_options`, slug `ssb_demo_page`.
-- Renders `<div id="ssbCurrentBplDashboard" data-info='{json}'>` with: `version`, `adminUrl`, `deleteDataOnUninstall`, `uninstallNonce` (`ssb_save_uninstall_option`).
+- Renders `<div id="ssbCurrentBplDashboard" data-info='{json}'>` with: `version`, `adminUrl`, `pluginUrl` (`SSB_DIR_URL`, since 2026-12-06, for the bundled dashboard images), `deleteDataOnUninstall`, `uninstallNonce` (`ssb_save_uninstall_option`).
 
 ### `SSB\CustomColumn` (inc/CustomColumn.php)
 - Adds a `shortcode` column before Date in the CPT list: readonly input `[services_section id=N]`, `onclick="copyBPlAdminShortcode('N')"` (defined in `src/bplugins-admin/post.js`).
@@ -50,24 +51,14 @@ Removed: `ssbIsPremium()` and the plugin-editor restriction (`includes/utility/f
 
 Removed: `ssbGetBlocks`, `ssbPremiumChecker` (+ nopriv) and the `ssbUtils` REST setting.
 
-### `SSB\Deal` (admin/Deal.php), unchanged
-Constants: `SLUG='services-section-deal'`, `PARENT='edit.php?post_type=services_section'`, `END='2026-12-07 23:59:59 UTC'`,
-`DISCOUNT=45`, `UP_TO=0`, `COUPON='BFCM2026'`.
-Static helpers: `endTime()`, `isActive()` (not ended and `!ss_fs()->can_use_premium_code()`, which is always false with lite), `isUpTo()`, `offText()`, `url()`.
-`admin_menu` (priority 20) adds the "Black Friday · 45% OFF" submenu. `renderPage()` prints `<div id="ssbDeal" data-info>` with
-version, endTime (ms), discount, upTo, coupon, dashboardUrl. The page is rendered by `bpl-tools/Admin/DealPage`.
-
-### `SSB_PromoBanner` (class-services-section-promo-banner.php)
-- Hooks: `admin_notices` → `render()`, `admin_head` → inline CSS, `admin_footer` → inline JS.
-- `should_skip()`: skips when the deal is inactive, when the screen is not a plugin screen, or on the deal page itself.
-- `is_pro_active()`: true only if `services-section-pro/plugin.php` is active (single site or network). The former `ssbIsPremium()` and `SSB_HAS_FRMS` checks were removed.
-- Dismissal is per browser (localStorage `ssb_promo_banner_dismissed_permanent`).
+### Deal page and promo banner — removed 2026-12-06
+`includes/admin/Deal.php` (`SSB\Deal`, submenu `services-section-deal`) and `includes/class-services-section-promo-banner.php` (`SSB_PromoBanner`, including `is_pro_active()`) were deleted, with the `#ssbDeal` mount and `dealPageInfo`. The localStorage key `ssb_promo_banner_dismissed_permanent` may remain in browsers; nothing reads it.
 
 ## Options (wp_options)
 | Option | Type | Written by | Read by |
 |---|---|---|---|
-| `ssbDeleteDataOnUninstall` | bool | `ssbSaveUninstallOption` AJAX | AdminMenu (dashboard prop) only. **Nothing deletes data on uninstall.** See docs/10 |
-| Freemius lite options | — | Freemius lite SDK | — |
+| `ssbDeleteDataOnUninstall` | bool | `ssbSaveUninstallOption` AJAX | AdminMenu (dashboard prop) and `uninstall.php` (deletes CPT posts and `ssbDeleteDataOnUninstall`/`ssbBlocks`/`ssbUtils` when on and Pro is not installed). Since 2026-12-06 uninstall has no SDK code: no event, no `services-section-opt_in`/… options, no `fs_lite_accounts` edit |
+| old Freemius-lite options (`services-section-opt_in`, `-info-check`, `-marketing-allowed`, `-redirect`, `fs_lite_accounts`) | — | removed SDK | nothing (left in existing databases untouched) |
 
 Orphaned (no longer read or written, left in the DB of existing sites, harmless): `ssbBlocks`, `ssbUtils`.
 
@@ -75,3 +66,6 @@ Orphaned (no longer read or written, left in the DB of existing sites, harmless)
 - `services/render.php` uses `extract($attributes)` and echoes `$columns[...]`/`$layout` through `esc_attr`. `$content` goes through `wp_kses_post`.
 - `service/render.php` sanitises `link` with `esc_url` before JSON-encoding it.
 - No nopriv AJAX endpoints remain.
+- Block CSS (built in JS by both `Components/Common/Style.js`) uses `src/utils/cssSafe.js` since 2026-12-06 (review #37): a copy of the attributes without control characters and `{ } < > ;` (URL keys keep `{ } ;`). Saved attributes are not changed. See docs/08.
+- `uninstall.php` checks for the Pro plugin with `file_exists( dirname( __DIR__ ) . '/services-section-pro/plugin.php' )` (was `WP_PLUGIN_DIR . …`, review #14; same folder).
+- Plugin header has `Requires at least: 6.5` and `Requires PHP: 7.4` (same as the readme) since 2026-12-06 (review #16/#39).

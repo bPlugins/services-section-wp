@@ -8,8 +8,11 @@ import {
 } from "../../../../../../bpl-tools/utils/getCSS";
 
 import { prefix, childPrefix } from "../../../../utils/data";
+import { cssSafeAttributes } from "../../../../utils/cssSafe";
 
-const Style = ({ attributes, id, isBackend = false }) => {
+const Style = ({ attributes: savedAttributes, id, isBackend = false }) => {
+  // Values go into CSS text: drop characters that could end the rule (see utils/cssSafe.js).
+  const attributes = cssSafeAttributes(savedAttributes);
   const {
     columnGap,
     rowGap,

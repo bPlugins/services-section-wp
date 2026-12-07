@@ -3,12 +3,16 @@ import { escapeHTML } from "../../../../../../bpl-tools/utils/common";
 import { getBackgroundCSS, getBorderCSS, getIconCSS, getSpaceCSS } from "../../../../../../bpl-tools/utils/getCSS";
 
 import { childPrefix } from "../../../../utils/data";
+import { resolveHoverBG } from "../../../../utils/hoverBG";
+import { cssSafeAttributes } from "../../../../utils/cssSafe";
 
-const Style = ({ attributes, id, layout }) => {
+const Style = ({ attributes: savedAttributes, id, layout }) => {
+	// Values go into CSS text: drop characters that could end the rule (see utils/cssSafe.js).
+	const attributes = cssSafeAttributes(savedAttributes);
 
 	const {
 		background,
-		hoverBG,
+		hoverBG: savedHoverBG,
 		afterBackground = { color: "#37473A" },
 		contentBox = {
 			bg: "#6A3434",
@@ -57,6 +61,9 @@ const Style = ({ attributes, id, layout }) => {
 		linkBGColor,
 		linkBGHovColor,
 	} = attributes;
+
+	// The default hover image is bundled with the plugin (see utils/hoverBG.js).
+	const hoverBG = resolveHoverBG(savedHoverBG);
 
 	const { width, height, bg, opacity, hovOpacity, border } = circleBefore;
 

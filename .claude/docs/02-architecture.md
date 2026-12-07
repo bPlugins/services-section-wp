@@ -3,8 +3,9 @@
 ## Folder tree (excluding node_modules / vendor internals)
 ```
 services-section/
-├── plugin.php                 Bootstrap: constants, Freemius lite init (ss_fs), requires, plugin action links
-├── index.php                  "Silence is golden"
+├── plugin.php                 Bootstrap: Pro guard, constants, requires, plugin action links
+├── index.php                  "Silence is golden" (ABSPATH guard since 2026-12-06)
+├── assets/images/             logo.png + services-section.svg: dashboard logo/thumbnail, bundled 2026-12-06 (were loaded from ps.w.org)
 ├── package.json / package-lock.json / webpack.config.js / .eslintrc.js / .gitignore (node_modules only)
 ├── readme.txt                 WordPress.org readme (changelog lives here)
 ├── readme.md, todo.txt        Empty files
@@ -18,16 +19,13 @@ services-section/
 │   ├── ssbPlugin/inc/AdminMenu.php        SSB\AdminMenu: "Help & Demos" submenu container
 │   ├── ssbPlugin/inc/CustomColumn.php     SSB\CustomColumn: ShortCode column in CPT list
 │   ├── ssbPlugin/inc/RestAPI.php          SSB\RestAPI: uninstall-option AJAX only
-│   ├── admin/Deal.php                     SSB\Deal: Black Friday sale page + helpers
-│   ├── class-services-section-promo-banner.php  SSB_PromoBanner: BFCM admin notice
 │   └── assets/css/font-awesome.min.css + webfonts/  Font Awesome 6.4.2 (brands/regular/solid)
 ├── languages/                 .pot, en_US .po/.mo, JSON script translation files
-├── vendor/freemius-lite/      Lite Freemius SDK (the only SDK)
 ├── src/
 │   ├── blocks/services/       Parent block (editor bundle entry; also imports ../service)
 │   ├── blocks/service/        Child block (8 layouts)
 │   ├── bplugins-admin/        Admin dashboard React app (dashboard.js) + CPT list helper (post.js)
-│   ├── components/ClipBoard.js(+scss)  Shortcode copier shown in the CPT editor
+│   ├── components/ClipBoardCopy.js + ClipBoard.scss  Shortcode copier shown in the CPT editor
 │   ├── custom_css/_layout2..8.scss     Service layout SCSS partials (imported in services/style.scss)
 │   └── utils/                 data.js, options.js, themes.js, icons.js, sanitizeURL.js, functions.js
 └── build/                     Compiled output (committed). PHP registers build/blocks/services + build/blocks/service
@@ -41,11 +39,10 @@ Sibling dependency: `../bpl-tools/` (shared bPlugins component, utility and admi
 
 ## Boot sequence (PHP)
 1. `plugin.php`
-   - If `ss_fs` already exists (another copy is active, for example the Pro plugin), it calls `ss_fs()->set_basename(true, __FILE__)` and stops (unchanged logic; the lite SDK also has `set_basename`).
-   - Defines `SSB_VERSION` (on `localhost` `time()`, else `'1.4.8'`), `SSB_DIR_URL`, `SSB_DIR_PATH`.
-   - `ss_fs()` always requires `vendor/freemius-lite/start.php` and calls `fs_lite_dynamic_init($ssbConfig)` with `is_premium => false`, then fires `do_action('ss_fs_loaded')`.
-   - Requires `ssbPlugin/plugin.php`, `admin/Deal.php` and `class-services-section-promo-banner.php`.
-   - Adds plugin action links: "Help & Demos", then a BFCM deal link (when `SSB\Deal::isActive()`) or else "Upgrade to Pro" (skipped when `SSB_PromoBanner::is_pro_active()`).
+   - Pro guard (2026-12-06, replaces `ss_fs()->set_basename`): if `services-section-pro/plugin.php` is in `active_plugins` (or network `active_sitewide_plugins`), nothing else loads.
+   - Defines `SSB_VERSION` (on `localhost` `time()`, else `'1.5.0'`; HTTP_HOST is sanitized), `SSB_DIR_URL`, `SSB_DIR_PATH`.
+   - Requires `ssbPlugin/plugin.php` (the Deal and promo-banner requires were removed on 2026-12-06).
+   - Adds plugin action links: "Help & Demos", then "Upgrade to Pro" (always; the BFCM deal branch and the `SSB_PromoBanner::is_pro_active()` check went on 2026-12-06. The free code never loads while Pro is active, so that check was always false).
 2. `ssbPlugin/plugin.php` instantiates `SSB\Init`, `AdminMenu`, `Enqueue`, `ShortCode`, `CustomColumn` and `RestAPI`.
 3. On `init`, `Init` registers `build/blocks/services` and `build/blocks/service`, and `Shortcode::onInit()` registers the CPT.
 
@@ -59,7 +56,7 @@ no `usePremiumInEditor`, no `wp-api` dependency). The inspector is static. The o
 Editor:  Edit.js renders <Style/> (runtime <style>) + markup components (editable)
 Save:    services → <InnerBlocks.Content/>   (children are serialised in post content)
          service  → null
-Server:  render.php → <div {wrapper attrs} id="unique" data-attributes='{json}'>…</div>
+Server:  render.php → <div {wrapper attrs, echoed through wp_kses_data} id="unique" data-attributes='{json}'>…</div>
 Front:   view.js (DOMContentLoaded) → JSON.parse(data-attributes) → createRoot(el).render(<Style/>+markup)
          → removes data-attributes
 ```

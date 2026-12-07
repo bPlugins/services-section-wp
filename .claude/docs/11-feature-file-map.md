@@ -2,8 +2,8 @@
 
 | Feature / question | Where |
 |---|---|
-| Plugin bootstrap, constants, Freemius lite init | `plugin.php` |
-| Is the Pro plugin active? (banner / Upgrade link) | `includes/class-services-section-promo-banner.php` → `SSB_PromoBanner::is_pro_active()` |
+| Plugin bootstrap, Pro guard, constants | `plugin.php` |
+| Is the Pro plugin active? | `plugin.php` Pro guard (free code does not load) |
 | Block registration (services + service) | `includes/ssbPlugin/inc/Init.php` → `ssb_register_blocks()` |
 | Block category "Services Section" | `Init.php` → `registerBlockCategory()` |
 | Font Awesome loading | `includes/ssbPlugin/inc/Enqueue.php` (`fontAwesome` handle) + `services/block.json` style |
@@ -14,12 +14,10 @@
 | Uninstall toggle AJAX | `inc/RestAPI.php` → `ssbSaveUninstallOption()` |
 | "Help & Demos" page container + data-info | `inc/AdminMenu.php` |
 | Dashboard React app and routes | `src/bplugins-admin/dashboard.js`, `Components/App.js`, `Components/Layout.js` |
-| Dashboard texts, demos, pricing, deal copy | `src/bplugins-admin/utils/data.js` |
-| Black Friday page and constants | `includes/admin/Deal.php`; UI `bpl-tools/Admin/DealPage` |
-| BFCM admin banner | `includes/class-services-section-promo-banner.php` |
+| Dashboard texts, demos, pricing | `src/bplugins-admin/utils/data.js` |
 | Plugin row action links | `plugin.php` |
 | Pro upsell card in the inspector | `bpl-tools/ProControls/AdvertiseCard` (used in both Settings.js files) |
-| Shortcode copy box in the editor | `src/components/ClipBoard.js` |
+| Shortcode copy box in the editor | `src/components/ClipBoardCopy.js` |
 | Services grid: attributes | `src/blocks/services/block.json` |
 | Services grid: inspector | `src/blocks/services/Components/Backend/Settings/Settings.js` |
 | Selectable layouts in the select | same file → `selectableLayouts` |
@@ -34,10 +32,11 @@
 | Service item: layout markup | `src/blocks/service/Components/Common/Layouts/*` + `Backend|Frontend/LayoutSwitch.js` |
 | Service icon / link / title / desc | `service/Components/Common/Single/Icon.js`, `Common/ServiceLink/ServiceLink.js`, `Backend|Frontend/Single/*` |
 | Service runtime CSS | `src/blocks/service/Components/Common/Style.js` |
+| CSS-safe copy of attributes (both Style.js) | `src/utils/cssSafe.js` |
 | Service frontend hydration | `src/blocks/service/view.js`, `render.php` |
 | Layout 2–8 static CSS | `src/custom_css/_layoutN.scss` (imported by `services/style.scss`) |
 | URL sanitising | `src/utils/sanitizeURL.js` |
-| Build config | `webpack.config.js`, `package.json`, `.eslintrc.js` |
+| Build config | `webpack.config.js`, `package.json` (`files` = zip content), `.eslintrc.js`, `webpack/StripRemoteFontImportPlugin.js`, `webpack/StripUnusedCssRulesPlugin.js`, `webpack/StripNoticeHidingRulePlugin.js`, `webpack/AssetPhpGuardPlugin.js`, `webpack/stubs/CustomCodeEditor.js` |
 | Translations | `languages/` |
 | WordPress.org readme and changelog | `readme.txt` |
 | Removed Pro code (where it went) | docs/05, CHANGELOG 2026-12-05 entry |

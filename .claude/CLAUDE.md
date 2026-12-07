@@ -1,7 +1,7 @@
 # Services Section Block — Claude working rules
 
 This folder is the **long-term development memory** for the `services-section` plugin
-(WordPress.org slug `services-section`, Freemius ID 18628, version 1.4.8 at time of writing).
+(WordPress.org slug `services-section`, Freemius product ID 18628 (used only by the Pricing/Feature Comparison checkout), version 1.5.0 since the 2026-12-05 review fixes).
 
 ## Before any task
 1. Read [README.md](README.md) (index) and the `docs/*.md` file(s) relevant to the task.
@@ -20,6 +20,9 @@ This folder is the **long-term development memory** for the `services-section` p
 - **Free-only codebase since 2026-12-05.** Blocks: `services` + `service` (child). No Pro blocks, no selector, no licence checks, no `ssbIsPremium()`, no block toggles. Do not re-add Pro code; upsell with bpl-tools `AdvertiseCard` (`#/pricing` link).
 - Never remove attributes from block.json or values from Style.js / layout components: old posts and the 9 toolbar templates rely on them (layouts 2–8 included).
 - All blocks are dynamic: `render.php` prints an empty wrapper with `data-attributes` JSON, and `view.js` hydrates it with React on the frontend.
-- Text domain: `services-section`. PHP namespace: `SSB`. Constants: `SSB_VERSION`, `SSB_DIR_URL`, `SSB_DIR_PATH`. Freemius: lite SDK only.
+- Text domain: `services-section`. PHP namespace: `SSB`. Constants: `SSB_VERSION`, `SSB_DIR_URL`, `SSB_DIR_PATH`. No Freemius SDK (Freemius-lite removed 2026-12-06); the Pricing/Feature Comparison buy buttons are hosted-checkout links (new tab) from bpl-tools v2.0.0; the dashboard (`build/admin-dashboard.*`) is built with bpl-tools v2.0.0, the blocks with 4f63ee3 (2026-12-07). No Deal page or promo banner (removed 2026-12-06). Never edit bpl-tools for plugin-only tasks.
 - When the request is exploration or documentation only, do not edit source code.
+- **WordPress.org review fixes (1.5.0):** all 9 layouts are free and selectable; the default hover image is the token `ssb-default-hover-bg` (`src/utils/hoverBG.js`, old content saved with the Imgur URL is recognised by the file name `/i6qCSdM.png` and maps to the bundled image; do not put the Imgur URL back in the code); admin fonts are local; apiVersion 3; `uninstall.php` exists. See [SERVICES-SECTION-WORDPRESS-REVIEW-FIX-REPORT.md](SERVICES-SECTION-WORDPRESS-REVIEW-FIX-REPORT.md).
+- **Review-sheet fixes (2026-12-06):** both Style.js use `src/utils/cssSafe.js` (keep it when adding CSS values); webpack stubs the bpl-tools CustomCodeEditor and strips `.labelPro` rules; CPT has no template lock and the shortcode renders CPT posts fully, other posts only when their first block is `services-section/services`; `package.json` `files` decides the zip. See WPORG-SHEET-ISSUES-PLAN.md section 6.
+- Release builds: `npm run build` only. `npm start` writes a dev build (maps, no minify). A watcher started before the 1.5.0 webpack change also brings back the Google @import, so restart it.
 - The Pro removal followed [docs/12-free-edition-reference-atb.md](docs/12-free-edition-reference-atb.md); its last section records the decisions and the Playwright verification method (reuse it for regression checks).

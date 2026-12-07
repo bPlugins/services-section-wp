@@ -1,16 +1,15 @@
-# 07 — Admin dashboard, Deal page, promo banner
+# 07 — Admin dashboard
 
 ## Entry and mounting (src/bplugins-admin/dashboard.js → build/admin-dashboard.js)
-Enqueued only on `services_section_page_ssb_demo_page` and `services_section_page_services-section-deal` (SSB\Enqueue).
+Enqueued only on `services_section_page_ssb_demo_page` (SSB\Enqueue).
 `mount(id, render)` reads `data-info` JSON from the container, renders with `createRoot`, then removes the attribute. It skips a missing container.
 - `#ssbCurrentBplDashboard` → `<App {...dashboardInfo(info)} />`
-- `#ssbDeal` → `<DealPage {...dealPageInfo(info)} />` (bpl-tools/Admin/DealPage)
 
 ## App routes (Components/App.js, react-router HashRouter)
 | Route | Component (bpl-tools/Admin/*) |
 |---|---|
 | `/`, `/welcome` | Welcome (+ `welcomeInfo(adminUrl)`) |
-| `/demos` | Demos (`demoInfo`) |
+| `/demos` | Demos (`demoInfo`); since 2026-12-07 each card is a new-tab link to bblockswp.com, no iframe |
 | `/pricing` | Pricing (`pricingInfo`) |
 | `/feature-comparison` | FeatureCompare (plans free/pro) |
 | `/our-plugins` | OurPlugins (not in the nav) |
@@ -23,9 +22,9 @@ Removed on 2026-12-05: the Blocks route (enable/disable grid, `utils/blocks.js`,
 and the Activation route (licence key UI, `LicenseActivation.php`). The free plugin has only 2 blocks, which belong together, so there is nothing to toggle.
 
 ## Data (src/bplugins-admin/utils/data.js)
-- `dashboardInfo(info)` destructures `{ version, adminUrl, deleteDataOnUninstall, uninstallNonce }`. name `'Services Section'`,
+- `dashboardInfo(info)` destructures `{ version, adminUrl, deleteDataOnUninstall, uninstallNonce, pluginUrl }` (`pluginUrl` = `SSB_DIR_URL`, added 2026-12-06). `media.logo` = `${pluginUrl}assets/images/logo.png`, `media.thumbnail` = `${pluginUrl}assets/images/services-section.svg` (bundled copies of exactly what Chromium received from ps.w.org: icon-128x128.png is the 2021 "Our Services" 256×256 PNG, 19,087 bytes (curl gets a newer file from the CDN, so do not re-download it with curl), and icon.svg rev 3623350; the unused remote `banner` was dropped). name `'Services Section'`,
   displayName `'Services Section Block - Showcase Service Details in Grid or Columns'` (no " Pro" suffix), slug, media, links, freemius config, uninstall props.
-- `welcomeInfo(adminUrl)`, `demoInfo` (demo cards, still listing Pro block demos as marketing), `pricingInfo`, `dealPageInfo(info)`.
+- `welcomeInfo(adminUrl)`, `demoInfo` (demo cards, still listing Pro block demos as marketing), `pricingInfo(pluginUrl)` (a function since 2026-12-06; its `logo` is the bundled `assets/images/logo.png`; `App.js` passes `pluginUrl`).
 - The release-notes text inside data.js still mentions LicenseActivation (history, left as is).
 
 ## CPT list helper (src/bplugins-admin/post.js → build/admin-post.js)
@@ -36,5 +35,4 @@ bpl-tools `Admin/Settings`: the "delete data on uninstall" toggle opens a confir
 `ssbSaveUninstallOption`. Verified working after the cleanup (on, persists after reload, off again).
 
 ## Deal page and promo banner
-See docs/03 (`SSB\Deal`, `SSB_PromoBanner`). Both turn off automatically after **2026-12-07 23:59:59 UTC**. The banner and the
-"Upgrade to Pro" link hide when the Pro plugin is active. To run a future sale, edit the constants in `includes/admin/Deal.php` and the copy in `dealPageInfo` and the banner.
+Removed on 2026-12-06 (see docs/03 and CHANGELOG).

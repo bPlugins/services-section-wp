@@ -9,11 +9,11 @@
 |---|---|
 | Plugin name | Services Section - Block |
 | Folder | `services-section/` (main file `plugin.php`) |
-| Version | 1.4.8 (`plugin.php` header, `SSB_VERSION`, readme Stable tag) |
+| Version | 1.5.0 (`plugin.php` header, `SSB_VERSION`, readme Stable tag) |
 | Author | bPlugins (package.json author: Wasek Bellah) |
 | Text domain | `services-section` |
 | Requires | WP 6.5+, PHP 7.4+; tested up to 7.1 |
-| Licensing | Freemius **lite** SDK only: plugin id `18628`, premium slug `services-section-pro`, `is_premium => false`, trial config unchanged |
+| Licensing | None. Freemius-lite SDK removed 2026-12-06. The Pricing/Feature Comparison buy buttons open the Freemius Checkout for product `18628` (ids in `src/bplugins-admin/utils/data.js`) |
 | Docs URL | https://bblockswp.com/docs/services-section-block |
 | Product URL | https://bplugins.com/products/services-section/ |
 
@@ -52,6 +52,4 @@ so any value already saved (for example by a former Pro user, or a template) kee
 3. **Admin menu "Services Section"** (CPT `services_section`, dashicons-portfolio):
    - All posts list with a **ShortCode** column (click to copy).
    - **Help & Demos** (`ssb_demo_page`): React dashboard with Welcome, Demos, Pricing, Feature Comparison and Settings (plus hidden Our Plugins).
-   - **Black Friday** submenu (`services-section-deal`) while the sale runs (until 2026-12-07 23:59:59 UTC).
-4. **Plugins screen:** "Help & Demos" action link, plus either a BFCM deal link or "Upgrade to Pro" (hidden when the Pro plugin is active).
-5. **Admin notice:** BFCM promo banner on Services Section screens only. It can be dismissed per browser through localStorage.
+4. **Plugins screen:** "Help & Demos" and "Upgrade to Pro" action links.

@@ -2,6 +2,8 @@
 
 namespace SSB;
 
+if ( ! defined( 'ABSPATH' ) ) { exit; }
+
 class Init {
     function __construct() {
         add_action( 'init', [ $this, 'onInit' ] );

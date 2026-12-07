@@ -7,6 +7,13 @@
 2. **Runtime CSS**: `Components/Common/Style.js` renders a `<style>` element (editor and frontend) with values from attributes,
    scoped to `#<wrapper id>`. bpl-tools helpers: `getBackgroundCSS`, `getBorderCSS`, `getBorderBoxCSS`, `getBoxCSS`, `getSpaceCSS`,
    `getShadowCSS`, `getMultiShadowCSS`, `getTypoCSS` (which also emits Google Font `@import` links), `getIconCSS`, `isValidCSS`.
+   Since 2026-12-06 both Style.js files first run the attributes through `cssSafeAttributes()` (`src/utils/cssSafe.js`): a deep copy
+   where every string loses control characters and `{ } < > ;` (keys named `url` keep `{ } ;`; they are written inside a quoted
+   `url('…')` by bpl-tools). This stops a saved value such as `red;}body{…}` from leaving the block's rule (WordPress.org review #37).
+   All 160 attribute objects in the UI baseline (10,258 strings) and the block.json defaults pass through unchanged, so existing
+   blocks get byte-identical CSS (checked on pages 121 and 241). `getShadowCSS()` output is not wrapped in `sanitizeCSSValue()`
+   (the plan's optional step): its inputs are already clean, and that helper trims the trailing space, which would change the CSS bytes.
+   Unused bpl-tools `.labelPro` rules are removed from `blocks/services/index.css` at build time (docs/09).
 
 ## Blocks
 | File | Content |
@@ -19,7 +26,6 @@
 ## Admin and editor helpers
 - `components/ClipBoard.scss`: the shortcode copier.
 - `bplugins-admin/dashboard.scss` imports bpl-tools Admin styles. `post.scss` styles the CPT list column.
-- The promo banner CSS is inline PHP (`SSB_PromoBanner::enqueue_styles`).
 
 ## Naming
 - `ssbServices` (parent inner), `ssbService` (child root), `.bgLayer`, `.icon`, `.title`, `.description`, `.link`, `.serviceLink`, `.content`, `.contentBox`, `.cardData`, `.cardContent`, `.circle-before`, `.border`.

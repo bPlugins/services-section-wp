@@ -3,7 +3,7 @@ import { withSelect } from "@wordpress/data";
 import Settings from "./Settings/Settings";
 import Style from "../Common/Style";
 import { prefix } from "../../../../utils/data";
-import ClipBoard from "../../../../components/ClipBoard";
+import ClipBoard from "../../../../components/ClipBoardCopy";
 
 const Edit = (props) => {
   const { attributes, setAttributes, clientId, currentPostId, CPTType } = props;

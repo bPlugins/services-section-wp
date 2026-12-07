@@ -2,6 +2,110 @@
 
 Newest first. Each entry: date, what changed, files touched, docs updated.
 
+## 2026-12-07: Re-test follow-up (PARTIAL / not-testable items closed)
+- **Request:** fix every remaining item of the external re-test report (`SSB-retest-report.md`) without changing old users' content, style, behaviour or UI.
+- **Readme:** bblockswp.com entry now links bPlugins Terms of Service as well as the Privacy Policy. No code or build change.
+- **Clean-install tests** (fresh WordPress, `WP_DEBUG` on, UI activation/delete, old page 121 content incl. the legacy Imgur hover URL): WP 6.5.15 + PHP 7.4.33, WP 7.1.5 + PHP 7.4.33, WP 7.1.5 + PHP 8.3.37 → all clean; no request to imgur.
+- **Release prepared (not committed):** `D:/Local/close-plugins/release/services-section-1.5.0.zip` and SVN working copy `D:/Local/close-plugins/release/svn/services-section` (trunk mirrored, `tags/1.5.0` staged; SVN's latest tag was 1.4.8).
+
+## 2026-12-07: High-risk audit issue fixed (demo iframe)
+- **Request:** fix only the high-risk issues of `wporg-audit-reports/SSB-services-section-WPORG-AUDIT.md` (demo iframe loading bblockswp.com + captcha.mysitearea.com) without changing old users' content, style, behaviour or UI; pull bpl-tools, do not edit it. Version stays 1.5.0 (not released yet); its readme changelog got one more line.
+- **bpl-tools:** not edited. `git pull` fast-forward 4f63ee3 → d50071e (v2.0.0), which already contains the fix: demo cards are new-tab links (no iframe, so bblockswp.com and captcha.mysitearea.com are never loaded inside wp-admin) and buy buttons are `checkout.freemius.com` hosted-checkout links in a new tab (no Freemius Checkout JS).
+- **Build:** release build to scratch; only the dashboard bundle copied into `build/` (`admin-dashboard.{js,css,asset.php}`). Every block editor/frontend file in `build/` is byte-identical to the pre-task snapshot (still built with 4f63ee3), so old posts, fonts and CSS do not change. No `.map` files.
+- **Readme:** Source Code (dashboard v2.0.0 / blocks 4f63ee3), Freemius and bblockswp service texts (new tab, no frame, no script), Freemius credit line removed, 1.5.0 changelog line.
+- **Verification:** Playwright demo/checkout test: 0 iframes, 0 requests to bblockswp/mysitearea/freemius on load, every card `target=_blank rel=noopener noreferrer`, click opens a new tab and the dashboard stays put, 3 checkout links, no Freemius script, 0 console errors. PHP lint clean. Plugin Check (staged package): no errors. UI baseline compare: see docs/13 note of this date.
+- **Docs updated:** CLAUDE.md, docs/07, 09.
+
+## 2026-12-06: WordPress.org compliance checklist (Google Doc) fixes
+- **Request:** check against the team's compliance checklist doc, fix what applies without changing style, functionality or old users. Report: [COMPLIANCE-CHECKLIST-REPORT.md](COMPLIANCE-CHECKLIST-REPORT.md).
+- **Changed:** new `webpack/StripNoticeHidingRulePlugin.js` + `webpack/AssetPhpGuardPlugin.js` (registered in `webpack.config.js`); new `assets/images/logo.png` + `services-section.svg` (bundled dashboard logo/thumbnail, the bytes browsers got from ps.w.org); `includes/ssbPlugin/inc/AdminMenu.php` (`pluginUrl` in data-info); `src/bplugins-admin/utils/data.js` (local media, `pricingInfo(pluginUrl)`) + `Components/App.js`; `index.php` (ABSPATH guard); `plugin.php` (License `GPLv3 or later`); `readme.txt` (https license URI, WordPress.org service text); `package.json` (`files` + assets). Build: `admin-dashboard.{js,css,asset.php}`, guard line in 4 other `*.asset.php`.
+- **Verified:** Plugin Check no errors; frontend identical; UI baseline only Plugin Check's link + known intended diffs; screenshots identical except known noise.
+- **Docs updated:** docs/02, 03, 07, 09, 11.
+
+## 2026-12-06: Plugin Check (PCP 2.2.0) issues fixed
+- **Request:** check the plugin with Plugin Check, fix the issues, re-test, report; no other code change. Report: [PLUGIN-CHECK-REPORT.md](PLUGIN-CHECK-REPORT.md).
+- **Code:** both `render.php` (src + build) echo `wp_kses_data( get_block_wrapper_attributes() )` (output identical). `src/components/ClipBoard.js` → `ClipBoardCopy.js` (Plugin Check took the name for the clipboard.js library); import in `services/Components/Backend/Edit.js` updated; release build byte-identical, so no build file changed.
+- **Readme:** name line now `=== Services Section - Block ===` (matches the plugin header). **Packaging:** `.distignore` adds `.eslintrc.js`.
+- **Result:** release package and runtime checks: no errors. Frontend HTML of 121/241 byte-identical; UI baseline: only Plugin Check's own plugins-row link (+1 px row height) besides the known intended diffs.
+- **Docs updated:** docs/02, 06, 11, PLUGIN-CHECK-REPORT.md (new).
+
+## 2026-12-06: WordPress.org review-sheet fixes (no style, behaviour or old-user change)
+- **Request:** implement `WPORG-SHEET-ISSUES-PLAN.md` (Q1–Q8 decided by the user) without changing style, functionality or old users' content; no version bump, commit or upload.
+- **Fixed:** #2, #3, #7, #8 (readme), #14, #16, #18, #20 (PHP), #37, #38, #39, #48, #50 (CSS). **Deferred:** #20 JS (Q5), #24 (Q4), #46 (release), #40 (needs a clean site). Status per issue in the plan, section 6.
+- **Files:** `plugin.php`, `uninstall.php`, `includes/ssbPlugin/inc/ShortCode.php`, `readme.txt`, `package.json` (`files`), `webpack.config.js`, new `webpack/StripUnusedCssRulesPlugin.js`, new `webpack/stubs/CustomCodeEditor.js`, new `src/utils/cssSafe.js`, `src/blocks/{services,service}/Components/Common/Style.js`.
+- **Build:** release build to scratch; `build/` restored from the pre-fix backup (the `npm start` watcher had written a dev build), then only `blocks/services/index.{js,css,asset.php}`, `blocks/services/view.{js,asset.php}`, `blocks/service/view.{js,asset.php}` copied. No `.map` files. Every other build file byte-identical to the backup.
+- **Verification:** PHP lint clean (PHP 8.2; no syntax above 7.4). ESLint clean on changed JS. UI baseline (full capture + compare `--pixels`): 27,566 values, 3 JSON diffs: `editor.cpt.templateLock "all" → false` (intended, #48) and page 241's Manrope Google-font request gone (caused by the parallel ATB change at 11:51; SSB's runtime CSS on 241 is identical and has no font import). Pixels: only `editor-inspector-child.png` (known noise); all front/editor/admin screenshots identical. Runtime `<style>` text on pages 121 and 241 identical before/after. cssSafe unit check: 160 attribute objects (10,258 strings) from the baseline + block.json defaults unchanged. Injection test (page HTML modified in the browser only): old scripts → `body{display:none}` applied; new → no injected rule, body visible. Shortcode (wp-cli, in-memory fake posts, nothing saved): page 121 output byte-identical; CPT posts identical (normalised ids); page 241 and an unrelated post now ''; CPT post with an extra block renders both. No new console errors; debug.log unchanged (no new lines). bpl-tools untouched.
+- **Cleanup:** auto-drafts 270, 271 deleted; temporary session destroyed; zip built only in scratch.
+- **Docs updated:** WPORG-SHEET-ISSUES-PLAN (statuses + section 6), docs/03, 06, 08, 09, 10, 11, 13.
+
+## 2026-12-06: UI baseline recorded (docs only)
+- **Request:** Record a read-only UI / style / functionality baseline so later fixes can be proven not to change existing style, functionality or UI. No plugin code changed; `src/` and `build/` untouched (hash-checked before/after).
+- **Added:** `.claude/baseline/` (`baseline.json`, screenshots, `capture.cjs`, `compare.cjs`) and `docs/13-ui-baseline.md`; README row 13.
+- **Coverage:** editor default insert, 9 layouts via "Choose a Layout", 9 toolbar templates (each with hover), parent + child inspector per layout, toolbar, CPT editor ClipBoard; frontend pages 121 (layout3) and 241 (default) at 1440/768/375 with hover, assets, runtime CSS, console; shortcode via wp-cli; plugins row, CPT list, 5 dashboard routes.
+- **Observed (not fixed):** Link In select shows "Service Element" while children use `button`/`title` (docs/13 B1); docs/04 still lists apiVersion 2, 2 selectable layouts, an Elements Settings panel and child AdvertiseCards that the code no longer has. Only console messages: 2 editor warnings (core global-styles iframe, bpl-tools toolbar deprecation).
+- **Cleanup:** the capture's unsaved auto-drafts were deleted and the temporary login session destroyed.
+
+## 2026-12-06: Black Friday Deal page and promo banner removed
+- **Request:** Safely remove all promo banner and Deal page code from the 3 plugins; change nothing else and never touch bpl-tools (bpl-tools still clean at 4f63ee3).
+- **Deleted:** `includes/admin/Deal.php` (+ empty `includes/admin/`), `includes/class-services-section-promo-banner.php`.
+- **Code:** `plugin.php`: the two requires; `ssbPluginActionLinks()` lost the BFCM deal branch and the `SSB_PromoBanner::is_pro_active()` check (always false, because the free code does not load while Pro is active), and `utm_campaign=bfcm2026` was dropped from the "Upgrade to Pro" URL. `includes/ssbPlugin/inc/Enqueue.php`: dashboard assets only on `services_section_page_ssb_demo_page`. `src/bplugins-admin/dashboard.js`: `DealPage` import and `#ssbDeal` mount. `src/bplugins-admin/utils/data.js`: `dealPageInfo` and the unused `@wordpress/i18n` import. Old changelog strings kept.
+- **readme.txt:** the bPlugins API and Freemius Checkout descriptions no longer mention the Black Friday/deal page. Changelog history unchanged.
+- **Build:** current sources rebuilt to scratch first: byte-identical to the committed build. The running `npm start` watcher's dev rebuild was overwritten from the snapshot; then only `build/admin-dashboard.{js,css,asset.php}` copied from the release build and `build/images/save-45/60` removed (`service-hover-bg` kept). No `.map` files left.
+- **Verification (Playwright, temporary auth cookie destroyed afterwards; compared with the capture taken after the Freemius removal):** the only differences are the banner text on plugin screens, the "Black Friday 45% OFF" submenu, and the action link ("Upgrade to Pro" instead of the BFCM link). Old Deal URLs now show WordPress's standard "not allowed" page. Pricing Buy still opens `checkout.freemius.com`. Editors (3) and frontend pages (8, incl. legacy `[bchart]`) are identical. No JS errors, no PHP errors in debug.log, PHP lint clean.
+- **Docs updated:** CLAUDE.md, README, docs/01, 02, 03, 06, 07, 08, 09, 10, 11.
+
+## 2026-12-06: Freemius-lite SDK and Freemius code removed
+- **Request:** Safely remove freemius-lite and all Freemius-related code/readme text; old users, style and functionality unchanged; no change in bpl-tools.
+- **User decisions:** keep the Pricing/Compare/Deal Freemius Checkout (comes from bpl-tools) with its product/plan ids and readme disclosure; uninstall keeps NO Freemius cleanup (old SDK options / `fs_lite_accounts` stay in existing databases).
+- **Code:** `plugin.php`: removed `@fs_free_only`, `ss_fs()` init (id 18628) and the `set_basename` branch; added a Pro guard (no load when `services-section-pro/plugin.php` is active, single or network). `uninstall.php`: removed the SDK uninstall event, the 4 SDK option deletes and the `fs_lite_accounts` edit. `vendor/` (freemius-lite) deleted. Comments in `src/bplugins-admin/dashboard.js` and `includes/ssbPlugin/inc/ShortCode.php`. `src/bplugins-admin/utils/data.js`: 1.4.4 changelog line "Freemius SDK" removed. `package.json`/lock: `gulp-freemius-deploy` removed.
+- **readme.txt:** `freemius` removed from Contributors; "Usage data opt-in (bPlugins / Freemius)" section removed; 1.4.4 changelog line removed. "Freemius Checkout" disclosure kept.
+- **Build:** the running `npm start` watcher rewrote `build/` as a dev build after the comment edit; `build/` was restored from the backup, then `npm run build -- --output-path=<scratch>` and only `build/admin-dashboard.js` + `.asset.php` copied (token diff = the one changelog string). No `.map` files left.
+- **Verification (Playwright, admin via a temporary auth cookie, destroyed afterwards; before/after capture of 23 admin screens, 3 editors, 8 frontend pages incl. legacy):** identical except the expected items: plugins.php lost the "Opt In" link (and hidden SDK notice elements); Welcome lost the removed changelog line; Deal pages differ only in the live countdown. Pricing Buy still opens `checkout.freemius.com` (window.FS from the bundled bpl-tools lib). No new JS or PHP errors. Pro guard tested with a faked `active_plugins` entry (free code not loaded only when its Pro is active). PHP lint clean. **bpl-tools not touched** (clean at 4f63ee3).
+- **Docs updated:** CLAUDE.md, README, docs/01, 02, 03, 06, 09, 10, 11.
+
+## 2026-12-06: Reverted: Demos load in the iframe modal again
+- **Request:** Undo the "Demos open in a new tab" change below. Clicking a demo must work exactly as before (iframe preview modal). Nothing else changed.
+- **Change:** `../bpl-tools/Admin/Demos/index.js`, `style.scss`, `readme.md` and `bpl-tools/readme.md` restored with `git checkout` (bpl-tools is clean again at commit 4f63ee3). `readme.txt` External services sentence back to "in a frame". The `build/` dashboard files were restored from the backup taken before the change (byte-identical to the earlier build; the running `npm start` watcher's dev rebuild was overwritten).
+- **Verification (Playwright):** cards are `<button>` again; click opens the modal with the demo `<iframe>`, no new tab; ArrowRight/Escape work; card DOM and computed styles identical to the capture taken before the change; no JS errors.
+- **Docs:** the notes added by the entry below were removed again.
+
+## 2026-12-06: Demos open in a new tab instead of an iframe
+- **Request:** On the Demos page, clicking a demo loaded it in an iframe modal. WordPress.org does not allow that, so a click must open the demo in a new page. Nothing else changed.
+- **Change (shared, `../bpl-tools/Admin/Demos`):** `index.js` renders `type: 'iframe'` cards as `<a className='card' href target='_blank' rel='noopener noreferrer'>` (same children). The modal is kept only for `type: 'image'` demos; its prev/next/keys/"x of y" walk the image demos only. The `<iframe>` element is removed from the component. `style.scss`: `.card:is(a)` gets `align-items: flex-start; color: inherit; text-decoration: none`, and the WP admin `a:focus` ring is dropped after a mouse click (`:focus:not(:focus-visible):not(:hover)`), so keyboard focus still shows it. Demo data (`demoInfo`) is unchanged.
+- **Build:** `npm run build` (to a separate output path, because the running `npm start` watcher rewrites `build/` as a dev build); only `build/admin-dashboard.{js,css,asset.php}` were taken, every other build file is the committed one. Minified diff: only Demos code plus minifier renames. `readme.txt` External services: the bblockswp.com sentence now says demos open "in a new browser tab" (was "in a frame").
+- **Verification (Playwright, admin via a temporary auth cookie, destroyed afterwards):** all cards are now `<a>` with the demo URL, `_blank`, `noopener noreferrer`. Click and keyboard Enter open a new tab at the demo URL; the dashboard stays on `#/demos` with no modal and no iframe. Category chips and search work. Before/after: every card child has identical position, size and computed style, and the screenshots match (the only pixel diffs are the animated promo-banner icon and hover-transition timing, which also differ between two runs of the same build). No JS errors. In the built bundle the only remaining `createElement("iframe")` is the Welcome YouTube video player (not changed).
+- **Docs updated:** this changelog, the admin dashboard doc; bpl-tools `Admin/Demos/readme.md` and `readme.md` (external resources table).
+
+## 2026-12-05: Licence check removed from Deal::isActive()
+- **Request:** Remove the `can_use_premium_code()` condition (the review ID says LIC-SRC) and hard-code the free behaviour. Nothing else changed.
+- **Change:** In `includes/admin/Deal.php`, `isActive()` is now `return time() <= self::endTime();`. The sale end date stays, because it is a time limit for the promotion, not a licence. Behaviour is unchanged, since freemius-lite always returned `false` for premium.
+- **Verification:**
+  - PHP lint is clean, and `Deal::isActive()` returns `true` (it ends 2026-12-07 23:59 UTC).
+  - The promo banner still shows only on the plugin screen, with its inline CSS, and no PHP errors appear.
+  - No licence or plan API call is left in the plugin's own code (outside `vendor/`).
+- **Docs updated:** docs/03, the verification report note, new `SERVICES-SECTION-WPORG-FINAL-REPORT.md`.
+
+## 2026-12-05: Imgur URL text removed from the code
+- **Request:** The Imgur URL was still in the code as a comparison value (a scanner could flag it). Remove it without changing old users.
+- **Change:** Legacy content is now recognised by the image's unique file name `/i6qCSdM.png` instead of the full URL. Files: `src/utils/hoverBG.js` (`LEGACY_HOVER_IMAGE_FILE`, `isLegacyImage`) and `src/blocks/service/render.php` (`substr( $url, -12 )` with an `is_string` check). `build/` was rebuilt with `npm run build` (no maps, no Google @import).
+- **Result:** `grep -r imgur` finds nothing in src, build, PHP or the readme.
+- **Verification:** The same 23 fixtures (17 saved Imgur URLs) were tested. The frontend is 22/22 identical to both the previous fix capture and the original version (only the image URL is local). The editor has 23/23 valid, not dirty, and the console is the same (48). Fixtures and the session were deleted afterwards.
+- **Docs updated:** CLAUDE.md, docs/04, the fix report, the closure email report.
+
+## 2026-12-05: WordPress.org review fixes (v1.5.0)
+- **Request:** Fix the issues in `SERVICES-SECTION-WORDPRESS-REVIEW-AUDIT.md` without changing old users' styles or functionality. Nothing else changed.
+- **Full details:** `SERVICES-SECTION-WORDPRESS-REVIEW-FIX-REPORT.md` (per-issue result, changed files, verification).
+- **Main changes:**
+  - All 9 layouts are selectable (layout2–8 presets restored); upsell cards reduced to 1; Freemius `trial` removed.
+  - Imgur image bundled; token `ssb-default-hover-bg` plus legacy URL mapping (`src/utils/hoverBG.js`, `service/render.php`).
+  - Admin Google Fonts replaced by local Lato/Roboto; webpack `StripRemoteFontImportPlugin`; production minimizer kept.
+  - apiVersion 3; `services-view-css` admin enqueue removed.
+  - ABSPATH guards everywhere; freemius-lite updated to the fixed ATB copy; `uninstall.php` added.
+  - i18n fixes, no inline onclick, banner via `wp_add_inline_*`, prefixed handles, asset.php deps, sanitized `$_SERVER`.
+  - readme: accurate features, External services, Credits, 1.5.0 changelog. `.distignore` added; junk files removed.
+- **Verification:** 22/22 frontend pages identical (only the hover image URL differs; the image is byte-identical). All 23 editor fixtures are valid and not dirty. The frontend console went from 3 to 0 and the editor console from 102 to 48. No direct-access output from any PHP file.
+- **Docs updated:** CLAUDE.md, README.md, 01, 02, 03, 10 (Resolved, plus corrections to the earlier "production build" and "- Pro labels" claims).
+
 ## 2026-12-05: Pro code removed (free-only codebase, ATB pattern)
 - **Request:** Remove all Pro code, Pro features, Pro locks and lock components, following the Animated Text Block approach, and keep every free feature and old design exactly the same.
 - **PHP:**

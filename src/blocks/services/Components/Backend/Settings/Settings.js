@@ -33,9 +33,6 @@ import {
 } from "../../../../../utils/data";
 import { themes } from "../../../../../utils/themes";
 
-// Layouts that can be chosen from the "Choose a Layout" select.
-const selectableLayouts = ["default", "layout1"];
-
 const Settings = ({ attributes, setAttributes, siteURL, innerBlocks, device, clientId }) => {
   const {
     layout,
@@ -48,9 +45,6 @@ const Settings = ({ attributes, setAttributes, siteURL, innerBlocks, device, cli
   } = attributes;
 
   const pricingLink = `${siteURL}/wp-admin/edit.php?post_type=services_section&page=ssb_demo_page#/pricing`;
-
-  // A layout applied from a toolbar template stays listed so the select shows it.
-  const layoutOptions = layouts.filter(({ value }) => selectableLayouts.includes(value) || value === layout);
 
   const childAttributes = innerBlocks && innerBlocks[0]?.attributes;
   const [linkIn, setLinkIn] = useState(childAttributes?.linkIn);
@@ -86,7 +80,7 @@ const Settings = ({ attributes, setAttributes, siteURL, innerBlocks, device, cli
                 innerBlocks,
               })
             }
-            options={layoutOptions}
+            options={layouts}
           />
 
           <PanelRow className="mt20">
@@ -146,16 +140,6 @@ const Settings = ({ attributes, setAttributes, siteURL, innerBlocks, device, cli
               options={filteredLinkPosition(layout)}
             />
           </PanelRow>
-
-          <AdvertiseCard className="mt20" planLink={pricingLink} />
-        </PanelBody>
-
-        <PanelBody
-          className="bPlPanelBody"
-          title={__("Elements Settings", "services-section")}
-          initialOpen={false}
-        >
-          <AdvertiseCard planLink={pricingLink} />
         </PanelBody>
       </InspectorControls>
 
