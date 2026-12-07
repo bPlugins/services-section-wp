@@ -166,6 +166,19 @@ export const welcomeInfo = (adminUrl = '') => ({
 	// Changelogs — each list item starts with <strong>Type:</strong> for badges
 	changelogs: [
 		{
+			type: 'update',
+			version: '1.5.0 - 07 December, 26',
+			list: [
+				'<strong>Changed:</strong> The plugin now contains only free code. All 9 layouts are selectable, and no feature is locked or checks a license.',
+				'<strong>Removed:</strong> Pro blocks, license activation and premium checks (Pro features ship in the separate Services Section Pro plugin).',
+				'<strong>Improved:</strong> The default hover background image and the admin dashboard fonts are now bundled with the plugin instead of loaded from external hosts.',
+				'<strong>Improved:</strong> Blocks updated to Block API version 3 for the iframe editor.',
+				'<strong>Improved:</strong> Demos in the admin dashboard open on the demo site in a new tab instead of inside the dashboard, and buy buttons open the Freemius hosted checkout in a new tab (no checkout script is bundled anymore).',
+				'<strong>Improved:</strong> Direct access protection for all PHP files, an uninstall routine for the "delete data on uninstall" setting, and coding standards fixes.',
+				'<strong>Docs:</strong> Added the External services section.',
+			]
+		},
+		{
 			type: 'new',
 			version: '1.4.8 - 02 December, 26',
 			list: [

@@ -199,7 +199,7 @@ The *Our Plugins* admin page lists bPlugins plugins from the WordPress.org plugi
 
 == Changelog ==
 
-= 1.5.0 - 05 December, 26 =
+= 1.5.0 - 07 December, 26 =
 * **Changed:** The plugin now contains only free code. All 9 layouts are selectable, and no feature is locked or checks a license.
 * **Removed:** Pro blocks, license activation and premium checks (Pro features ship in the separate Services Section Pro plugin).
 * **Improved:** The default hover background image and the admin dashboard fonts are now bundled with the plugin instead of loaded from external hosts.

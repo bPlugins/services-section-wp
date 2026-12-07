@@ -2,6 +2,11 @@
 
 Newest first. Each entry: date, what changed, files touched, docs updated.
 
+## 2026-12-07: 1.5.0 changelog in dashboard + readme date
+- `src/bplugins-admin/utils/data.js`: added the 1.5.0 entry (same lines as readme) at the top of `changelogs`, dated `07 December, 26`.
+- `readme.txt`: 1.5.0 changelog date changed from 05 to 07 December, 26 (release day).
+- No other code changed; `build/admin-dashboard.*` not rebuilt in this task.
+
 ## 2026-12-07: Re-test follow-up (PARTIAL / not-testable items closed)
 - **Request:** fix every remaining item of the external re-test report (`SSB-retest-report.md`) without changing old users' content, style, behaviour or UI.
 - **Readme:** bblockswp.com entry now links bPlugins Terms of Service as well as the Privacy Policy. No code or build change.
