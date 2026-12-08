@@ -4,14 +4,14 @@
 |---|---|
 | Plugin bootstrap, Pro guard, constants | `plugin.php` |
 | Is the Pro plugin active? | `plugin.php` Pro guard (free code does not load) |
-| Block registration (services + service) | `includes/ssbPlugin/inc/Init.php` → `ssb_register_blocks()` |
+| Block registration (services + service) | `includes/ssbPlugin/inc/Init.php` → `registerBlocks()` |
 | Block category "Services Section" | `Init.php` → `registerBlockCategory()` |
 | Font Awesome loading | `includes/ssbPlugin/inc/Enqueue.php` (`fontAwesome` handle) + `services/block.json` style |
-| Admin CSS and JS on CPT screens and dashboard | `Enqueue.php` → `ssb_admin_enqueue_script()` |
+| Admin CSS and JS on CPT screens and dashboard | `Enqueue.php` → `adminEnqueueScripts()` |
 | CPT `services_section`, template, lock | `includes/ssbPlugin/inc/ShortCode.php` → `onInit()` |
-| `[services_section id]` rendering | `ShortCode.php` → `ssb_shortcode()`, `displayContent()` |
+| `[services_section id]` rendering | `ShortCode.php` → `renderShortcode()`, `displayContent()` |
 | ShortCode column in the posts list | `inc/CustomColumn.php` + `src/bplugins-admin/post.js` |
-| Uninstall toggle AJAX | `inc/RestAPI.php` → `ssbSaveUninstallOption()` |
+| Uninstall toggle AJAX | `inc/Ajax.php` → `saveUninstallOption()` |
 | "Help & Demos" page container + data-info | `inc/AdminMenu.php` |
 | Dashboard React app and routes | `src/bplugins-admin/dashboard.js`, `Components/App.js`, `Components/Layout.js` |
 | Dashboard texts, demos, pricing | `src/bplugins-admin/utils/data.js` |

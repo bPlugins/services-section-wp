@@ -51,7 +51,7 @@ Supports: `align: [wide, full]`, `html: false`. Assets: editorScript `file:./ind
 - **Layout Settings:** Choose a Layout (`selectableLayouts = ['default','layout1']`; a layout applied from a template stays in the list so the select shows it), Columns, Background, AdvertiseCard.
 - **Item Settings:** Min Height; layout8 Border Div Background; **Link In** (`linkIn` on all children, options from `filteredLinkPosition(layout)`: service / title / button, button only for default and layout1); AdvertiseCard.
 - **Elements Settings:** AdvertiseCard only (show/hide icon/title/description, icon spacing, typography were Pro).
-- `pricingLink = ${siteURL}/wp-admin/edit.php?post_type=services_section&page=ssb_demo_page#/pricing`.
+- `pricingLink = ${siteURL}/wp-admin/edit.php?post_type=services_section&page=services_section_demo_page#/pricing`.
 - Removed controls (values still honoured): column/row gap, padding, border, item padding/border/shadow/hover shadow, Show Border Div,
   Enable Link (`isLink`), Animation Direction (layout4), Show Icon/Title/Description, icon padding/margin, title/desc typography, title margin. Also the AboutProModal.
 

@@ -15,14 +15,15 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 /**
  * Delete this plugin's data on the current site.
  */
-function ssb_uninstall_delete_site_data() {
-	if ( ! get_option( 'ssbDeleteDataOnUninstall', false ) ) {
+function services_section_uninstall_delete_site_data() {
+	// The setting was stored as 'ssbDeleteDataOnUninstall' up to 1.4.8; that value counts until it is saved again.
+	if ( ! get_option( 'services_section_delete_data_on_uninstall', get_option( 'ssbDeleteDataOnUninstall', false ) ) ) {
 		return;
 	}
 
 	// Saved shortcodes (custom post type "services_section"), with their meta and revisions.
 	// Every status, including trash and auto-draft (which 'any' would skip).
-	$ssb_post_ids = get_posts(
+	$services_section_post_ids = get_posts(
 		array(
 			'post_type'   => 'services_section',
 			'post_status' => array_keys( get_post_stati() ),
@@ -30,18 +31,19 @@ function ssb_uninstall_delete_site_data() {
 			'fields'      => 'ids',
 		)
 	);
-	foreach ( $ssb_post_ids as $ssb_post_id ) {
-		wp_delete_post( $ssb_post_id, true );
+	foreach ( $services_section_post_ids as $services_section_post_id ) {
+		wp_delete_post( $services_section_post_id, true );
 	}
 
 	// Plugin options (including ones older versions stored).
-	$ssb_options = array(
+	$services_section_options = array(
+		'services_section_delete_data_on_uninstall',
 		'ssbDeleteDataOnUninstall',
 		'ssbBlocks',
 		'ssbUtils',
 	);
-	foreach ( $ssb_options as $ssb_option ) {
-		delete_option( $ssb_option );
+	foreach ( $services_section_options as $services_section_option ) {
+		delete_option( $services_section_option );
 	}
 }
 
@@ -49,18 +51,18 @@ function ssb_uninstall_delete_site_data() {
 // The Pro plugin folder sits next to this one (dirname( __DIR__ ) is the plugins directory).
 if ( ! file_exists( dirname( __DIR__ ) . '/services-section-pro/plugin.php' ) ) {
 	if ( is_multisite() ) {
-		$ssb_site_ids = get_sites(
+		$services_section_site_ids = get_sites(
 			array(
 				'fields' => 'ids',
 				'number' => 0,
 			)
 		);
-		foreach ( $ssb_site_ids as $ssb_site_id ) {
-			switch_to_blog( $ssb_site_id );
-			ssb_uninstall_delete_site_data();
+		foreach ( $services_section_site_ids as $services_section_site_id ) {
+			switch_to_blog( $services_section_site_id );
+			services_section_uninstall_delete_site_data();
 			restore_current_blog();
 		}
 	} else {
-		ssb_uninstall_delete_site_data();
+		services_section_uninstall_delete_site_data();
 	}
 }

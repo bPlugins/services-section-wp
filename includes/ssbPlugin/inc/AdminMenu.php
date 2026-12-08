@@ -1,35 +1,50 @@
 <?php
 
-namespace SSB;
+namespace ServicesSection;
 
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 class AdminMenu  {
     function __construct() {
-        add_action('admin_menu', [$this, 'ssb_add_demo_submenu']);
+        add_action('admin_menu', [ $this, 'addDemoSubmenu' ]);
+        add_action( 'admin_menu', [ $this, 'redirectLegacyDemoPage' ], PHP_INT_MAX );
     }
 
-    function ssb_add_demo_submenu(){
+    function addDemoSubmenu() {
         add_submenu_page(
             'edit.php?post_type=services_section',
             __( 'Help & Demos', 'services-section' ),
-            '<span style="color: #f18500; font-weight: 600;">' . esc_html__( 'Help & Demos', 'services-section' ) . '</span>',
+            __( 'Help & Demos', 'services-section' ),
             'manage_options',
-            'ssb_demo_page',
-            [$this, 'ssb_render_demo_page']
+            'services_section_demo_page',
+            [ $this, 'renderDemoPage' ]
         );
     }
 
-    function ssb_render_demo_page(){
+    /**
+     * Up to 1.5.0 the Help & Demos page was `ssb_demo_page`. Send old bookmarks and links to the
+     * new page (the browser keeps a `#/…` tab fragment). Runs before WordPress denies unknown pages.
+     */
+    function redirectLegacyDemoPage() {
+        global $plugin_page;
+
+        if ( 'ssb_demo_page' === $plugin_page ) {
+            wp_safe_redirect( admin_url( 'edit.php?post_type=services_section&page=services_section_demo_page' ) );
+            exit;
+        }
+    }
+
+    function renderDemoPage() {
         ?>
             <div
                 id='ssbCurrentBplDashboard'
                 data-info='<?php echo esc_attr( wp_json_encode( [
-                    'version' => SSB_VERSION,
+                    'version' => SERVICES_SECTION_VERSION,
                     'adminUrl' => admin_url(),
-                    'pluginUrl' => SSB_DIR_URL,
-                    'deleteDataOnUninstall' => (bool) get_option( 'ssbDeleteDataOnUninstall', false ),
-                    'uninstallNonce' => wp_create_nonce( 'ssb_save_uninstall_option' )
+                    'pluginUrl' => SERVICES_SECTION_DIR_URL,
+                    // Saved as 'ssbDeleteDataOnUninstall' up to 1.4.8: that value is used until the setting is saved again.
+                    'deleteDataOnUninstall' => (bool) get_option( 'services_section_delete_data_on_uninstall', get_option( 'ssbDeleteDataOnUninstall', false ) ),
+                    'uninstallNonce' => wp_create_nonce( 'services_section_save_uninstall_option' )
                 ] ) ); ?>'
             ></div>
         <?php

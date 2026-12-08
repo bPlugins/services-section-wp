@@ -68,7 +68,7 @@ eslint:recommended + plugin:react/recommended. Globals: wp, jQuery, Swiper, Lott
 - Committed junk: `bash.exe.stackdump`, `services-section-block.zip` (3.3 MB), and empty `readme.md` and `todo.txt`.
 
 ## Release checklist (inferred)
-1. Bump the version in the `plugin.php` header, the `SSB_VERSION` fallback, and readme `Stable tag`. Add a readme changelog entry.
+1. Bump the version in the `plugin.php` header, the `SERVICES_SECTION_VERSION` fallback, and readme `Stable tag`. Add a readme changelog entry.
 2. `npm run bundle` (or `build` + `i18n` + `plugin-zip`). Use this one way for every release (the `files` list decides the zip content; `wp dist-archive .` would use `.distignore` instead). Check that the zip contains `plugin.php`.
 3. Confirm `build/` is a production build.
 4. Deploy to WordPress.org SVN (free edition only; the Pro plugin ships separately).

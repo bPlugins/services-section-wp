@@ -51,8 +51,6 @@ const Style = ({ attributes: savedAttributes, id, isBackend = false }) => {
     <style
       dangerouslySetInnerHTML={{
         __html: escapeHTML(`
-          ${getTypoCSS("", titleTypo)?.googleFontLink}
-          ${getTypoCSS("", descTypo)?.googleFontLink}
           ${getTypoCSS(`${serviceSl} .title`, titleTypo)?.styles}
           ${getTypoCSS(`${serviceSl} .description`, descTypo)?.styles}
 

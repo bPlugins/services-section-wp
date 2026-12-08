@@ -347,7 +347,7 @@ async function admin(browser) {
 	// dashboard
 	result.admin.dashboard = {};
 	for (const r of DASH_ROUTES) {
-		await p.goto(BASE + '/wp-admin/edit.php?post_type=services_section&page=ssb_demo_page#/' + r, { waitUntil: 'load' });
+		await p.goto(BASE + '/wp-admin/edit.php?post_type=services_section&page=services_section_demo_page#/' + r, { waitUntil: 'load' });
 		await p.waitForTimeout(3500);
 		result.admin.dashboard[r] = await p.evaluate(() => {
 			const app = document.querySelector('#ssbCurrentBplDashboard');

@@ -66,20 +66,6 @@ Did you like this plugin? Do you have a feature request? [Please share your feed
 
 🔥 **[B Blocks](https://bblockswp.com)** – Gutenberg blocks collection for WordPress.
 
-### ⭐ Check out our other WordPress Plugins-
-
-🔥 **[Html5 Audio Player](https://bplugins.com/products/html5-audio-player)** – Audio player plugin for WordPress.
-
-🔥 **[Html5 Video Player](https://bplugins.com/products/html5-video-player)** – Video player plugin for WordPress.
-
-🔥 **[PDF Poster](https://bplugins.com/products/pdf-poster)** – A fully-featured PDF Viewer Plugin for WordPress.
-
-🔥 **[Document Embedder](https://bplugins.com/products/document-embedder)** – WordPress Document Embedder Plugin.
-
-🔥 **[3D Viewer](https://bplugins.com/products/3d-viewer)** – Display interactive 3D models on the web.
-
-🔥 **[Advanced Post Block](https://bplugins.com/products/advanced-post-block)** – Post Display Plugin for WordPress.
-
 == Installation ==
 
 **From your WordPress dashboard (recommended):**
@@ -148,28 +134,21 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 11. Layout 7
 12. Layout 8
 13. ShortCode
-14. Centered Circle (Pro plugin only)
-15. Elegant Cards (Pro plugin only)
-16. Feature Spotlight (Pro plugin only)
-17. Glow Cards (Pro plugin only)
-18. Layered Cards (Pro plugin only)
-19. Minimal Features (Pro plugin only)
-20. Ribbon Cards (Pro plugin only)
-21. Vertical Timeline (Pro plugin only)
+
 
 
 == Source code and build ==
 
-The compiled JavaScript and CSS in `build/` are made from the human-readable source in the `src/` folder of this plugin, with `@wordpress/scripts` (webpack).
+The compiled JavaScript and CSS in `build/` are made with `@wordpress/scripts` (webpack) from human-readable source code that is public:
 
-* Plugin source: https://github.com/bPlugins/services-section-wp
-* The shared bPlugins UI library that the source imports, **bpl-tools** (GPL): https://github.com/bPlugins/bpl-tools. In this release the admin dashboard (`build/admin-dashboard.*`) is built with bpl-tools version 2.0.0 (https://github.com/bPlugins/bpl-tools/tree/v2.0.0), and the block files (`build/blocks/`) with bpl-tools commit `4f63ee3` (https://github.com/bPlugins/bpl-tools/commit/4f63ee38fec0034621560829b70966cdf3fb2592).
+* Plugin source: https://github.com/bPlugins/services-section-wp – the `src/` folder holds the block and admin dashboard code; `package.json`, `webpack.config.js` and the `webpack/` folder hold the build setup.
+* The shared bPlugins UI library that the source imports, **bpl-tools** (GPL): [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools/). Every file in `build/` of this release is built with [bpl-tools version 2.0.1](https://github.com/bPlugins/bpl-tools/tree/v2.0.1).
 
 To build: put the `bpl-tools` folder next to this plugin's folder (both inside `wp-content/plugins`), run `npm install` in both folders, then run `npm run build` in this plugin's folder.
 
 == External services ==
 
-This plugin connects to the following external services. Nothing is sent from the visitor-facing pages of your site, except the Google Fonts case below.
+This plugin connects to the following external services, all from its own admin pages. Nothing is sent from the visitor-facing pages of your site.
 
 **bPlugins product API (api.bplugins.com)**
 Used to show current prices and plan details on the plugin's admin pages *Help & Demos → Pricing* and *Feature Comparison*.
@@ -180,10 +159,6 @@ Provided by bPlugins: [Terms of Service](https://bplugins.com/terms-of-service/)
 The buy buttons on the Pricing and Feature Comparison pages are links that open the Freemius hosted checkout page in a new browser tab, to complete a purchase of the Pro plugin. No Freemius script is included in the plugin, and nothing is sent before an administrator clicks a buy button. The data entered in the checkout is sent to Freemius.
 [Freemius Terms](https://freemius.com/terms/), [Freemius Privacy Policy](https://freemius.com/privacy/).
 
-**Google Fonts (fonts.googleapis.com)**
-Only for blocks whose saved typography uses a Google font family (a setting that earlier versions or the Pro plugin could save). The visitor's browser then loads that font from Google, which reveals the visitor's IP address and browser user agent to Google. Blocks without such a setting load no font from Google.
-[Google Fonts Terms](https://developers.google.com/fonts/terms), [Google Privacy Policy](https://policies.google.com/privacy).
-
 **bBlocks demo site (bblockswp.com)**
 Each card on the *Help & Demos → Demos* admin page is a link that opens a live demo on bblockswp.com in a new browser tab. The dashboard itself never loads the demo site (no frame), so nothing is sent to bblockswp.com unless an administrator clicks a demo card. After the click the browser opens the demo page like any other website, which reveals the administrator's IP address and browser user agent; the link uses `rel="noopener noreferrer"`, so your site's address is not sent as the referrer.
 [bPlugins Terms of Service](https://bplugins.com/terms-of-service/), [bPlugins Privacy Policy](https://bplugins.com/privacy-policy/).
@@ -192,10 +167,13 @@ Each card on the *Help & Demos → Demos* admin page is a link that opens a live
 The *Our Plugins* admin page lists bPlugins plugins from the WordPress.org plugins API and shows their icons from the WordPress.org plugin directory. This plugin's own icon on the admin pages is bundled with the plugin. Like any browser request, these requests reveal the administrator's IP address, browser user agent and, through the browser's Referer header, your site's address.
 [WordPress.org Privacy Policy](https://wordpress.org/about/privacy/).
 
+No page, in the editor or on the frontend, loads a font from Google: the Google Fonts link of the bundled bpl-tools library is left out of this plugin's build.
+
 == Credits ==
 
 * Font Awesome Free 6.4.2 icons and fonts (bundled) – Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT – https://fontawesome.com/license/free
 * Lato and Roboto fonts used by the admin dashboard (bundled) – SIL Open Font License 1.1 – https://openfontlicense.org
+* JavaScript libraries compiled into `build/` (all MIT License): immer 10.1.1 (https://github.com/immerjs/immer), React Router 7.9.4 with react-router-dom (https://github.com/remix-run/react-router) and its helpers cookie 0.4.2 (https://github.com/jshttp/cookie) and set-cookie-parser 2.7.1 (https://github.com/nfriedly/set-cookie-parser), dnd kit (@dnd-kit/core 6.3.1, sortable 10.0.0, modifiers 9.0.0, utilities 3.2.2, accessibility 3.1.1 – https://github.com/clauderic/dnd-kit), select-pure 0.6.3 (https://github.com/dudyn5ky1/select-pure), the `react-dom/client` entry of React DOM 18.3.1 (https://github.com/facebook/react; React itself comes from WordPress) and the css-loader 6.11.0 runtime helper (https://github.com/webpack-contrib/css-loader).
 
 == Changelog ==
 
@@ -207,6 +185,9 @@ The *Our Plugins* admin page lists bPlugins plugins from the WordPress.org plugi
 * **Improved:** Demos in the admin dashboard open on the demo site in a new tab instead of inside the dashboard, and buy buttons open the Freemius hosted checkout in a new tab (no checkout script is bundled anymore).
 * **Improved:** Direct access protection for all PHP files, an uninstall routine for the "delete data on uninstall" setting, and coding standards fixes.
 * **Docs:** Added the External services section.
+* **Improved:** Plugin code uses the `services_section` prefix (`ServicesSection` namespace). The "delete data on uninstall" setting is read from its old name until it is saved again.
+* **Improved:** Admin strings from the shared bpl-tools library carry the `services-section` text domain, and the dashboard and shortcode scripts load their translations.
+* **Changed:** No upgrade card in the block settings, and the Plugins screen links and the Help & Demos menu item use the normal WordPress colours.
 
 = 1.4.8 - 02 December, 26 =
 * **New:** Added a Black Friday deal page with live sale prices; the promotional banner and plugin action link now open it.

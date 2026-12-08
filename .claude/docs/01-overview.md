@@ -9,7 +9,7 @@
 |---|---|
 | Plugin name | Services Section - Block |
 | Folder | `services-section/` (main file `plugin.php`) |
-| Version | 1.5.0 (`plugin.php` header, `SSB_VERSION`, readme Stable tag) |
+| Version | 1.5.0 (`plugin.php` header, `SERVICES_SECTION_VERSION`, readme Stable tag) |
 | Author | bPlugins (package.json author: Wasek Bellah) |
 | Text domain | `services-section` |
 | Requires | WP 6.5+, PHP 7.4+; tested up to 7.1 |
@@ -42,7 +42,7 @@ On a free site this output is the same as before the cleanup, because these bloc
 - Shortcode CPT.
 
 ## Pro upsell (no locked controls any more)
-Every former Pro control was removed from the inspector and replaced by bpl-tools `<AdvertiseCard planLink="…ssb_demo_page#/pricing" />`
+Every former Pro control was removed from the inspector and replaced by bpl-tools `<AdvertiseCard planLink="…services_section_demo_page#/pricing" />`
 at the end of the affected panel. **Attributes that Pro controls used to set are still in block.json and still rendered by Style.js**,
 so any value already saved (for example by a former Pro user, or a template) keeps working. It just cannot be edited in the inspector.
 
@@ -51,5 +51,5 @@ so any value already saved (for example by a former Pro user, or a template) kee
 2. **Frontend:** server-rendered wrappers hydrated by React.
 3. **Admin menu "Services Section"** (CPT `services_section`, dashicons-portfolio):
    - All posts list with a **ShortCode** column (click to copy).
-   - **Help & Demos** (`ssb_demo_page`): React dashboard with Welcome, Demos, Pricing, Feature Comparison and Settings (plus hidden Our Plugins).
+   - **Help & Demos** (`services_section_demo_page`): React dashboard with Welcome, Demos, Pricing, Feature Comparison and Settings (plus hidden Our Plugins).
 4. **Plugins screen:** "Help & Demos" and "Upgrade to Pro" action links.

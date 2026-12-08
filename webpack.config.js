@@ -21,6 +21,36 @@ module.exports = {
 		'admin-dashboard': './src/bplugins-admin/dashboard.js',
 		'admin-post': './src/bplugins-admin/post.js'
 	},
+	module: {
+		...defaultConfig.module,
+		rules: [
+			...defaultConfig.module.rules,
+			// Give the bpl-tools gettext calls this plugin's text domain (and reword a few bpl-tools strings).
+			{
+				test: /\.js$/,
+				include: [ path.resolve( __dirname, 'src' ), path.resolve( __dirname, '../bpl-tools' ) ],
+				exclude: /node_modules/,
+				enforce: 'pre',
+				use: [ {
+					loader: path.resolve( __dirname, 'webpack/BplToolsI18nLoader.js' ),
+					options: {
+						domain: 'services-section',
+						replace: {
+							'Go %s Pro & Unlock More!': 'Get more with %s Pro',
+							'Ready to unlock everything?': 'Want every feature?',
+							'See exactly what unlocks when you upgrade.': 'See exactly what Pro adds.'
+						}
+					}
+				} ]
+			},
+			// The plugin never turns on bpl-tools Google Fonts: leave the unused fonts.googleapis.com link out of the build.
+			{
+				test: /bpl-tools[\\/]utils[\\/]getCSS\.js$/,
+				enforce: 'pre',
+				use: [ path.resolve( __dirname, 'webpack/StripGoogleFontsLoader.js' ) ]
+			}
+		]
+	},
 	plugins: [
 		...plugins,
 		new ESLintPlugin(),
@@ -31,6 +61,11 @@ module.exports = {
 		new webpack.NormalModuleReplacementPlugin(
 			/bpl-tools[\\/]Components[\\/]CustomCodeEditor[\\/]CustomCodeEditor\.js$/,
 			path.resolve(__dirname, 'webpack/stubs/CustomCodeEditor.js')
+		),
+		// The dashboard sets no video, so the bpl-tools video player (with its YouTube iframe) is never shown: ship an empty component.
+		new webpack.NormalModuleReplacementPlugin(
+			/bpl-tools[\\/]Admin[\\/]Overview[\\/]VideoPlayer\.js$/,
+			path.resolve(__dirname, 'webpack/stubs/VideoPlayer.js')
 		),
 		// Drop the unused `.labelPro` badge rules from the bpl-tools component styles.
 		new StripUnusedCssRulesPlugin(),

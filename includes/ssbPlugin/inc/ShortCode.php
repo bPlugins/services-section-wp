@@ -1,5 +1,5 @@
 <?php
-namespace SSB;
+namespace ServicesSection;
 
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
@@ -8,7 +8,7 @@ class Shortcode {
 
     function __construct() {
         add_action( 'init', [ $this, 'onInit' ] );
-        add_shortcode( 'services_section', [ $this, 'ssb_shortcode' ] );
+        add_shortcode( 'services_section', [ $this, 'renderShortcode' ] );
 
         add_filter( 'use_block_editor_for_post', [ $this, 'useBlockEditorForPost' ], 999, 2 );
     }
@@ -16,7 +16,7 @@ class Shortcode {
     /**
      * The shortcode post type.
      *
-     * Every argument below is preserved from the original registration in SSB\Init so
+     * Every argument below is preserved from the original registration in the Init class so
      * existing posts, menu position and the menu slug
      * (`edit.php?post_type=services_section`) keep working untouched. New posts start
      * with the Services Section block (the template applies to NEW posts only).
@@ -46,7 +46,7 @@ class Shortcode {
     /**
      * [services_section id="123"]
      */
-    function ssb_shortcode( $atts ) {
+    function renderShortcode( $atts ) {
         $atts = shortcode_atts( [
             'id' => 0,
         ], $atts, 'services_section' );
@@ -71,7 +71,7 @@ class Shortcode {
                 return $this->displayContent( $post );
 
             case 'private':
-                if ( current_user_can( 'read_private_posts' ) ) {
+                if ( current_user_can( 'read_post', $post_id ) ) {
                     return $this->displayContent( $post );
                 }
                 return '';

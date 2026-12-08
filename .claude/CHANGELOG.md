@@ -2,6 +2,33 @@
 
 Newest first. Each entry: date, what changed, files touched, docs updated.
 
+## 2026-12-08: Help & Demos page slug renamed (audit follow-up)
+- **Request:** the page slug `ssb_demo_page` still used the 3-character prefix; rename it without breaking old users.
+- **PHP:** `includes/ssbPlugin/inc/AdminMenu.php` slug `services_section_demo_page` + new `redirectLegacyDemoPage()` (`admin_menu`, priority PHP_INT_MAX, uses core's `$plugin_page`, `wp_safe_redirect` to the new page; old bookmarks keep their `#/tab`); `Enqueue.php` screen id `services_section_page_services_section_demo_page`; `plugin.php` Plugins-row link. No JS or CSS used the slug, so no rebuild.
+- **Zip:** `services-section.zip` rebuilt (55 files).
+- **Tests:** PHP lint 7.4/8.3; Plugin Check 0 errors / 0 warnings; Playwright slug test (Plugins-row and menu links, new page renders with its assets, old `edit.php?…page=ssb_demo_page#/settings` → 302 → new page on the Settings tab, `admin.php?page=ssb_demo_page` redirects, CPT list not redirected, no console errors): all pass; UI capture `cap7` vs `cap6`: only the 2 link hrefs differ (plus the known 3px block-card flicker in `editor-inspector-child.png`); settings/migration and demo/checkout tests pass; clean install WP 6.5.15 + PHP 7.4 and WP 7.1.5 + PHP 8.3: clean.
+- **Docs updated:** CLAUDE.md, docs/01, 03, 04, 07, 13; `baseline/capture.cjs` opens the new URL.
+
+## 2026-12-08: Google Fonts URL left out of the build (audit #14)
+- **Request:** remove the dead Google Fonts code the audit flags, without changing old users' content, style, behaviour or UI. ATB not changed: there the code is live on purpose (old users' fonts).
+- **Build:** new `webpack/StripGoogleFontsLoader.js`, registered in `webpack.config.js` for `bpl-tools/utils/getCSS.js` only: replaces the fonts.googleapis.com template with `''` (fails the build if the URL is not found exactly once). bpl-tools not edited. Rebuilt; only `build/blocks/services/index.js`, `view.js` and their asset versions changed; no `googleapis` left in the zip.
+- **Readme:** the Google Fonts note now says the link is left out of the build.
+- **Zip:** `services-section.zip` rebuilt (55 files).
+- **Tests:** Plugin Check 0 errors / 0 warnings; UI capture `hr/cap6` vs `cap5`: no JSON difference, all 59 screenshots identical; font test with Roboto: 0 Google requests (as before); clean install WP 6.5.15 + PHP 7.4, WP 7.1.5 + PHP 8.3 and 7.4: all clean, no debug.log.
+- **Docs updated:** CLAUDE.md.
+
+## 2026-12-07: Compliance-audit fixes (doc "Services Section Plugin — Compliance Audit", validated in `wporg-test-issues/SSB-AUDIT-DOC-VALIDATION-ATB-SSB.md`)
+- **Request:** fix every valid issue of the validation report in SSB, rebuild `services-section.zip` in the same layout, keep old users' content, style, behaviour and UI.
+- **PHP:** namespace `ServicesSection`, constants `SERVICES_SECTION_VERSION` (fixed `'1.5.0'`, `time()` removed) / `_DIR_URL` / `_DIR_PATH`, class `ServicesSectionPlugin`; `inc/RestAPI.php` → `inc/Ajax.php` (class `Ajax`, action and nonce `services_section_save_uninstall_option`); option `services_section_delete_data_on_uninstall` with the old `ssbDeleteDataOnUninstall` as fallback (deleted on save and on uninstall); methods without the `ssb_` prefix; handles `services-section-font-awesome`, `services-section-admin-post`, `services-section-admin-dashboard` (block.json style dependency updated); `wp_set_script_translations` for the admin-post and dashboard scripts; shortcode private posts checked with `read_post`; one action-link filter without inline styles; plain "Help & Demos" submenu; block `render.php` templates use `$services_section_*` variables (Plugin Check prefix warning).
+- **JS:** services `Settings.js`: `AdvertiseCard` and the unused `siteURL` removed; `Style.js`: dead `googleFontLink` lines removed; dashboard ajaxAction renamed; 1.5.0 changelog lines in `utils/data.js`.
+- **Build:** `webpack/BplToolsI18nLoader.js` (text domain for every gettext call of src/ and bpl-tools; rewords 3 upsell strings) and `webpack/stubs/VideoPlayer.js` (no YouTube iframe), registered in `webpack.config.js`. Rebuilt with bpl-tools v2.0.0 (not edited). `languages/` regenerated (pot, en_US po/mo, 3 JSON).
+- **Readme:** other-plugins list removed; Source section points to src/, package.json, webpack.config.js and webpack/ in the repo, all of `build/` = bpl-tools v2.0.0; Google Fonts external-service entry replaced by a note that the code is switched off; JS library credits; 3 changelog lines.
+- **Zip:** `services-section.zip` rebuilt (top folder `services-section/`, 55 files).
+- **Tests:** Plugin Check (`--include-experimental`) on the extracted new zip: 0 errors, 0 warnings. PHP lint 7.1/7.4/8.2/8.3: 0 errors. UI capture `hr/cap5` vs `cap3` (4f63ee3 build) and `cap4` (v2.0.0 build before these fixes): only the intended differences (no upgrade cards, plain Plugins-row links, 3 reworded dashboard strings, renamed asset handle ids); frontend identical. Settings test (Playwright): an old user with the legacy option on sees the toggle on; saving through the UI uses the new AJAX action, writes the new option and deletes the legacy one; a bad nonce gets 403. Translations attached to the editor and dashboard scripts; demo/checkout test passes; no new debug.log lines.
+- **Clean install** (new zip; WP 6.5.15 and 7.1.5; PHP 7.1/7.4/8.3; WP_DEBUG on; activate, old content, editor, delete through the UI): all clean, no debug.log.
+- **Google font test:** no Google font request, same as every earlier version.
+- **Docs updated:** CLAUDE.md, docs/01, 02, 03, 06, 07, 09, 10, 11, 12, 13.
+
 ## 2026-12-07: 1.5.0 changelog in dashboard + readme date
 - `src/bplugins-admin/utils/data.js`: added the 1.5.0 entry (same lines as readme) at the top of `changelogs`, dated `07 December, 26`.
 - `readme.txt`: 1.5.0 changelog date changed from 05 to 07 December, 26 (release day).

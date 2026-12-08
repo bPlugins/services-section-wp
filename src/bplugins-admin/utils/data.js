@@ -176,6 +176,8 @@ export const welcomeInfo = (adminUrl = '') => ({
 				'<strong>Improved:</strong> Demos in the admin dashboard open on the demo site in a new tab instead of inside the dashboard, and buy buttons open the Freemius hosted checkout in a new tab (no checkout script is bundled anymore).',
 				'<strong>Improved:</strong> Direct access protection for all PHP files, an uninstall routine for the "delete data on uninstall" setting, and coding standards fixes.',
 				'<strong>Docs:</strong> Added the External services section.',
+				'<strong>Improved:</strong> Plugin code uses the services_section prefix, and all admin strings can be translated.',
+				'<strong>Changed:</strong> No upgrade card in the block settings; the Plugins screen links and the Help & Demos menu item use the normal WordPress colours.',
 			]
 		},
 		{

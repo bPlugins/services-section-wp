@@ -167,7 +167,7 @@
   "editorStyle": "file:./index.css",
   "style": [
     "file:./view.css",
-    "ssb-font-awesome"
+    "services-section-font-awesome"
   ],
   "render": "file:./render.php",
   "viewScript": "file:./view.js"

@@ -20,7 +20,7 @@ Found during exploration on 2026-12-05. Items that the Pro cleanup (same day) fi
 
 ## Build / repo
 26. 🟡 `gulp` is a devDependency, but there is no gulpfile. (`gulp-freemius-deploy` was removed 2026-12-06.)
-28. 🟡 `SSB_VERSION = time()` only when the host is exactly `localhost`; other local domains (e.g. `*.local`) get the static version.
+28. ✅ (fixed 2026-12-07: the version is always `'1.5.0'`) `SERVICES_SECTION_VERSION = time()` only when the host is exactly `localhost`; other local domains (e.g. `*.local`) get the static version.
 30. 🟡 `service/block.json` `title`/`desc` have a `selector` but no `source` (the selectors are inert; the values are stored in the comment delimiter).
 
 ## Time-bound

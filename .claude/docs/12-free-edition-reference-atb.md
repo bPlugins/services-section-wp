@@ -97,7 +97,7 @@ Several items are **product decisions for the user** (marked ❓).
 | `inc/Init.php` | register only `services` + `service`. Drop the `ssb-pro-blocks` handle and the Pro branch. ❓ keep `ssbBlocks` disabling at all (ATB has no toggles) |
 | `inc/ShortCode.php` | template always `services-section/services`. Add the post-type check (ATB does this). |
 | `inc/Enqueue.php` | drop `isPremium` from `SSB_BLOCK_DATA` (or drop `SSB_BLOCK_DATA` if toggles go) |
-| `inc/RestAPI.php` | remove `ssbPremiumChecker` and the `ssbUtils` setting. ❓ `ssbGetBlocks` |
+| `inc/Ajax.php` | remove `ssbPremiumChecker` and the `ssbUtils` setting. ❓ `ssbGetBlocks` |
 | `inc/AdminMenu.php` | `data-info` without `isPremium`, `hasPro` (and `action`/`nonce` if Blocks goes) |
 | `class-services-section-promo-banner.php` | could rely on `Deal::isActive()` only, as ATB does |
 | new `uninstall.php` | ATB pattern; keep the data if `services-section-pro/plugin.php` exists. Fixes docs/10 #1. |

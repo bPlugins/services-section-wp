@@ -109,7 +109,7 @@ Columns (both pages): **1440 → 3 per row** (cards 426.7px, gap 30px, height 37
 Hover (1440): page 121 = layout3 hover above (lift −15, card orange, circle fills, icon inverts, text white);
 page 241 = default hover (lift −15, bundled hover image fades in, shadow change, button → #4527a4).
 
-Assets loaded on these pages (from SSB): `ssb-font-awesome-css` (`includes/assets/css/font-awesome.min.css` + `webfonts/fa-*.ttf`),
+Assets loaded on these pages (from SSB): `services-section-font-awesome-css` (`includes/assets/css/font-awesome.min.css` + `webfonts/fa-*.ttf`),
 inline `services-section-services-style-inline-css` (view.css), scripts `react`, `react-dom`, `services-section-service-view-script`,
 `services-section-services-view-script`. No external requests. Frontend console: **no errors or warnings**.
 
@@ -123,7 +123,7 @@ missing id and unknown id return an empty string.
 
 ## 3. Admin
 - **plugins.php** row "Services Section - Block" (slug `services-section-block`), Version 1.5.0 | By bPlugins. Action links: Deactivate ·
-  **Help & Demos** (orange `#FF7A00`, bold, `edit.php?post_type=services_section&page=ssb_demo_page`) · **Upgrade to Pro** (red `#d63638`, bold,
+  **Help & Demos** (orange `#FF7A00`, bold, `edit.php?post_type=services_section&page=services_section_demo_page`) · **Upgrade to Pro** (red `#d63638`, bold,
   `https://bplugins.com/products/services-section/pricing/?utm_source=admin&utm_medium=plugins`, `_blank`).
 - **CPT list** "Services Section" (menu icon dashicons-portfolio). Columns: Title, **ShortCode**, Date. Empty state "There was no Service please add one".
   Submenu: Services Section, Add New Service, Help & Demos. (No rows, so the copy input could not be captured; see docs/06.)

@@ -28,7 +28,7 @@ const App = (props) => {
 
 				<Route path='our-plugins' element={<OurPlugins {...props} />} />
 
-				<Route path='settings' element={<Settings {...props} ajaxAction='ssbSaveUninstallOption' />} />
+				<Route path='settings' element={<Settings {...props} ajaxAction='services_section_save_uninstall_option' />} />
 
 				<Route path='*' element={<Navigate to='/welcome' replace />} />
 			</Route>

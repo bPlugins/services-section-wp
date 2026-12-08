@@ -1,6 +1,6 @@
 <?php
 
-namespace SSB;
+namespace ServicesSection;
 
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
@@ -11,17 +11,17 @@ class Init {
     }
 
     function onInit() {
-        $this->ssb_register_blocks();
+        $this->registerBlocks();
 
-        wp_set_script_translations( 'services-section-services-editor-script', 'services-section', SSB_DIR_PATH . 'languages' );
+        wp_set_script_translations( 'services-section-services-editor-script', 'services-section', SERVICES_SECTION_DIR_PATH . 'languages' );
     }
 
     /**
      * Register the Services Section block and its Service child block.
      */
-    function ssb_register_blocks() {
-        register_block_type( SSB_DIR_PATH . 'build/blocks/services' );
-        register_block_type( SSB_DIR_PATH . 'build/blocks/service' );
+    function registerBlocks() {
+        register_block_type( SERVICES_SECTION_DIR_PATH . 'build/blocks/services' );
+        register_block_type( SERVICES_SECTION_DIR_PATH . 'build/blocks/service' );
 
         // `service` declares the `services` editor bundle as its editorScript so the
         // pair ships in one file; that makes WordPress mint a duplicate handle for the

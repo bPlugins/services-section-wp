@@ -17,32 +17,29 @@ if ( !defined( 'ABSPATH' ) ) { exit; }
 
 // When Services Section Pro is active it replaces this free plugin, so the free code does not load.
 if ( ! ( in_array( 'services-section-pro/plugin.php', (array) get_option( 'active_plugins', [] ), true ) || ( is_multisite() && array_key_exists( 'services-section-pro/plugin.php', (array) get_site_option( 'active_sitewide_plugins', [] ) ) ) ) ) {
-	define( 'SSB_VERSION', isset( $_SERVER['HTTP_HOST'] ) && 'localhost' === sanitize_text_field( wp_unslash( $_SERVER['HTTP_HOST'] ) ) ? time() : '1.5.0' );
-	define( 'SSB_DIR_URL', plugin_dir_url( __FILE__ ) );
-	define( 'SSB_DIR_PATH', plugin_dir_path( __FILE__ ) );
+	define( 'SERVICES_SECTION_VERSION', '1.5.0' );
+	define( 'SERVICES_SECTION_DIR_URL', plugin_dir_url( __FILE__ ) );
+	define( 'SERVICES_SECTION_DIR_PATH', plugin_dir_path( __FILE__ ) );
 
-	require_once SSB_DIR_PATH . 'includes/ssbPlugin/plugin.php';
+	require_once SERVICES_SECTION_DIR_PATH . 'includes/ssbPlugin/plugin.php';
 
-	add_filter( 'plugin_action_links_' . plugin_basename(__FILE__), function( $links ) {
-		$help_link = '<a href="' . esc_url( admin_url( 'edit.php?post_type=services_section&page=ssb_demo_page' ) ) . '" style="color:#FF7A00;font-weight:bold;">' . esc_html__( 'Help & Demos', 'services-section' ) . '</a>';
+	if ( ! function_exists( 'services_section_plugin_action_links' ) ) {
+		/**
+		 * Links in this plugin's row on the Plugins screen: "Help & Demos" and "Upgrade to Pro".
+		 *
+		 * @param string[] $links Action links.
+		 * @return string[]
+		 */
+		function services_section_plugin_action_links( $links ) {
+			$links[] = sprintf(
+				'<a href="%s">%s</a>',
+				esc_url( admin_url( 'edit.php?post_type=services_section&page=services_section_demo_page' ) ),
+				esc_html__( 'Help & Demos', 'services-section' )
+			);
 
-		$links[] = $help_link;
-
-		return $links;
-	} );
-
-	if ( ! function_exists( 'ssbPluginActionLinks' ) ) {
-		function ssbPluginActionLinks( $links, $file ) {
-			if ( plugin_basename( __FILE__ ) !== $file ) {
-				return $links;
-			}
-
-			$goProLink = 'https://bplugins.com/products/services-section/pricing/?utm_source=admin&utm_medium=plugins';
-
-			$links['ssb-go-pro'] = sprintf(
-				'<a href="%s" target="_blank" rel="noopener noreferrer" style="%s">%s</a>',
-				esc_url( $goProLink ),
-				'color:#d63638;font-weight:bold;',
+			$links['services-section-go-pro'] = sprintf(
+				'<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>',
+				esc_url( 'https://bplugins.com/products/services-section/pricing/?utm_source=admin&utm_medium=plugins' ),
 				esc_html__( 'Upgrade to Pro', 'services-section' )
 			);
 
@@ -50,7 +47,7 @@ if ( ! ( in_array( 'services-section-pro/plugin.php', (array) get_option( 'activ
 		}
 	}
 
-	add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), 'ssbPluginActionLinks', 10, 2 );
+	add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), 'services_section_plugin_action_links' );
 }
 
 

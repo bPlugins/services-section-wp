@@ -23,7 +23,6 @@ import {
   BplBlockPreview,
 } from "../../../../../../../bpl-tools/Components";
 import { pxUnit, emUnit } from "../../../../../../../bpl-tools/utils/options";
-import AdvertiseCard from "../../../../../../../bpl-tools/ProControls/AdvertiseCard";
 
 import { filteredLinkPosition, layouts } from "../../../../../utils/options";
 import {
@@ -33,7 +32,7 @@ import {
 } from "../../../../../utils/data";
 import { themes } from "../../../../../utils/themes";
 
-const Settings = ({ attributes, setAttributes, siteURL, innerBlocks, device, clientId }) => {
+const Settings = ({ attributes, setAttributes, innerBlocks, device, clientId }) => {
   const {
     layout,
     columns,
@@ -43,8 +42,6 @@ const Settings = ({ attributes, setAttributes, siteURL, innerBlocks, device, cli
     showBorderDiv = true,
     borderDivBg = "#21759b"
   } = attributes;
-
-  const pricingLink = `${siteURL}/wp-admin/edit.php?post_type=services_section&page=ssb_demo_page#/pricing`;
 
   const childAttributes = innerBlocks && innerBlocks[0]?.attributes;
   const [linkIn, setLinkIn] = useState(childAttributes?.linkIn);
@@ -104,8 +101,6 @@ const Settings = ({ attributes, setAttributes, siteURL, innerBlocks, device, cli
             onChange={(val) => setAttributes({ background: val })}
             defaults={{ color: "#0000" }}
           />
-
-          <AdvertiseCard className="mt20" planLink={pricingLink} />
         </PanelBody>
 
         <PanelBody
@@ -161,11 +156,9 @@ const Settings = ({ attributes, setAttributes, siteURL, innerBlocks, device, cli
 export default withSelect((select, ownProps) => {
   const { getBlocksByClientId } = select("core/block-editor");
   const { getDeviceType } = select("core/editor");
-  const { getSite } = select("core");
 
   return {
     innerBlocks: getBlocksByClientId(ownProps?.clientId)?.[0]?.innerBlocks || [],
-    device: getDeviceType()?.toLowerCase(),
-    siteURL: getSite()?.url || ""
+    device: getDeviceType()?.toLowerCase()
   };
 })(Settings);

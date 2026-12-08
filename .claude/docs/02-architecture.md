@@ -12,13 +12,13 @@ services-section/
 ├── bash.exe.stackdump         Stray msys crash dump (junk, committed)
 ├── services-section-block.zip Stray 3.3 MB release zip (committed)
 ├── includes/
-│   ├── ssbPlugin/plugin.php               SSBPlugin loader → instantiates the 6 classes below
-│   ├── ssbPlugin/inc/Init.php             SSB\Init: registers services + service, block category
-│   ├── ssbPlugin/inc/Enqueue.php          SSB\Enqueue: fontAwesome handle, admin assets
-│   ├── ssbPlugin/inc/ShortCode.php        SSB\Shortcode: CPT services_section + [services_section]
-│   ├── ssbPlugin/inc/AdminMenu.php        SSB\AdminMenu: "Help & Demos" submenu container
-│   ├── ssbPlugin/inc/CustomColumn.php     SSB\CustomColumn: ShortCode column in CPT list
-│   ├── ssbPlugin/inc/RestAPI.php          SSB\RestAPI: uninstall-option AJAX only
+│   ├── ssbPlugin/plugin.php               ServicesSectionPlugin loader → instantiates the 6 classes below
+│   ├── ssbPlugin/inc/Init.php             ServicesSection\Init: registers services + service, block category
+│   ├── ssbPlugin/inc/Enqueue.php          ServicesSection\Enqueue: fontAwesome handle, admin assets
+│   ├── ssbPlugin/inc/ShortCode.php        ServicesSection\Shortcode: CPT services_section + [services_section]
+│   ├── ssbPlugin/inc/AdminMenu.php        ServicesSection\AdminMenu: "Help & Demos" submenu container
+│   ├── ssbPlugin/inc/CustomColumn.php     ServicesSection\CustomColumn: ShortCode column in CPT list
+│   ├── ssbPlugin/inc/Ajax.php          ServicesSection\Ajax: uninstall-option AJAX only
 │   └── assets/css/font-awesome.min.css + webfonts/  Font Awesome 6.4.2 (brands/regular/solid)
 ├── languages/                 .pot, en_US .po/.mo, JSON script translation files
 ├── src/
@@ -40,10 +40,10 @@ Sibling dependency: `../bpl-tools/` (shared bPlugins component, utility and admi
 ## Boot sequence (PHP)
 1. `plugin.php`
    - Pro guard (2026-12-06, replaces `ss_fs()->set_basename`): if `services-section-pro/plugin.php` is in `active_plugins` (or network `active_sitewide_plugins`), nothing else loads.
-   - Defines `SSB_VERSION` (on `localhost` `time()`, else `'1.5.0'`; HTTP_HOST is sanitized), `SSB_DIR_URL`, `SSB_DIR_PATH`.
+   - Defines `SERVICES_SECTION_VERSION` (`'1.5.0'`), `SERVICES_SECTION_DIR_URL`, `SERVICES_SECTION_DIR_PATH`.
    - Requires `ssbPlugin/plugin.php` (the Deal and promo-banner requires were removed on 2026-12-06).
    - Adds plugin action links: "Help & Demos", then "Upgrade to Pro" (always; the BFCM deal branch and the `SSB_PromoBanner::is_pro_active()` check went on 2026-12-06. The free code never loads while Pro is active, so that check was always false).
-2. `ssbPlugin/plugin.php` instantiates `SSB\Init`, `AdminMenu`, `Enqueue`, `ShortCode`, `CustomColumn` and `RestAPI`.
+2. `ssbPlugin/plugin.php` instantiates `ServicesSection\Init`, `AdminMenu`, `Enqueue`, `ShortCode`, `CustomColumn` and `Ajax`.
 3. On `init`, `Init` registers `build/blocks/services` and `build/blocks/service`, and `Shortcode::onInit()` registers the CPT.
 
 ## Editor data flow
