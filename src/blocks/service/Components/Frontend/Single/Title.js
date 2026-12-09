@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { escapeHTML } from "../../../../../../../bpl-tools/utils/common";
 import { sanitizeURL } from "../../../../../utils/sanitizeURL";
+import { safeInlineHTML } from "../../../../../utils/safeInlineHTML";
 
 const Title = ({ attributes }) => {
   const { isTitle, title, link, linkIn, isOpenInNewTab = false } = attributes;
@@ -22,7 +22,7 @@ const Title = ({ attributes }) => {
   const titleHTML = (
     <h3
       className="title"
-      dangerouslySetInnerHTML={{ __html: escapeHTML(title) }}
+      dangerouslySetInnerHTML={{ __html: safeInlineHTML(title) }}
     />
   );
 

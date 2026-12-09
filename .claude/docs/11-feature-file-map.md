@@ -36,7 +36,7 @@
 | Service frontend hydration | `src/blocks/service/view.js`, `render.php` |
 | Layout 2–8 static CSS | `src/custom_css/_layoutN.scss` (imported by `services/style.scss`) |
 | URL sanitising | `src/utils/sanitizeURL.js` |
-| Build config | `webpack.config.js`, `package.json` (`files` = zip content), `.eslintrc.js`, `webpack/StripRemoteFontImportPlugin.js`, `webpack/StripUnusedCssRulesPlugin.js`, `webpack/StripNoticeHidingRulePlugin.js`, `webpack/AssetPhpGuardPlugin.js`, `webpack/stubs/CustomCodeEditor.js` |
+| Build config | `webpack.config.js`, `package.json` (`files` = zip content), `.eslintrc.js`, `webpack/StripRemoteFontImportPlugin.js`, `webpack/StripUnusedCssRulesPlugin.js`, `webpack/StripNoticeHidingRulePlugin.js`, `webpack/AssetPhpGuardPlugin.js`, `webpack/FreeEditionLoader.js`, `webpack/BplToolsI18nLoader.js`, `webpack/StripGoogleFontsLoader.js`, `webpack/stubs/CustomCodeEditor.js`, `webpack/stubs/VideoPlayer.js` |
 | Translations | `languages/` |
 | WordPress.org readme and changelog | `readme.txt` |
 | Removed Pro code (where it went) | docs/05, CHANGELOG 2026-12-05 entry |

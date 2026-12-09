@@ -20,7 +20,7 @@ services-section/
 │   ├── ssbPlugin/inc/CustomColumn.php     ServicesSection\CustomColumn: ShortCode column in CPT list
 │   ├── ssbPlugin/inc/Ajax.php          ServicesSection\Ajax: uninstall-option AJAX only
 │   └── assets/css/font-awesome.min.css + webfonts/  Font Awesome 6.4.2 (brands/regular/solid)
-├── languages/                 .pot, en_US .po/.mo, JSON script translation files
+├── languages/                 services-section.pot only (the empty en_US .po/.mo/.json copies were removed 2026-12-09)
 ├── src/
 │   ├── blocks/services/       Parent block (editor bundle entry; also imports ../service)
 │   ├── blocks/service/        Child block (8 layouts)

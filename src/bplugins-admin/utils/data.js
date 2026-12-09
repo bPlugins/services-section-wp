@@ -17,9 +17,6 @@ export const dashboardInfo = (info) => {
 			// dropped: no dashboard component displays it.)
 			logo: `${pluginUrl}assets/images/logo.png`,
 			thumbnail: `${pluginUrl}assets/images/services-section.svg`,
-			// proThumbnail: `https://bplugins.com/wp-content/themes/b-technologies/assets/images/products/${slug}-pro.png`,
-			// video: 'https://youtu.be/n3B4SpbDS30',
-			// isYoutube: true
 		},
 		pages: {
 			org: `https://wordpress.org/plugins/${slug}/`,
@@ -74,7 +71,7 @@ export const welcomeInfo = (adminUrl = '') => ({
 					{
 						num: 4,
 						title: 'Style & Publish',
-						body: 'Adjust colors, typography, spacing, borders, and shadows, then publish.',
+						body: 'Adjust the layout, columns, colors, backgrounds and icons, then publish.',
 					},
 				],
 			},
@@ -266,7 +263,6 @@ export const demoInfo = {
 			<rect x="13" y="13" width="8" height="8"/>
 		</svg>`,
 			title: 'Default',
-			type: 'iframe',
 			url: 'https://bblockswp.com/demo/services-section-default/'
 		},
 		{
@@ -276,7 +272,6 @@ export const demoInfo = {
 			<rect x="13" y="14" width="8" height="6"/>
 		</svg>`,
 			title: 'Layout 1',
-			type: 'iframe',
 			url: 'https://bblockswp.com/demo/services-section-block-layout1/'
 		},
 		{
@@ -286,7 +281,6 @@ export const demoInfo = {
 			<rect x="13" y="13" width="8" height="7"/>
 		</svg>`,
 			title: 'Layout 2',
-			type: 'iframe',
 			url: 'https://bblockswp.com/demo/services-section-block-layout2/'
 		},
 		{
@@ -296,7 +290,6 @@ export const demoInfo = {
 			<rect x="3" y="18" width="18" height="3"/>
 		</svg>`,
 			title: 'Layout 3',
-			type: 'iframe',
 			url: 'https://bblockswp.com/demo/services-section-block-layout3/'
 		},
 		{
@@ -306,7 +299,6 @@ export const demoInfo = {
 			<rect x="10" y="13" width="11" height="7"/>
 		</svg>`,
 			title: 'Layout 4',
-			type: 'iframe',
 			url: 'https://bblockswp.com/demo/services-section-block-layout4/'
 		},
 		{
@@ -315,7 +307,6 @@ export const demoInfo = {
 			<rect x="3" y="14" width="18" height="6"/>
 		</svg>`,
 			title: 'Layout 5',
-			type: 'iframe',
 			url: 'https://bblockswp.com/demo/services-section-block-layout5/'
 		},
 		{
@@ -325,7 +316,6 @@ export const demoInfo = {
 			<rect x="3" y="13" width="18" height="7"/>
 		</svg>`,
 			title: 'Layout 6',
-			type: 'iframe',
 			url: 'https://bblockswp.com/demo/services-section-block-layout6/'
 		},
 		{
@@ -335,7 +325,6 @@ export const demoInfo = {
 			<rect x="11" y="12" width="10" height="8"/>
 		</svg>`,
 			title: 'Layout 7',
-			type: 'iframe',
 			url: 'https://bblockswp.com/demo/services-section-block-layout7/'
 		},
 		{
@@ -345,7 +334,6 @@ export const demoInfo = {
 			<rect x="3" y="13" width="9" height="7"/>
 		</svg>`,
 			title: 'Layout 8',
-			type: 'iframe',
 			url: 'https://bblockswp.com/demo/services-section-block-layout8/'
 		},
 		{
@@ -355,8 +343,7 @@ export const demoInfo = {
 			<rect x="6" y="15.5" width="12" height="2" rx="1"/>
 			<rect x="8" y="19" width="8" height="1.5" rx=".75" opacity=".5"/>
 		</svg>`,
-			title: 'Centered Circle',
-			type: 'iframe',
+			title: 'Centered Circle (Pro)',
 			url: 'https://bblockswp.com/demo/services-section-centered-circle-block/'
 		},
 		{
@@ -370,8 +357,7 @@ export const demoInfo = {
 			<circle cx="17" cy="14.25" r="1.75"/>
 			<rect x="14.25" y="17.75" width="5.5" height="1.4" rx=".7" opacity=".55"/>
 		</svg>`,
-			title: 'Elegant Cards',
-			type: 'iframe',
+			title: 'Elegant Cards (Pro)',
 			url: 'https://bblockswp.com/demo/services-section-elegant-cards-block/'
 		},
 		{
@@ -380,8 +366,7 @@ export const demoInfo = {
 			<rect x="15" y="4" width="6.5" height="7.5" rx="1.5" opacity=".4"/>
 			<rect x="15" y="12.5" width="6.5" height="7.5" rx="1.5" opacity=".4"/>
 		</svg>`,
-			title: 'Feature Spotlight',
-			type: 'iframe',
+			title: 'Feature Spotlight (Pro)',
 			url: 'https://bblockswp.com/demo/services-section-feature-spotlight-block/'
 		},
 		{
@@ -393,8 +378,7 @@ export const demoInfo = {
 			<rect x="5.5" y="13.25" width="9" height="1.8" rx=".9"/>
 			<rect x="5.5" y="16.5" width="6" height="1.5" rx=".75" opacity=".5"/>
 		</svg>`,
-			title: 'Glow Cards',
-			type: 'iframe',
+			title: 'Glow Cards (Pro)',
 			url: 'https://bblockswp.com/demo/services-section-glow-cards-block/'
 		},
 		{
@@ -402,8 +386,7 @@ export const demoInfo = {
 			<rect x="7" y="2.5" width="14.5" height="14.5" rx="2" opacity=".35"/>
 			<rect x="2.5" y="7" width="14.5" height="14.5" rx="2"/>
 		</svg>`,
-			title: 'Layered Cards',
-			type: 'iframe',
+			title: 'Layered Cards (Pro)',
 			url: 'https://bblockswp.com/demo/services-section-layered-cards-block/'
 		},
 		{
@@ -419,8 +402,7 @@ export const demoInfo = {
 			<rect x="13.5" y="14.5" width="3.5" height="3.5" rx="1"/>
 			<rect x="13.5" y="19.5" width="8" height="1.6" rx=".8"/>
 		</svg>`,
-			title: 'Minimal Features',
-			type: 'iframe',
+			title: 'Minimal Features (Pro)',
 			url: 'https://bblockswp.com/demo/services-section-minimal-features-block/'
 		},
 			{
@@ -431,8 +413,7 @@ export const demoInfo = {
 			<rect x="5.5" y="13.25" width="9" height="1.8" rx=".9"/>
 			<rect x="5.5" y="16.5" width="6" height="1.5" rx=".75" opacity=".5"/>
 		</svg>`,
-			title: 'Ribbon Cards',
-			type: 'iframe',
+			title: 'Ribbon Cards (Pro)',
 			url: 'https://bblockswp.com/demo/services-section-ribbon-cards-block/'
 		},
 			{
@@ -443,8 +424,7 @@ export const demoInfo = {
 			<rect x="10.5" y="4.25" width="11" height="5.5" rx="1.5"/>
 			<rect x="10.5" y="14.25" width="11" height="5.5" rx="1.5"/>
 		</svg>`,
-			title: 'Vertical Timeline',
-			type: 'iframe',
+			title: 'Vertical Timeline (Pro)',
 			url: 'https://bblockswp.com/demo/services-sectio-vertical-timeline-block/'
 		},
 	]

@@ -8,7 +8,9 @@
  *
  * Runs after minification (same stage as StripRemoteFontImportPlugin).
  */
-const UNUSED_CLASSES = ['.labelPro'];
+// `.planBadge.isPro` is the "Pro Plan" badge of the Pro-edition dashboard (see webpack/FreeEditionLoader.js);
+// the free dashboard always renders `.planBadge.isFree`.
+const UNUSED_CLASSES = ['.labelPro', '.planBadge.isPro'];
 
 // A rule without nested blocks: "selectors{declarations}", preceded by the start, "{" or "}".
 const RULE = /(?<=^|[{}])([^{}@][^{}]*)\{[^{}]*\}/g;

@@ -20,7 +20,8 @@ class Shortcode {
      * existing posts, menu position and the menu slug
      * (`edit.php?post_type=services_section`) keep working untouched. New posts start
      * with the Services Section block (the template applies to NEW posts only).
-     * The former `template_lock => 'all'` was removed for the WordPress.org review (2026-12).
+     * The former `template_lock => 'all'` was removed for the WordPress.org review (2026-12), and so were
+     * `item_published` / `item_updated`, which sat outside `labels` and were never read by WordPress.
      */
     function onInit() {
         register_post_type( $this->post_type, [
@@ -35,8 +36,6 @@ class Shortcode {
             'public'             => true,
             'publicly_queryable' => false,
             'menu_icon'          => 'dashicons-portfolio',
-            'item_published'     => __( 'Services Section Published', 'services-section' ),
-            'item_updated'       => __( 'Services Section Updated', 'services-section' ),
             // New posts start with the Services Section block. No template lock: other
             // blocks can be added too, and displayContent() renders all of them.
             'template'           => [ [ 'services-section/services' ] ],

@@ -42,7 +42,7 @@ no `@fs_*` deploy tags (both removed; `@fs_free_only` and the `ss_fs()` Freemius
 - Renders `<div id="ssbCurrentBplDashboard" data-info='{json}'>` with: `version`, `adminUrl`, `pluginUrl` (`SERVICES_SECTION_DIR_URL`, since 2026-12-06, for the bundled dashboard images), `deleteDataOnUninstall`, `uninstallNonce` (`services_section_save_uninstall_option`).
 
 ### `ServicesSection\CustomColumn` (inc/CustomColumn.php)
-- Adds a `shortcode` column before Date in the CPT list: readonly input `[services_section id=N]`, `onclick="copyBPlAdminShortcode('N')"` (defined in `src/bplugins-admin/post.js`).
+- Adds a `shortcode` column before Date in the CPT list: `<div class="bPlAdminShortcode" id="services-section-shortcode-N">` with a readonly input `[services_section id=N]` (`data-ssb-shortcode-id`). A delegated click listener in `src/bplugins-admin/post.js` copies it. Since 2026-12-09 the id is plugin-prefixed (was `bPlAdminShortcode-N`) and there is no `window.copyBPlAdminShortcode` global.
 
 ### `ServicesSection\Ajax` (inc/Ajax.php): actually admin-ajax
 | Action | Auth | Behaviour |

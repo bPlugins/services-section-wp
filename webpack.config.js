@@ -43,6 +43,12 @@ module.exports = {
 					}
 				} ]
 			},
+			// Free edition of the bpl-tools dashboard components: the never-passed `isPremium` prop becomes `false`.
+			{
+				test: /bpl-tools[\\/]Admin[\\/](Header|Demos|Overview|Welcome|Welcome[\\/]Overview)[\\/]index\.js$/,
+				enforce: 'pre',
+				use: [ path.resolve( __dirname, 'webpack/FreeEditionLoader.js' ) ]
+			},
 			// The plugin never turns on bpl-tools Google Fonts: leave the unused fonts.googleapis.com link out of the build.
 			{
 				test: /bpl-tools[\\/]utils[\\/]getCSS\.js$/,

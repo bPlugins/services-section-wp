@@ -23,28 +23,26 @@ if ( ! ( in_array( 'services-section-pro/plugin.php', (array) get_option( 'activ
 
 	require_once SERVICES_SECTION_DIR_PATH . 'includes/ssbPlugin/plugin.php';
 
-	if ( ! function_exists( 'services_section_plugin_action_links' ) ) {
-		/**
-		 * Links in this plugin's row on the Plugins screen: "Help & Demos" and "Upgrade to Pro".
-		 *
-		 * @param string[] $links Action links.
-		 * @return string[]
-		 */
-		function services_section_plugin_action_links( $links ) {
-			$links[] = sprintf(
-				'<a href="%s">%s</a>',
-				esc_url( admin_url( 'edit.php?post_type=services_section&page=services_section_demo_page' ) ),
-				esc_html__( 'Help & Demos', 'services-section' )
-			);
+	/**
+	 * Links in this plugin's row on the Plugins screen: "Help & Demos" and "Upgrade to Pro".
+	 *
+	 * @param string[] $links Action links.
+	 * @return string[]
+	 */
+	function services_section_plugin_action_links( $links ) {
+		$links[] = sprintf(
+			'<a href="%s">%s</a>',
+			esc_url( admin_url( 'edit.php?post_type=services_section&page=services_section_demo_page' ) ),
+			esc_html__( 'Help & Demos', 'services-section' )
+		);
 
-			$links['services-section-go-pro'] = sprintf(
-				'<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>',
-				esc_url( 'https://bplugins.com/products/services-section/pricing/?utm_source=admin&utm_medium=plugins' ),
-				esc_html__( 'Upgrade to Pro', 'services-section' )
-			);
+		$links['services-section-go-pro'] = sprintf(
+			'<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>',
+			esc_url( 'https://bplugins.com/products/services-section/pricing/?utm_source=admin&utm_medium=plugins' ),
+			esc_html__( 'Upgrade to Pro', 'services-section' )
+		);
 
-			return $links;
-		}
+		return $links;
 	}
 
 	add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), 'services_section_plugin_action_links' );

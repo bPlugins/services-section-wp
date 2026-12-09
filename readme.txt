@@ -1,7 +1,7 @@
 === Services Section - Block ===
 Contributors: bplugins, abuhayat, shihabshamim
 Tags: block, our service, services section, services template, service card
-Tested up to: 7.1
+Tested up to: 7.2
 Stable tag: 1.5.0
 Requires PHP: 7.4
 Requires at least: 6.5
@@ -141,7 +141,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 The compiled JavaScript and CSS in `build/` are made with `@wordpress/scripts` (webpack) from human-readable source code that is public:
 
-* Plugin source: https://github.com/bPlugins/services-section-wp – the `src/` folder holds the block and admin dashboard code; `package.json`, `webpack.config.js` and the `webpack/` folder hold the build setup.
+* Plugin source: [github.com/bPlugins/services-section-wp](https://github.com/bPlugins/services-section-wp) – the `src/` folder holds the block and admin dashboard code; `package.json`, `webpack.config.js` and the `webpack/` folder hold the build setup. Each release is tagged there with its version number; the source of this release is the tag [1.5.0](https://github.com/bPlugins/services-section-wp/tree/1.5.0).
 * The shared bPlugins UI library that the source imports, **bpl-tools** (GPL): [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools/). Every file in `build/` of this release is built with [bpl-tools version 2.0.1](https://github.com/bPlugins/bpl-tools/tree/v2.0.1).
 
 To build: put the `bpl-tools` folder next to this plugin's folder (both inside `wp-content/plugins`), run `npm install` in both folders, then run `npm run build` in this plugin's folder.
@@ -173,7 +173,7 @@ No page, in the editor or on the frontend, loads a font from Google: the Google 
 
 * Font Awesome Free 6.4.2 icons and fonts (bundled) – Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT – https://fontawesome.com/license/free
 * Lato and Roboto fonts used by the admin dashboard (bundled) – SIL Open Font License 1.1 – https://openfontlicense.org
-* JavaScript libraries compiled into `build/` (all MIT License): immer 10.1.1 (https://github.com/immerjs/immer), React Router 7.9.4 with react-router-dom (https://github.com/remix-run/react-router) and its helpers cookie 0.4.2 (https://github.com/jshttp/cookie) and set-cookie-parser 2.7.1 (https://github.com/nfriedly/set-cookie-parser), dnd kit (@dnd-kit/core 6.3.1, sortable 10.0.0, modifiers 9.0.0, utilities 3.2.2, accessibility 3.1.1 – https://github.com/clauderic/dnd-kit), select-pure 0.6.3 (https://github.com/dudyn5ky1/select-pure), the `react-dom/client` entry of React DOM 18.3.1 (https://github.com/facebook/react; React itself comes from WordPress) and the css-loader 6.11.0 runtime helper (https://github.com/webpack-contrib/css-loader).
+* JavaScript libraries compiled into `build/` (all MIT License): immer 10.1.1 (https://github.com/immerjs/immer), React Router 7.9.4 with react-router-dom (https://github.com/remix-run/react-router) and the `react-dom/client` entry of React DOM 18.3.1 (https://github.com/facebook/react; React itself comes from WordPress).
 
 == Changelog ==
 

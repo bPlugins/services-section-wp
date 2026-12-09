@@ -138,7 +138,7 @@ const Settings = ({ attributes, setAttributes, layout }) => {
           initialOpen={false}
         >
           <ToggleControl
-            label="Upload Icon?"
+            label={__("Upload Icon?", "services-section")}
             checked={isUpIcon}
             onChange={(val) => setAttributes({ isUpIcon: val })}
           />

@@ -2,46 +2,46 @@
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Content-Transfer-Encoding: 8bit\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"MIME-Version: 1.0\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-07T10:47:35+00:00\n"
 "Project-Id-Version: Services Section - Block 1.5.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/services-section\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-09T08:44:01+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: services-section\n"
-"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: plugin.php:3
+#: plugin.php
 msgid "Services Section - Block"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: plugin.php:4
+#: plugin.php
 msgid "https://bplugins.com/products/services-section/"
 msgstr ""
 
 #. Description of the plugin
-#: plugin.php:5
+#: plugin.php
 msgid "Use Services Section Block to provide services of your business to clients with customizable settings."
 msgstr ""
 
 #. Author of the plugin
-#: plugin.php:9
+#: plugin.php
 msgid "bPlugins"
 msgstr ""
 
 #. Author URI of the plugin
-#: plugin.php:10
+#: plugin.php
 msgid "https://bplugins.com"
 msgstr ""
 
-#: includes/ssbPlugin/inc/AdminMenu.php:15
 #: includes/ssbPlugin/inc/AdminMenu.php:16
-#: plugin.php:37
+#: includes/ssbPlugin/inc/AdminMenu.php:17
+#: plugin.php:36
 msgid "Help & Demos"
 msgstr ""
 
@@ -75,45 +75,33 @@ msgid "Copy To Clipboard"
 msgstr ""
 
 #: includes/ssbPlugin/inc/Init.php:50
-#: includes/ssbPlugin/inc/ShortCode.php:27
+#: includes/ssbPlugin/inc/ShortCode.php:28
 msgid "Services Section"
 msgstr ""
 
-#: includes/ssbPlugin/inc/ShortCode.php:29
+#: includes/ssbPlugin/inc/ShortCode.php:30
 msgid "Add New"
 msgstr ""
 
-#: includes/ssbPlugin/inc/ShortCode.php:30
+#: includes/ssbPlugin/inc/ShortCode.php:31
 msgid "Add New Service"
 msgstr ""
 
-#: includes/ssbPlugin/inc/ShortCode.php:31
+#: includes/ssbPlugin/inc/ShortCode.php:32
 msgid "Edit Service"
 msgstr ""
 
-#: includes/ssbPlugin/inc/ShortCode.php:32
+#: includes/ssbPlugin/inc/ShortCode.php:33
 msgid "There was no Service please add one"
 msgstr ""
 
-#: includes/ssbPlugin/inc/ShortCode.php:38
-msgid "Services Section Published"
-msgstr ""
-
-#: includes/ssbPlugin/inc/ShortCode.php:39
-msgid "Services Section Updated"
-msgstr ""
-
-#: plugin.php:43
+#: plugin.php:42
 #: build/admin-dashboard.js:3
 msgid "Upgrade to Pro"
 msgstr ""
 
 #: build/admin-dashboard.js:1
 msgid "Plugin active"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Pro Plan"
 msgstr ""
 
 #: build/admin-dashboard.js:1
@@ -356,6 +344,7 @@ msgid "Save %d%%"
 msgstr ""
 
 #: build/admin-dashboard.js:13
+#: build/admin-dashboard.js:24
 msgid "Pricing"
 msgstr ""
 
@@ -730,6 +719,7 @@ msgid "All plugin posts and custom post types"
 msgstr ""
 
 #: build/admin-dashboard.js:21
+#: build/admin-dashboard.js:24
 msgid "Plugin settings and options"
 msgstr ""
 
@@ -746,6 +736,7 @@ msgid "All tracking and analytics data"
 msgstr ""
 
 #: build/admin-dashboard.js:21
+#: build/admin-dashboard.js:24
 msgid "Settings"
 msgstr ""
 
@@ -868,6 +859,22 @@ msgstr ""
 
 #: build/admin-dashboard.js:24
 msgid "Upgrade Pro"
+msgstr ""
+
+#: build/admin-dashboard.js:24
+msgid "Welcome"
+msgstr ""
+
+#: build/admin-dashboard.js:24
+msgid "Demos"
+msgstr ""
+
+#: build/admin-dashboard.js:24
+msgid "Feature Comparison"
+msgstr ""
+
+#: build/admin-dashboard.js:24
+msgid "All Services Section shortcode posts, with their meta data and revisions"
 msgstr ""
 
 #: build/admin-post.js:1
@@ -1304,6 +1311,10 @@ msgstr ""
 
 #: build/blocks/services/index.js:1
 msgid "Icon Settings"
+msgstr ""
+
+#: build/blocks/services/index.js:1
+msgid "Upload Icon?"
 msgstr ""
 
 #: build/blocks/services/index.js:1

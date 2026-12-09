@@ -19,7 +19,7 @@
 Before 2026-12-06 the post type was not checked and any post's first block was rendered. Verified with wp-cli `do_shortcode` (in-memory fake posts, nothing saved): page 121 (first block SSB) and a CPT post give the same output as before; page 241 (first block ATB) and an unrelated post now give ''.
 
 ## Admin list column
-`ServicesSection\CustomColumn` adds a "ShortCode" column. Clicking the readonly input runs `window.copyBPlAdminShortcode(id)`
+`ServicesSection\CustomColumn` adds a "ShortCode" column (`#services-section-shortcode-<id>`). Clicking the readonly input runs a delegated click listener
 (`src/bplugins-admin/post.js` → `build/admin-post.js`), which copies and shows "Copied Successfully!" for 1.5 s.
 
 ## Selector block (removed)

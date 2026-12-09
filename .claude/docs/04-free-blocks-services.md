@@ -94,7 +94,7 @@ Link Settings. The destructure defaults (contentBox/circleBefore objects) were i
 Supports: `align:false`, `reusable:false`, `html:false`. `save: () => null`. The child gets `layout` from its parent through
 `withSelect` in the editor, and from the parent's `data-attributes` on the frontend.
 
-Title and desc are edited inline with `RichText`. On the frontend they are output through `escapeHTML` with `dangerouslySetInnerHTML`.
+Title and desc are edited inline with `RichText`. On the frontend they are output with `dangerouslySetInnerHTML` through `src/utils/safeInlineHTML.js` (2026-12-09): bpl-tools `escapeHTML` (b, strong, i, em, span, a, br allowed) plus a second pass that keeps only quoted style/href/target/rel/class attributes and drops unsafe `href` protocols (sanitizeURL). Normal content renders the same; unquoted `on*` attributes and `javascript:` links are removed. `services/render.php` allow-lists `layout` (default, layout1–8) and `absint`s the column counts.
 
 ## The 8 service layouts (Components/Common/Layouts), all kept
 | Layout | Markup | Specifics |

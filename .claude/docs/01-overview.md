@@ -12,7 +12,7 @@
 | Version | 1.5.0 (`plugin.php` header, `SERVICES_SECTION_VERSION`, readme Stable tag) |
 | Author | bPlugins (package.json author: Wasek Bellah) |
 | Text domain | `services-section` |
-| Requires | WP 6.5+, PHP 7.4+; tested up to 7.1 |
+| Requires | WP 6.5+, PHP 7.4+; tested up to 7.2 |
 | Licensing | None. Freemius-lite SDK removed 2026-12-06. The Pricing/Feature Comparison buy buttons open the Freemius Checkout for product `18628` (ids in `src/bplugins-admin/utils/data.js`) |
 | Docs URL | https://bblockswp.com/docs/services-section-block |
 | Product URL | https://bplugins.com/products/services-section/ |

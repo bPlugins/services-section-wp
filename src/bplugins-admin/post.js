@@ -3,8 +3,8 @@ import { __ } from '@wordpress/i18n';
 import './post.scss';
 
 const copyShortcode = id => {
-	const input = document.querySelector('#bPlAdminShortcode-' + id + ' input');
-	const tooltip = document.querySelector('#bPlAdminShortcode-' + id + ' .tooltip');
+	const input = document.querySelector('#services-section-shortcode-' + id + ' input');
+	const tooltip = document.querySelector('#services-section-shortcode-' + id + ' .tooltip');
 	if (!input || !tooltip) {
 		return;
 	}
@@ -17,9 +17,6 @@ const copyShortcode = id => {
 		tooltip.textContent = __('Copy To Clipboard', 'services-section');
 	}, 1500);
 };
-
-// Kept for backward compatibility with markup that calls it directly.
-window.copyBPlAdminShortcode = copyShortcode;
 
 // ShortCode column in the Services Section posts list (SSB\CustomColumn).
 document.addEventListener('click', e => {

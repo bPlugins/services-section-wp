@@ -16,7 +16,7 @@ Enqueued only on `services_section_page_services_section_demo_page` (ServicesSec
 | `/settings` | Settings with `ajaxAction='services_section_save_uninstall_option'` |
 | `*` | redirect to `/welcome` (old `#/blocks` and `#/activation` links land here) |
 
-`Layout.js` renders bpl-tools `Header` and a static nav: Welcome, Demos, Pricing, Feature Comparison, Settings. No `isPremium`/`hasPro` filtering.
+`Layout.js` renders bpl-tools `Header` and a static nav: Welcome, Demos, Pricing, Feature Comparison, Settings (names translatable since 2026-12-09). No `isPremium`/`hasPro` filtering; `webpack/FreeEditionLoader.js` turns the never-passed `isPremium` prop of bpl-tools Header, Demos, Overview, Welcome and Welcome/Overview into `false` at build time, so the Pro-edition branches are not in the build (same UI). `App.js` passes `cleanupItems` to Settings (what uninstall.php really deletes: shortcode posts with meta/revisions, plugin options). Demos: the 8 Pro-only block demos are titled "… (Pro)"; the unused `type: 'iframe'` keys and the commented remote media URLs were removed from `utils/data.js` (2026-12-09).
 
 Removed on 2026-12-05: the Blocks route (enable/disable grid, `utils/blocks.js`, `hooks/useBlocksSettings.js`, `ssbGetBlocks` AJAX)
 and the Activation route (licence key UI, `LicenseActivation.php`). The free plugin has only 2 blocks, which belong together, so there is nothing to toggle.
@@ -28,7 +28,7 @@ and the Activation route (licence key UI, `LicenseActivation.php`). The free plu
 - The release-notes text inside data.js still mentions LicenseActivation (history, left as is).
 
 ## CPT list helper (src/bplugins-admin/post.js → build/admin-post.js)
-Defines `window.copyBPlAdminShortcode`. post.scss styles the ShortCode column input and tooltip.
+Delegated click listener that copies the shortcode of `#services-section-shortcode-<id>` (no global function since 2026-12-09). post.scss styles the ShortCode column input and tooltip.
 
 ## Settings page
 bpl-tools `Admin/Settings`: the "delete data on uninstall" toggle opens a confirm dialog (type `DELETE`), then posts
