@@ -171,7 +171,7 @@ No page, in the editor or on the frontend, loads a font from Google: the Google 
 
 == Credits ==
 
-* Font Awesome Free 6.4.2 icons and fonts (bundled) – Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT – https://fontawesome.com/license/free
+* Font Awesome Free 6.7.2 icons and fonts (bundled) – Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT – https://fontawesome.com/license/free
 * Lato and Roboto fonts used by the admin dashboard (bundled) – SIL Open Font License 1.1 – https://openfontlicense.org
 * JavaScript libraries compiled into `build/` (all MIT License): immer 10.1.1 (https://github.com/immerjs/immer), React Router 7.9.4 with react-router-dom (https://github.com/remix-run/react-router) and the `react-dom/client` entry of React DOM 18.3.1 (https://github.com/facebook/react; React itself comes from WordPress).
 
@@ -189,6 +189,7 @@ No page, in the editor or on the frontend, loads a font from Google: the Google 
 * **Improved:** Admin strings from the shared bpl-tools library carry the `services-section` text domain, and the dashboard and shortcode scripts load their translations.
 * **Changed:** No upgrade card in the block settings, and the Plugins screen links and the Help & Demos menu item use the normal WordPress colours.
 * **Improved:** Safer output of service titles and descriptions, stricter checks of the layout and column values, and more accurate texts on the Help & Demos pages.
+* **Updated:** Bundled Font Awesome Free from 6.4.2 to 6.7.2. All icons chosen before keep working.
 
 = 1.4.8 - 02 December, 26 =
 * **New:** Added a Black Friday deal page with live sale prices; the promotional banner and plugin action link now open it.

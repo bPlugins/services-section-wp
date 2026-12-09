@@ -10,6 +10,11 @@ Found during exploration on 2026-12-05. Items that the Pro cleanup (same day) fi
 8. 🟡 **CSS "false" output.** Template literals such as `${showBorderDiv && \`background…\`}` and `${layout==='layout6' && …}` print the text `false` into the CSS. Browsers drop the invalid declaration, but the output is noisy. Files: services and service `Components/Common/Style.js`.
 12. 🟡 **Changing a layout overwrites custom styling** of the parent and all children (`handleLayoutAttributes`). This is documented in the help text, but the loss cannot be undone apart from Ctrl+Z.
 14. 🟡 **The frontend depends on JS.** All content is client-rendered from JSON, so there is no content without JS and SEO relies on crawler JS rendering.
+32. 🟠 **Free + Pro both active (allowed since 2026-12-09, Pro guard removed).** Tested with a stand-in Pro built from commit 7256aed (1.4.8 premium code with Freemius), because the real Pro plugin was not available. Check again with the real Pro. Findings:
+    - `services-section-pro` loads first (alphabetical order), so Pro's `services-section/services` and `services-section/service` blocks win. The free plugin's registration of the same names is refused: 2 PHP notices ("Block type … is already registered") on every request while WP_DEBUG is on. The frontend and editor then run Pro's code and assets, not the free fixes (bundled hover image, `safeInlineHTML`, FA 6.7.2).
+    - `AdminMenu::redirectLegacyDemoPage()` (free) redirects `page=ssb_demo_page` to `services_section_demo_page`. If Pro still uses `ssb_demo_page`, Pro's Help & Demos page cannot be opened (302 to the free page). The menu shows two "Help & Demos" items.
+    - The `services_section` post type is registered twice (the free plugin's runs last and wins). The `[services_section]` shortcode is the free plugin's (`ServicesSection\Shortcode`).
+    - No fatal error and no function, class or constant name clash: Pro uses `SSB_*`, `ss_fs` and the `SSB` namespace, while free uses `SERVICES_SECTION_*` and `ServicesSection`.
 
 ## Security and hardening
 

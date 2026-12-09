@@ -2,6 +2,39 @@
 
 Newest first. Each entry: date, what changed, files touched, docs updated.
 
+## 2026-12-09: Pro guard removed: free and Pro can both be active
+- **Request:** no special code for Pro; the free plugin and Pro must both be able to be active. Change only this; no version change, no commit.
+- **Code:** `plugin.php` no longer has the `if ( ! ( in_array( 'services-section-pro/plugin.php', active_plugins ) || … ) )` wrapper or its comment. The body (constants, require, action links) is unchanged, only de-indented. `uninstall.php`'s Pro-folder check is kept on purpose: it only stops the free uninstall from deleting the post type and options that Pro shares.
+- **Tests:**
+  - PHP lint OK.
+  - Free alone, UI capture (editor + frontend + admin): no JSON difference from the previous runs. Pixels: only the known FA anti-aliasing in `editor-inspector-child.png`. 0 debug.log lines.
+  - Both active, using a temporary stand-in Pro from commit 7256aed (the real Pro is not on this machine), with outgoing HTTP blocked by a temporary mu-plugin. Both stay active and there is no fatal error. Conflicts found are in docs/10 #32: block double registration (2 notices per request, Pro's blocks win), the legacy `ssb_demo_page` redirect hides Pro's Help page, and the post type is registered twice.
+  - Clean-up: stand-in folder deleted (no uninstall run), mu-plugin and folder removed, `active_plugins` restored exactly, options list unchanged (the existing `fs_accounts` record only got newer timestamps), auto-drafts 391–395 and the test session token deleted.
+  - Free alone afterwards: blocks, post type and shortcode owned by free, pages 200, 0 debug.log lines.
+- **Docs updated:** docs/02, 10 (#32), 11.
+
+## 2026-12-09: Font Awesome Free 6.4.2 → 6.7.2 (review artifact LIB-1)
+- **Request:** use the latest Font Awesome so LIB-1 ("Font Awesome is out of date") is fixed; no version change, no commit, old users' icons must keep working.
+- **Version chosen:** 6.7.2, the latest 6.x. 7.x was not used: it renames and changes icons, and old posts store class names such as `fa-brands fa-wordpress`.
+- **Files:**
+  - `includes/assets/css/font-awesome.min.css`: built from the npm package `@fortawesome/fontawesome-free@6.7.2`'s `css/all.min.css`, using the same recipe as the old file (woff2 sources and the `fa-v4compatibility` @font-face removed, CRLF). The recipe reproduces the old 6.4.2 file byte for byte from 6.4.2's `all.min.css`. One addition: `.fa-arrow-turn-right` is added to the `.fa-share` rule; 6.4.2 had it as an alias and 6.5+ dropped it.
+  - `includes/assets/webfonts/fa-{brands-400,regular-400,solid-900}.ttf`: replaced with the 6.7.2 files.
+  - `includes/ssbPlugin/inc/Enqueue.php`: style version `6.7.2` on both lines.
+  - `readme.txt`: Credits line says 6.7.2, plus a 1.5.0 changelog line.
+  - No JS change, no rebuild.
+- **Checks:**
+  - All 2,457 icon classes of 6.4.2 exist in 6.7.2 with the same glyph codes (36 new).
+  - The 3 fonts lost no glyph (brands 576→599, regular 436→436, solid 1964→1976).
+  - Every class in the CSS points only at the 3 bundled .ttf files.
+  - Of the 1,927 icon names in the bpl-tools icon picker, 64 were missing with 6.4.2 and 30 with 6.7.2. The 30 are 7.x-only names, which already showed blank before.
+  - The 6.7.2 CSS draws the glyph only together with a style class (`fa`, `fas`, `far`, `fab`, `fa-solid`, `fa-regular` or `fa-brands`). The picker and every default always save one, so saved icons are not affected.
+- **Tests:**
+  - UI capture before/after (editor + frontend): 29,229 values, no JSON difference. Pixel difference only in `editor-inspector-child.png` (0.15%, the anti-aliasing of the WordPress icon preview).
+  - Render test of 12 icons (`fas`/`far`/`fab`/`fa`/`fa-solid`/`fa-regular`/`fa-brands`, the alias, new icons): every glyph is drawn, the 3 fonts load and no request fails.
+  - Plugin Check on the packed plugin (`--include-experimental`): no errors. PHP lint of Enqueue.php: OK.
+  - Auto-drafts 387–390 and the test session token were deleted.
+- **Docs updated:** CLAUDE.md, docs/01, 02, 03; LIB-1 rows in AUDIT-REVIEW-STATUS-2026-12-09.md and FINAL-REVIEW-FIX-REPORT-2026-12-09.md.
+
 ## 2026-12-09: Fixes from the "Services Section WP.org Review" artifact (78-rule checklist)
 - **Request:** fix the valid issues of the review artifact without changing old users' content, style, functionality or UI; no version change, no commit. Report: [FINAL-REVIEW-FIX-REPORT-2026-12-09.md](FINAL-REVIEW-FIX-REPORT-2026-12-09.md).
 - **Build:** stopped the services-section `npm start` watcher (with the user's OK); `build/` is a production build again (no maps, no `bpl-icons-*.js`).

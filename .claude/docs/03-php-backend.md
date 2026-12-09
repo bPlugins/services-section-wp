@@ -28,7 +28,7 @@ no `@fs_*` deploy tags (both removed; `@fs_free_only` and the `ss_fs()` Freemius
 - `block_categories_all` → `registerBlockCategory()` prepends `{slug:'services-section', title:'Services Section'}` if it is missing.
 
 ### `ServicesSection\Enqueue` (inc/Enqueue.php)
-- `enqueue_block_assets`: registers the style `fontAwesome` → `includes/assets/css/font-awesome.min.css` (v6.4.2), loaded where `services/block.json` `style` lists it. (`SSB_BLOCK_DATA` localisation removed.)
+- `enqueue_block_assets`: registers the style `services-section-font-awesome` → `includes/assets/css/font-awesome.min.css` (Font Awesome Free 6.7.2 since 2026-12-09), loaded where `services/block.json` `style` lists it. (`SSB_BLOCK_DATA` localisation removed.)
 - `admin_enqueue_scripts($screen)`: when `$typenow === 'services_section'`, it enqueues fontAwesome, `build/blocks/services/view.css`, `build/admin-post.js|css`. On `services_section_page_services_section_demo_page` it also enqueues `build/admin-dashboard.js|css` (deps react, react-dom, wp-util; the `.asset.php` is not used).
 
 ### `ServicesSection\Shortcode` (inc/ShortCode.php), see docs/06
