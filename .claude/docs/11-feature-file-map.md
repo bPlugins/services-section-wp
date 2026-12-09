@@ -2,8 +2,8 @@
 
 | Feature / question | Where |
 |---|---|
-| Plugin bootstrap, Pro guard, constants | `plugin.php` |
-| Is the Pro plugin active? | `plugin.php` Pro guard (free code does not load) |
+| Plugin bootstrap, constants | `plugin.php` |
+| Is the Pro plugin active? | Not checked since 2026-12-09: the free plugin always loads and both can be active (docs/10 #23). `uninstall.php` still keeps the data while the Pro folder exists. |
 | Block registration (services + service) | `includes/ssbPlugin/inc/Init.php` → `registerBlocks()` |
 | Block category "Services Section" | `Init.php` → `registerBlockCategory()` |
 | Font Awesome loading | `includes/ssbPlugin/inc/Enqueue.php` (`fontAwesome` handle) + `services/block.json` style |

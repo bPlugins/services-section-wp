@@ -3,7 +3,7 @@
 ## Folder tree (excluding node_modules / vendor internals)
 ```
 services-section/
-├── plugin.php                 Bootstrap: Pro guard, constants, requires, plugin action links
+├── plugin.php                 Bootstrap: constants, requires, plugin action links (no Pro guard since 2026-12-09)
 ├── index.php                  "Silence is golden" (ABSPATH guard since 2026-12-06)
 ├── assets/images/             logo.png + services-section.svg: dashboard logo/thumbnail, bundled 2026-12-06 (were loaded from ps.w.org)
 ├── package.json / package-lock.json / webpack.config.js / .eslintrc.js / .gitignore (node_modules only)
@@ -19,7 +19,7 @@ services-section/
 │   ├── ssbPlugin/inc/AdminMenu.php        ServicesSection\AdminMenu: "Help & Demos" submenu container
 │   ├── ssbPlugin/inc/CustomColumn.php     ServicesSection\CustomColumn: ShortCode column in CPT list
 │   ├── ssbPlugin/inc/Ajax.php          ServicesSection\Ajax: uninstall-option AJAX only
-│   └── assets/css/font-awesome.min.css + webfonts/  Font Awesome 6.4.2 (brands/regular/solid)
+│   └── assets/css/font-awesome.min.css + webfonts/  Font Awesome 6.7.2 (brands/regular/solid)
 ├── languages/                 services-section.pot only (the empty en_US .po/.mo/.json copies were removed 2026-12-09)
 ├── src/
 │   ├── blocks/services/       Parent block (editor bundle entry; also imports ../service)
@@ -39,10 +39,10 @@ Sibling dependency: `../bpl-tools/` (shared bPlugins component, utility and admi
 
 ## Boot sequence (PHP)
 1. `plugin.php`
-   - Pro guard (2026-12-06, replaces `ss_fs()->set_basename`): if `services-section-pro/plugin.php` is in `active_plugins` (or network `active_sitewide_plugins`), nothing else loads.
+   - No Pro guard since 2026-12-09: the free code always loads, so the free plugin and Services Section Pro can both be active. The guard added on 2026-12-06 stopped everything from loading when `services-section-pro/plugin.php` was active; it was removed on request. Conflicts when both are active: docs/10 #23.
    - Defines `SERVICES_SECTION_VERSION` (`'1.5.0'`), `SERVICES_SECTION_DIR_URL`, `SERVICES_SECTION_DIR_PATH`.
    - Requires `ssbPlugin/plugin.php` (the Deal and promo-banner requires were removed on 2026-12-06).
-   - Adds plugin action links: "Help & Demos", then "Upgrade to Pro" (always; the BFCM deal branch and the `SSB_PromoBanner::is_pro_active()` check went on 2026-12-06. The free code never loads while Pro is active, so that check was always false).
+   - Adds plugin action links: "Help & Demos", then "Upgrade to Pro" (always; the BFCM deal branch and the `SSB_PromoBanner::is_pro_active()` check went on 2026-12-06).
 2. `ssbPlugin/plugin.php` instantiates `ServicesSection\Init`, `AdminMenu`, `Enqueue`, `ShortCode`, `CustomColumn` and `Ajax`.
 3. On `init`, `Init` registers `build/blocks/services` and `build/blocks/service`, and `Shortcode::onInit()` registers the CPT.
 
