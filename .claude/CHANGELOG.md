@@ -2,6 +2,13 @@
 
 Newest first. Each entry: date, what changed, files touched, docs updated.
 
+## 2026-12-09: Fixes from the "Services Section WP.org Review" artifact (78-rule checklist)
+- **Request:** fix the valid issues of the review artifact without changing old users' content, style, functionality or UI; no version change, no commit. Report: [FINAL-REVIEW-FIX-REPORT-2026-12-09.md](FINAL-REVIEW-FIX-REPORT-2026-12-09.md).
+- **Build:** stopped the services-section `npm start` watcher (with the user's OK); `build/` is a production build again (no maps, no `bpl-icons-*.js`).
+- **Code:** `src/utils/safeInlineHTML.js` (new; title/desc in `Frontend/Single/Title.js`, `Desc.js`); `src/blocks/services/render.php` (layout allow-list, absint columns); `plugin.php`, `includes/ssbPlugin/plugin.php` (no function_exists/class_exists wrappers); `ShortCode.php` (dead `item_published`/`item_updated` removed); `CustomColumn.php` + `post.js` (id `services-section-shortcode-<id>`, no global); `App.js` (`cleanupItems`), `Layout.js` + `service/Settings.js` (i18n); `utils/data.js` (Welcome step text, 8 Pro demos labelled "(Pro)", unused `type: 'iframe'` and commented remote URLs removed, 1.5.0 changelog line); `webpack/FreeEditionLoader.js` (new) + `webpack.config.js`; `StripUnusedCssRulesPlugin.js` (`.planBadge.isPro`); `package.json` (license, files, i18n-pot); en_US language files deleted; POT regenerated; readme (Tested up to 7.2, source tag, credits, changelog line).
+- **Tests:** Plugin Check (package, `--include-experimental`) and runtime checks: no errors; PHP lint 19 files; UI capture before/after: 29,395 values, only intended dashboard text changes (Welcome step 4, Settings cleanup list, Demos "(Pro)"); frontend XSS test and shortcode copy test passed; debug.log clean.
+- **Docs updated:** CLAUDE.md, docs/01, 02, 03, 04, 06, 07, 09, 11.
+
 ## 2026-12-08: Help & Demos page slug renamed (audit follow-up)
 - **Request:** the page slug `ssb_demo_page` still used the 3-character prefix; rename it without breaking old users.
 - **PHP:** `includes/ssbPlugin/inc/AdminMenu.php` slug `services_section_demo_page` + new `redirectLegacyDemoPage()` (`admin_menu`, priority PHP_INT_MAX, uses core's `$plugin_page`, `wp_safe_redirect` to the new page; old bookmarks keep their `#/tab`); `Enqueue.php` screen id `services_section_page_services_section_demo_page`; `plugin.php` Plugins-row link. No JS or CSS used the slug, so no rebuild.

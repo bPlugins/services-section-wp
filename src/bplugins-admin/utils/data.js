@@ -175,6 +175,7 @@ export const welcomeInfo = (adminUrl = '') => ({
 				'<strong>Docs:</strong> Added the External services section.',
 				'<strong>Improved:</strong> Plugin code uses the services_section prefix, and all admin strings can be translated.',
 				'<strong>Changed:</strong> No upgrade card in the block settings; the Plugins screen links and the Help & Demos menu item use the normal WordPress colours.',
+				'<strong>Improved:</strong> Safer output of service titles and descriptions, stricter checks of the layout and column values, and more accurate texts on the Help & Demos pages.',
 			]
 		},
 		{

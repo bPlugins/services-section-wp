@@ -188,6 +188,7 @@ No page, in the editor or on the frontend, loads a font from Google: the Google 
 * **Improved:** Plugin code uses the `services_section` prefix (`ServicesSection` namespace). The "delete data on uninstall" setting is read from its old name until it is saved again.
 * **Improved:** Admin strings from the shared bpl-tools library carry the `services-section` text domain, and the dashboard and shortcode scripts load their translations.
 * **Changed:** No upgrade card in the block settings, and the Plugins screen links and the Help & Demos menu item use the normal WordPress colours.
+* **Improved:** Safer output of service titles and descriptions, stricter checks of the layout and column values, and more accurate texts on the Help & Demos pages.
 
 = 1.4.8 - 02 December, 26 =
 * **New:** Added a Black Friday deal page with live sale prices; the promotional banner and plugin action link now open it.
