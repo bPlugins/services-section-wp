@@ -35,6 +35,8 @@ class Shortcode {
             'show_in_rest'       => true,
             'public'             => true,
             'publicly_queryable' => false,
+            // The posts have no front-end page (they are shown through the shortcode), so keep them out of site search.
+            'exclude_from_search' => true,
             'menu_icon'          => 'dashicons-portfolio',
             // New posts start with the Services Section block. No template lock: other
             // blocks can be added too, and displayContent() renders all of them.

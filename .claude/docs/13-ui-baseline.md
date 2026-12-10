@@ -109,7 +109,7 @@ Columns (both pages): **1440 → 3 per row** (cards 426.7px, gap 30px, height 37
 Hover (1440): page 121 = layout3 hover above (lift −15, card orange, circle fills, icon inverts, text white);
 page 241 = default hover (lift −15, bundled hover image fades in, shadow change, button → #4527a4).
 
-Assets loaded on these pages (from SSB): `services-section-font-awesome-css` (`includes/assets/css/font-awesome.min.css` + `webfonts/fa-*.ttf`),
+Assets loaded on these pages (from SSB): `services-section-font-awesome-css` (`includes/assets/css/font-awesome.min.css` + `webfonts/fa-*.woff2`; `.ttf` until 2026-12-10),
 inline `services-section-services-style-inline-css` (view.css), scripts `react`, `react-dom`, `services-section-service-view-script`,
 `services-section-services-view-script`. No external requests. Frontend console: **no errors or warnings**.
 

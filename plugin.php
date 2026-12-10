@@ -3,7 +3,7 @@
  * Plugin Name: Services Section - Block
  * Plugin URI:  https://bplugins.com/products/services-section/
  * Description: Use Services Section Block to provide services of your business to clients with customizable settings.
- * Version: 1.5.0
+ * Version: 1.5.1
  * Requires at least: 6.5
  * Requires PHP: 7.4
  * Author: bPlugins
@@ -15,7 +15,7 @@
 
 if ( !defined( 'ABSPATH' ) ) { exit; }
 
-define( 'SERVICES_SECTION_VERSION', '1.5.0' );
+define( 'SERVICES_SECTION_VERSION', '1.5.1' );
 define( 'SERVICES_SECTION_DIR_URL', plugin_dir_url( __FILE__ ) );
 define( 'SERVICES_SECTION_DIR_PATH', plugin_dir_path( __FILE__ ) );
 

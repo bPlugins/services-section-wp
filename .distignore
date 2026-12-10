@@ -10,3 +10,4 @@
 *.zip
 *.map
 *.stackdump
+package-lock.json

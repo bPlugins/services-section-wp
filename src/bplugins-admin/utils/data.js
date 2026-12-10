@@ -165,6 +165,18 @@ export const welcomeInfo = (adminUrl = '') => ({
 	changelogs: [
 		{
 			type: 'update',
+			version: '1.5.1 - 10 December, 26',
+			list: [
+				'<strong>Changed:</strong> The Pricing and Feature Comparison pages use plan data bundled with the plugin, so the admin pages make no request to bplugins.com. The "Our Plugins" page, which could install and activate other plugins, was removed.',
+				'<strong>Fixed:</strong> When the plugin is deleted, the data shared with Services Section Pro is kept while Pro is installed, also when the plugin folder is a symlink.',
+				'<strong>Improved:</strong> Links in service titles and descriptions are checked after HTML entities are decoded, so encoded javascript: links are removed.',
+				'<strong>Changed:</strong> Services Section posts no longer appear in the site search (they have no page of their own and are shown through the shortcode).',
+				'<strong>Improved:</strong> Unused code and styles removed from the plugin and its build.',
+				'<strong>Updated:</strong> Bundled Font Awesome Free from 6.7.2 to 7.3.1 (WOFF2 fonts). Icons chosen before keep working and keep their size.',
+			]
+		},
+		{
+			type: 'update',
 			version: '1.5.0 - 07 December, 26',
 			list: [
 				'<strong>Changed:</strong> The plugin now contains only free code. All 9 layouts are selectable, and no feature is locked or checks a license.',
@@ -177,7 +189,7 @@ export const welcomeInfo = (adminUrl = '') => ({
 				'<strong>Improved:</strong> Plugin code uses the services_section prefix, and all admin strings can be translated.',
 				'<strong>Changed:</strong> No upgrade card in the block settings; the Plugins screen links and the Help & Demos menu item use the normal WordPress colours.',
 				'<strong>Improved:</strong> Safer output of service titles and descriptions, stricter checks of the layout and column values, and more accurate texts on the Help & Demos pages.',
-				'<strong>Changed:</strong> The Pricing and Feature Comparison pages use plan data bundled with the plugin, so the admin pages make no request to bplugins.com. The "Our Plugins" page, which could install and activate other plugins, was removed.',
+				'<strong>Updated:</strong> Bundled Font Awesome Free from 6.4.2 to 6.7.2. All icons chosen before keep working.',
 			]
 		},
 		{

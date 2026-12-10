@@ -1,7 +1,7 @@
 # 06 — CPT, shortcode and ClipBoard
 
 ## Custom post type `services_section` (includes/ssbPlugin/inc/ShortCode.php → `ServicesSection\Shortcode::onInit`)
-- label "Services Section", menu icon `dashicons-portfolio`, `public: true`, `publicly_queryable: false`, `show_in_rest: true`.
+- label "Services Section", menu icon `dashicons-portfolio`, `public: true`, `publicly_queryable: false`, `exclude_from_search: true` (since 1.5.1: the posts have no front-end page, so they stay out of site search), `show_in_rest: true`.
 - The admin menu slug `edit.php?post_type=services_section` is the parent of "Help & Demos".
 - **template** (new posts only): always `[['services-section/services']]`. (The premium branch that used the selector block was removed. Free sites already got this template before.)
 - **No template lock** since 2026-12-06 (WordPress.org review #48): `template_lock: 'all'` was removed. The CPT editor now shows the block inserter and the root mover/remove controls, so other blocks can be added. Posts saved before hold exactly one root block.

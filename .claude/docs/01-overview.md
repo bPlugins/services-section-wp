@@ -9,7 +9,7 @@
 |---|---|
 | Plugin name | Services Section - Block |
 | Folder | `services-section/` (main file `plugin.php`) |
-| Version | 1.5.0 (`plugin.php` header, `SERVICES_SECTION_VERSION`, readme Stable tag) |
+| Version | 1.5.1 (`plugin.php` header, `SERVICES_SECTION_VERSION`, readme Stable tag) |
 | Author | bPlugins (package.json author: Wasek Bellah) |
 | Text domain | `services-section` |
 | Requires | WP 6.5+, PHP 7.4+; tested up to 7.2 |
@@ -37,7 +37,7 @@ On a free site this output is the same as before the cleanup, because these bloc
 - Services Section block. The "Choose a Layout" select offers `default` and `layout1` (plus the current layout if it is another one).
 - **All 9 toolbar templates** (BplBlockPreview: Default, Layout-1 … Layout-8) are available. They applied for free users before the cleanup too,
   because `BplBlockPreview` ignored `isPro`. So layouts 2–8 remain fully supported: markup, CSS and layout-specific free controls.
-- Columns per device, background, item min-height, alignment, Link In, icon library (Font Awesome 6.7.2) or uploaded image icon,
+- Columns per device, background, item min-height, alignment, Link In, icon library (Font Awesome 7.3.1) or uploaded image icon,
   colours, link URL, layout-specific free controls (layout3 circle size and bg, layout4 after-background, layout5/6 content-box bg, layout8 border-div colour).
 - Shortcode CPT.
 
