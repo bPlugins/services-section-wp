@@ -2,6 +2,20 @@
 
 Newest first. Each entry: date, what changed, files touched, docs updated.
 
+## 2026-12-10: Feature Comparison — layouts are free (matches readme)
+- **Request:** make the Pro-only "Layouts 2–8 with Pro Styles" row free, in line with readme.txt. Only this.
+- `src/bplugins-admin/utils/product-18628.json`: the Pro row "Layouts 2&ndash;8 with Pro Styles" is renamed "9 Layouts: Default and Layout 1 to Layout 8" (the readme's wording), and the same row is added to the Free plan, so the table shows ✓ Free ✓ Pro. Nothing else in the JSON changed.
+- `npm run build`: only `build/admin-dashboard.{js,asset.php}` changed.
+- **Checked in the browser:**
+  - Feature Comparison shows the row without "Pro only", and "11 features are exclusive to Pro" (was 12).
+  - Pricing still renders. No console errors. Test token deleted.
+- Not committed (not asked).
+
+## 2026-12-10: readme — no bpl-tools version
+- **Request:** the readme should give only the public bpl-tools URL, no tag or version.
+- `readme.txt` (Source code and build): removed "Every file in `build/` of this release is built with bpl-tools version 2.0.1" and its `tree/v2.0.1` link. The line now ends after the github.com/bPlugins/bpl-tools link.
+- Not committed (not asked).
+
 ## 2026-12-10: Uninstall feature removed (user's request)
 - **Request:** remove `uninstall.php` and the code related to it, then push to git `main`.
 - **Deleted:**
