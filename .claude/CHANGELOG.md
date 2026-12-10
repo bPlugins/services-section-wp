@@ -2,6 +2,27 @@
 
 Newest first. Each entry: date, what changed, files touched, docs updated.
 
+## 2026-12-10: WordPress.org review email fixes (phoning home, WP_PLUGIN_DIR, changing active plugins)
+- **Request:** fix the 3 issues of the review email without breaking old users, style, functionality or UI; test; report. No version change and no commit were asked for (the email wants a new version for SVN: the user decides). Report: [WPORG-EMAIL-3-ISSUES-FIX-REPORT-2026-12-10.md](WPORG-EMAIL-3-ISSUES-FIX-REPORT-2026-12-10.md).
+- **1. Phoning home:**
+  - New `src/bplugins-admin/utils/product-18628.json`: `id`, `slug`, `title` and `plans` of the API response of 2026-12-10.
+  - New `src/bplugins-admin/utils/bundledProduct.js`: returns that data in the shape of a fetch Response.
+  - New `webpack/BundledProductLoader.js`, registered in `webpack.config.js`: replaces the api.bplugins.com `fetch()` in bpl-tools Pricing/FeatureCompare and fails the build if that fetch is not found exactly once.
+  - readme: the External services section says no service is contacted; the api.bplugins.com and WordPress.org (Our Plugins) entries were removed.
+- **2. uninstall.php:** `WP_PLUGIN_DIR . '/services-section-pro/plugin.php'`.
+- **3. Changing active plugins:** `App.js` no longer has the OurPlugins import and route (old `#/our-plugins` goes to Welcome), and `data.js` has `displayOurPlugins: false`.
+- **Changelog:** a line in readme 1.5.0 and in `data.js`.
+- **Build:**
+  - `npm run build`: only `build/admin-dashboard.{js,css,asset.php}` change; the block files are byte-identical to commit 5177a7e. No `api.bplugins.com`, `wp/v2/plugins`, `api.wordpress.org` or `ps.w.org` left in `build/`.
+  - The user's `npm start` watcher (started 07:51) was stopped for the build. A new one started from the user's terminal at 08:01:54 and turned `build/` into a dev build again, so it was left running. The release build was checked in a scratch output folder, with the same result.
+- **Tests:**
+  - UI capture editor + frontend + admin vs 2026-12-09: 29,390 values, only difference = no "Our Plugins" header button on the 5 dashboard pages. Prices, plans and features are unchanged. 59 screenshots within tolerance.
+  - Network test of all dashboard routes: no request to bplugins.com, Freemius or WordPress.org APIs (only WordPress core's Gravatar and emoji). `#/our-plugins` opens Welcome. Buy buttons are still Freemius checkout links in a new tab. No JS errors.
+  - uninstall.php dry run: data kept with a Pro folder present, deleted without it (only when the setting is on).
+  - PHP lint; Plugin Check (package with the release build, `--include-experimental`): no errors. debug.log: 0 new lines.
+  - Clean-up: auto-drafts 396–397 and the test session token deleted.
+- **Docs updated:** CLAUDE.md, docs/01, 03, 07, 10, 11, 13; docs/02 and 11 cross-reference fixed (docs/10 #32, was written as #23).
+
 ## 2026-12-09: Pro guard removed: free and Pro can both be active
 - **Request:** no special code for Pro; the free plugin and Pro must both be able to be active. Change only this; no version change, no commit.
 - **Code:** `plugin.php` no longer has the `if ( ! ( in_array( 'services-section-pro/plugin.php', active_plugins ) || … ) )` wrapper or its comment. The body (constants, require, action links) is unchanged, only de-indented. `uninstall.php`'s Pro-folder check is kept on purpose: it only stops the free uninstall from deleting the post type and options that Pro shares.

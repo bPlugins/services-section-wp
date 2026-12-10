@@ -1,0 +1,109 @@
+{
+	"id": "18628",
+	"slug": "services-section",
+	"title": "Services Section",
+	"plans": [
+		{
+			"id": "30790",
+			"name": "free",
+			"title": "Free",
+			"description": null,
+			"features": [
+				{
+					"title": "Built-In Icon Library &amp; Image Upload",
+					"description": null
+				},
+				{
+					"title": "Ready-Made Service Templates",
+					"description": null
+				},
+				{
+					"title": "Custom Typography for Content",
+					"description": null
+				}
+			]
+		},
+		{
+			"id": "30791",
+			"name": "pro",
+			"title": "Pro",
+			"description": null,
+			"pricing": [
+				{
+					"licenses": 1,
+					"lifetime": 29
+				},
+				{
+					"licenses": 3,
+					"lifetime": 69
+				},
+				{
+					"licenses": null,
+					"lifetime": 199
+				}
+			],
+			"features": [
+				{
+					"title": "Built-In Icon Library &amp; Image Upload",
+					"description": null
+				},
+				{
+					"title": "Ready-Made Service Templates",
+					"description": null
+				},
+				{
+					"title": "Custom Typography for Content",
+					"description": null
+				},
+				{
+					"title": "Layouts 2&ndash;8 with Pro Styles",
+					"description": null
+				},
+				{
+					"title": "Advanced Padding &amp; Spacing",
+					"description": null
+				},
+				{
+					"title": "Full Border &amp; Radius Control",
+					"description": null
+				},
+				{
+					"title": "Directional Animation Settings",
+					"description": null
+				},
+				{
+					"title": "Decorative Border Layer in Layout 8",
+					"description": null
+				},
+				{
+					"title": "Advanced Shadow &amp; Hover Effects",
+					"description": null
+				},
+				{
+					"title": "Flexible Item Linking Options",
+					"description": null
+				},
+				{
+					"title": "Open Links in New Tab",
+					"description": null
+				},
+				{
+					"title": "Circle Background Opacity",
+					"description": null
+				},
+				{
+					"title": "Hover Opacity Controls",
+					"description": null
+				},
+				{
+					"title": "Box Radius Customization",
+					"description": null
+				},
+				{
+					"title": "Border Style, Width &amp; Color",
+					"description": null
+				}
+			]
+		}
+	]
+}

@@ -51,5 +51,5 @@ so any value already saved (for example by a former Pro user, or a template) kee
 2. **Frontend:** server-rendered wrappers hydrated by React.
 3. **Admin menu "Services Section"** (CPT `services_section`, dashicons-portfolio):
    - All posts list with a **ShortCode** column (click to copy).
-   - **Help & Demos** (`services_section_demo_page`): React dashboard with Welcome, Demos, Pricing, Feature Comparison and Settings (plus hidden Our Plugins).
+   - **Help & Demos** (`services_section_demo_page`): React dashboard with Welcome, Demos, Pricing, Feature Comparison and Settings. Pricing and Feature Comparison use bundled plan data. There has been no Our Plugins page since 2026-12-10.
 4. **Plugins screen:** "Help & Demos" and "Upgrade to Pro" action links.

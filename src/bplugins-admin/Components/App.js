@@ -5,7 +5,6 @@ import Welcome from '../../../../bpl-tools/Admin/Welcome';
 import Demos from '../../../../bpl-tools/Admin/Demos';
 import Pricing from '../../../../bpl-tools/Admin/Pricing';
 import FeatureCompare from '../../../../bpl-tools/Admin/FeatureCompare';
-import OurPlugins from '../../../../bpl-tools/Admin/OurPlugins';
 import Settings from '../../../../bpl-tools/Admin/Settings';
 
 import Layout from './Layout';
@@ -33,7 +32,7 @@ const App = (props) => {
 
 				<Route path='feature-comparison' element={<FeatureCompare plans={['free', 'pro']} {...props} />} />
 
-				<Route path='our-plugins' element={<OurPlugins {...props} />} />
+				{/* No "Our Plugins" page: it installed and activated other plugins (WordPress.org guideline). Old #/our-plugins links go to Welcome. */}
 
 				<Route path='settings' element={<Settings {...props} ajaxAction='services_section_save_uninstall_option' cleanupItems={cleanupItems} />} />
 

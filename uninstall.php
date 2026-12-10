@@ -48,8 +48,8 @@ function services_section_uninstall_delete_site_data() {
 }
 
 // The Pro version uses the same post type and options: keep the data while it is installed.
-// The Pro plugin folder sits next to this one (dirname( __DIR__ ) is the plugins directory).
-if ( ! file_exists( dirname( __DIR__ ) . '/services-section-pro/plugin.php' ) ) {
+// WP_PLUGIN_DIR is the plugins directory even when this plugin is symlinked from elsewhere.
+if ( ! file_exists( WP_PLUGIN_DIR . '/services-section-pro/plugin.php' ) ) {
 	if ( is_multisite() ) {
 		$services_section_site_ids = get_sites(
 			array(

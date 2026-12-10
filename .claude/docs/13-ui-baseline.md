@@ -127,7 +127,7 @@ missing id and unknown id return an empty string.
   `https://bplugins.com/products/services-section/pricing/?utm_source=admin&utm_medium=plugins`, `_blank`).
 - **CPT list** "Services Section" (menu icon dashicons-portfolio). Columns: Title, **ShortCode**, Date. Empty state "There was no Service please add one".
   Submenu: Services Section, Add New Service, Help & Demos. (No rows, so the copy input could not be captured; see docs/06.)
-- **Help & Demos** (`#ssbCurrentBplDashboard`), header "Services Section v1.5.0", "Our Plugins", "Upgrade Pro"; nav Welcome · Demos · Pricing · Feature Comparison · Settings.
+- **Help & Demos** (`#ssbCurrentBplDashboard`), header "Services Section v1.5.0", "Upgrade Pro" (the "Our Plugins" button was removed on 2026-12-10); nav Welcome · Demos · Pricing · Feature Comparison · Settings.
   - `#/welcome`: "Welcome to Services Section", features 8+ Layouts / Shortcode / Grid / Columns, buttons Start Now, Read Documentation, View Demos, Upgrade to Pro; Getting Started tabs Gutenberg / Shortcode / Elementor / PHP; Release Notes; "Go Services Section Pro & Unlock More!".
   - `#/demos`: "See the Services Section in action", 18 filter chips (All, Default, Layout 1–8, Centered Circle, Elegant Cards, Feature Spotlight, Glow Cards, Layered Cards, Minimal Features, Ribbon Cards, Vertical Timeline), "17 demos", cards open the iframe preview modal.
   - `#/pricing`: "Pick the plan that fits your project": Single Site $29, 3 Sites $69 (MOST POPULAR), Unlimited Sites $199, "Buy Now ➜" (Freemius checkout), FAQ (prices are fetched, can change).

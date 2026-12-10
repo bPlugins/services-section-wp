@@ -12,9 +12,12 @@ Enqueued only on `services_section_page_services_section_demo_page` (ServicesSec
 | `/demos` | Demos (`demoInfo`); since 2026-12-07 each card is a new-tab link to bblockswp.com, no iframe |
 | `/pricing` | Pricing (`pricingInfo`) |
 | `/feature-comparison` | FeatureCompare (plans free/pro) |
-| `/our-plugins` | OurPlugins (not in the nav) |
 | `/settings` | Settings with `ajaxAction='services_section_save_uninstall_option'` |
-| `*` | redirect to `/welcome` (old `#/blocks` and `#/activation` links land here) |
+| `*` | redirect to `/welcome` (old `#/blocks`, `#/activation` and `#/our-plugins` links land here) |
+
+**WordPress.org review fixes (2026-12-10):**
+- **No request to api.bplugins.com.** bpl-tools Pricing and FeatureCompare fetch the product data when they mount. `webpack/BundledProductLoader.js` (pre-loader for `bpl-tools/Admin/(Pricing|FeatureCompare)/index.js`) replaces that one `fetch()` with `src/bplugins-admin/utils/bundledProduct.js`. The helper returns `src/bplugins-admin/utils/product-18628.json` in the shape of a fetch Response; the JSON holds only `id`, `slug`, `title` and `plans` from the API response of 2026-12-10. The pages look the same. The build fails if a component no longer has exactly one such fetch. To update the prices, replace the plans in the JSON and rebuild. The buy buttons are still plain links to checkout.freemius.com (new tab).
+- **No "Our Plugins" page.** It installed and activated other plugins through `/wp/v2/plugins`, which WordPress.org does not allow. The route and import are removed from `App.js`, and `displayOurPlugins: false` in `utils/data.js` hides the header button. The OurPlugins code and CSS are no longer in the build.
 
 `Layout.js` renders bpl-tools `Header` and a static nav: Welcome, Demos, Pricing, Feature Comparison, Settings (names translatable since 2026-12-09). No `isPremium`/`hasPro` filtering; `webpack/FreeEditionLoader.js` turns the never-passed `isPremium` prop of bpl-tools Header, Demos, Overview, Welcome and Welcome/Overview into `false` at build time, so the Pro-edition branches are not in the build (same UI). `App.js` passes `cleanupItems` to Settings (what uninstall.php really deletes: shortcode posts with meta/revisions, plugin options). Demos: the 8 Pro-only block demos are titled "… (Pro)"; the unused `type: 'iframe'` keys and the commented remote media URLs were removed from `utils/data.js` (2026-12-09).
 

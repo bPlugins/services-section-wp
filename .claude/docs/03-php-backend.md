@@ -67,5 +67,5 @@ Orphaned (no longer read or written, left in the DB of existing sites, harmless)
 - `service/render.php` sanitises `link` with `esc_url` before JSON-encoding it.
 - No nopriv AJAX endpoints remain.
 - Block CSS (built in JS by both `Components/Common/Style.js`) uses `src/utils/cssSafe.js` since 2026-12-06 (review #37): a copy of the attributes without control characters and `{ } < > ;` (URL keys keep `{ } ;`). Saved attributes are not changed. See docs/08.
-- `uninstall.php` checks for the Pro plugin with `file_exists( dirname( __DIR__ ) . '/services-section-pro/plugin.php' )` (was `WP_PLUGIN_DIR . …`, review #14; same folder).
+- `uninstall.php` checks for the Pro plugin with `file_exists( WP_PLUGIN_DIR . '/services-section-pro/plugin.php' )`. History: review sheet #14 (2026-12-06) moved it to `dirname( __DIR__ )`, and the WordPress.org reviewer asked for `WP_PLUGIN_DIR` again on 2026-12-10, because a symlinked plugin can live outside the plugins folder. Keep `WP_PLUGIN_DIR`.
 - Plugin header has `Requires at least: 6.5` and `Requires PHP: 7.4` (same as the readme) since 2026-12-06 (review #16/#39).
