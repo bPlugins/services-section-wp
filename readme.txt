@@ -172,7 +172,7 @@ No page, in the editor or on the frontend, loads a font from Google: the Google 
 
 = 1.5.1 - 10 December, 26 =
 * **Changed:** The Pricing and Feature Comparison pages use plan data bundled with the plugin, so the admin pages make no request to bplugins.com. The "Our Plugins" page, which could install and activate other plugins, was removed.
-* **Fixed:** When the plugin is deleted, the data shared with Services Section Pro is kept while Pro is installed, also when the plugin folder is a symlink.
+* **Removed:** The uninstall routine and its "Delete data on uninstall" setting (Help & Demos → Settings). Deleting the plugin no longer deletes anything: Services Section posts and settings stay in the database.
 * **Improved:** Links in service titles and descriptions are checked after HTML entities are decoded, so encoded `javascript:` links are removed.
 * **Changed:** Services Section posts no longer appear in the site search (they have no page of their own and are shown through the shortcode).
 * **Improved:** Unused code and styles removed from the plugin and its build.

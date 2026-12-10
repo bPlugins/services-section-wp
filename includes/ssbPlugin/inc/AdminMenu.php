@@ -41,10 +41,7 @@ class AdminMenu  {
                 data-info='<?php echo esc_attr( wp_json_encode( [
                     'version' => SERVICES_SECTION_VERSION,
                     'adminUrl' => admin_url(),
-                    'pluginUrl' => SERVICES_SECTION_DIR_URL,
-                    // Saved as 'ssbDeleteDataOnUninstall' up to 1.4.8: that value is used until the setting is saved again.
-                    'deleteDataOnUninstall' => (bool) get_option( 'services_section_delete_data_on_uninstall', get_option( 'ssbDeleteDataOnUninstall', false ) ),
-                    'uninstallNonce' => wp_create_nonce( 'services_section_save_uninstall_option' )
+                    'pluginUrl' => SERVICES_SECTION_DIR_URL
                 ] ) ); ?>'
             ></div>
         <?php

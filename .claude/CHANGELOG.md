@@ -2,6 +2,28 @@
 
 Newest first. Each entry: date, what changed, files touched, docs updated.
 
+## 2026-12-10: Uninstall feature removed (user's request)
+- **Request:** remove `uninstall.php` and the code related to it, then push to git `main`.
+- **Deleted:**
+  - `uninstall.php`, `includes/ssbPlugin/inc/Ajax.php` and `webpack/SettingsDefaultsLoader.js`.
+- **Changed:**
+  - `includes/ssbPlugin/plugin.php`: no Ajax require or instance.
+  - `inc/AdminMenu.php`: no `deleteDataOnUninstall`/`uninstallNonce` in `data-info`.
+  - `src/bplugins-admin/Components/App.js`: no Settings import, route or `cleanupItems`; old `#/settings` links go to Welcome.
+  - `Layout.js`: no Settings nav item.
+  - `utils/data.js`: no uninstall props.
+  - `webpack.config.js`: no SettingsDefaultsLoader rule.
+  - `package.json` `files`: no `uninstall.php`.
+  - `readme.txt` and `data.js` changelog 1.5.1: the "Fixed … Pro is installed … symlink" line is replaced by "Removed: the uninstall routine and its setting".
+- **Effect:** deleting the plugin no longer deletes anything. The old options stay unread in existing databases.
+- **Build:** `npm run build` changed `admin-dashboard.{js,css,asset.php}` only. 0 `save_uninstall_option`/`deleteDataOnUninstall`/`defaultCleanupItems` in `build/`.
+- **Tests:**
+  - PHP lint: 10 files OK.
+  - admin-ajax with the old action returns 400.
+  - Admin capture against the previous one: the differences are the Settings nav item gone, `#/settings` → `#/welcome` and the changelog line. No console errors.
+  - Plugin Check (packed): no errors. Test token deleted.
+- **Docs updated:** CLAUDE.md, docs/02, 03, 07, 09, 11, 13.
+
 ## 2026-12-10: Font Awesome Free 7.3.1 (from 6.7.2)
 - **Request:** use the latest Font Awesome (7), then check old users, style, functionality and UI. No commit or push was asked for.
 - **Files:**
