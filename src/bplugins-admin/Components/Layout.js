@@ -7,8 +7,7 @@ const navigation = [
 	{ name: __('Welcome', 'services-section'), href: '/welcome' },
 	{ name: __('Demos', 'services-section'), href: '/demos' },
 	{ name: __('Pricing', 'services-section'), href: '/pricing' },
-	{ name: __('Feature Comparison', 'services-section'), href: '/feature-comparison' },
-	{ name: __('Settings', 'services-section'), href: '/settings' }
+	{ name: __('Feature Comparison', 'services-section'), href: '/feature-comparison' }
 ];
 
 const Layout = (props) => {

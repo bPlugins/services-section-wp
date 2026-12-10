@@ -7,7 +7,6 @@
 	"main": "build/services/index.js",
 	"files": [
 		"plugin.php",
-		"uninstall.php",
 		"index.php",
 		"readme.txt",
 		"assets",

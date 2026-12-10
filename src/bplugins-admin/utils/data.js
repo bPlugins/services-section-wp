@@ -2,7 +2,7 @@ const slug = 'services-section';
 
 
 export const dashboardInfo = (info) => {
-	const { version, adminUrl, deleteDataOnUninstall, uninstallNonce, pluginUrl = '' } = info;
+	const { version, adminUrl, pluginUrl = '' } = info;
 
 	return {
 		name: 'Services Section',
@@ -31,8 +31,6 @@ export const dashboardInfo = (info) => {
 			public_key: 'pk_e9793d569da544eb6078cf6a751f1',
 		},
 		adminUrl,
-		deleteDataOnUninstall,
-		uninstallNonce,
 		pluginUrl,
 		startButton: {
 			label: 'Start Now',
@@ -168,7 +166,7 @@ export const welcomeInfo = (adminUrl = '') => ({
 			version: '1.5.1 - 10 December, 26',
 			list: [
 				'<strong>Changed:</strong> The Pricing and Feature Comparison pages use plan data bundled with the plugin, so the admin pages make no request to bplugins.com. The "Our Plugins" page, which could install and activate other plugins, was removed.',
-				'<strong>Fixed:</strong> When the plugin is deleted, the data shared with Services Section Pro is kept while Pro is installed, also when the plugin folder is a symlink.',
+				'<strong>Removed:</strong> The uninstall routine and its "Delete data on uninstall" setting (Help &amp; Demos → Settings). Deleting the plugin no longer deletes anything: Services Section posts and settings stay in the database.',
 				'<strong>Improved:</strong> Links in service titles and descriptions are checked after HTML entities are decoded, so encoded javascript: links are removed.',
 				'<strong>Changed:</strong> Services Section posts no longer appear in the site search (they have no page of their own and are shown through the shortcode).',
 				'<strong>Improved:</strong> Unused code and styles removed from the plugin and its build.',

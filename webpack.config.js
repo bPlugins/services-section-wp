@@ -55,12 +55,6 @@ module.exports = {
 				enforce: 'pre',
 				use: [ path.resolve( __dirname, 'webpack/BundledProductLoader.js' ) ]
 			},
-			// Settings always gets this plugin's own cleanup list: leave the unused bpl-tools default list out of the build.
-			{
-				test: /bpl-tools[\\/]Admin[\\/]Settings[\\/]index\.js$/,
-				enforce: 'pre',
-				use: [ path.resolve( __dirname, 'webpack/SettingsDefaultsLoader.js' ) ]
-			},
 			// The plugin never turns on bpl-tools Google Fonts: leave the unused fonts.googleapis.com link out of the build.
 			{
 				test: /bpl-tools[\\/]utils[\\/]getCSS\.js$/,
