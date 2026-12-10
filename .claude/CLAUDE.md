@@ -24,6 +24,12 @@ This folder is the **long-term development memory** for the `services-section` p
 - **Review-artifact fixes (2026-12-09):** frontend title/desc go through `src/utils/safeInlineHTML.js` (keep it); `webpack/FreeEditionLoader.js` removes the bpl-tools dashboard `isPremium` branches at build time (fails loudly if bpl-tools changes); shortcode column id is `services-section-shortcode-<id>` (no `window.copyBPlAdminShortcode`); `services/render.php` allow-lists `layout` and `absint`s columns; no `function_exists`/`class_exists` wrappers around own code; no en_US translation files. Font Awesome Free is 7.3.1 since 2026-12-10 (6.7.2 before; the user asked for 7). `includes/assets/css/font-awesome.min.css` is made by `.claude/tools/make-fa7-css.js` from FA's `css/all.min.css`: no v4compatibility @font-face; `.fa-arrow-turn-right` added to the `.fa-share` rule (6.4.2 alias); the FA 7 base rule edited in place to `width:var(--fa-width,auto)` without `text-align:center` (keeps the FA 6 icon width; `.fa-fw` keeps 1.25em + centre); `Font Awesome 6 Free/Brands` @font-face aliases; `.fa-vector-square` (removed in 7, offered by the old picker) shows `object-group`. Only the 3 `.woff2` files are bundled (FA 7 has no .ttf). Keep these compat parts when updating FA. **Review email fixes (2026-12-10):**
 - No request to api.bplugins.com: `webpack/BundledProductLoader.js` swaps the bpl-tools Pricing/FeatureCompare `fetch()` for `src/bplugins-admin/utils/bundledProduct.js` + `product-18628.json`. Keep it, and never add a remote call without opt-in.
 - No Our Plugins page (it installed and activated plugins): route removed, `displayOurPlugins: false`.
+- Dashboard feature lists follow readme.txt (RDM-1):
+  - `product-18628.json` Free = the readme's "Free Features" list.
+  - Pro = the Free rows + the readme's "Services Section Pro" list.
+  - `data.js` `proFeatures` = that Pro list.
+  - Never list a free control as Pro.
+  - Change all three together (see docs/07).
 - **No uninstall feature since 2026-12-10 (user's request):** no `uninstall.php`, no `inc/Ajax.php`, no dashboard Settings page/route/nav item (old `#/settings` → Welcome), no `deleteDataOnUninstall`/`uninstallNonce` in the dashboard data, no `SettingsDefaultsLoader`. Deleting the plugin leaves posts and options. Do not re-add it unless asked.
 
 **1.5.1 (2026-12-10):**

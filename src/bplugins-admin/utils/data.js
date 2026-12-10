@@ -255,14 +255,12 @@ export const welcomeInfo = (adminUrl = '') => ({
 	changelogsReadMoreLabel: 'View More Changelogs',
 
 	proFeatures: [
+		// Same items as the "Services Section Pro" list in readme.txt and the Pro-only rows of product-18628.json.
 		'8 extra blocks: Centered Circle, Elegant Cards, Feature Spotlight, Glow Cards, Layered Cards, Minimal Features, Ribbon Cards, Vertical Timeline',
-		'Padding & Spacing Controls',
-		'Border Customization (individual sides, radius options)',
-		'Animation Direction Settings (e.g., Layout 4)',
-		'Shadow Effects with hover transitions',
-		'Show/Hide Icon, Title and Description',
-		'Open in New Tab option',
-		'Opacity & Hover Opacity Controls',
+		'Advanced styling for the Services Section block: spacing, borders, shadows and typography',
+		'Show or hide the icon, title and description',
+		'Open links in a new tab',
+		'Sliding direction for Layout 4',
 	],
 });
 

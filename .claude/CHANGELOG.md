@@ -2,6 +2,20 @@
 
 Newest first. Each entry: date, what changed, files touched, docs updated.
 
+## 2026-12-10: Feature lists match readme.txt (RDM-1, version stays 1.5.1)
+- **Request:** fix RDM-1 in line with readme.txt so the issue does not come back.
+- **Problem:** "Decorative Border Layer in Layout 8" was Pro only, but free Layout 8 always shows that layer (`showBorderDiv` default true) and has a "Border Div Background" colour control. Three Pro rows ("Full Border & Radius Control", "Box Radius Customization", "Border Style, Width & Color") and the Welcome bullet "Border Customization (individual sides, radius options)" did not say which element they cover, while free has an icon border. "Circle Background Opacity" and "Hover Opacity Controls" were not in the readme.
+- `src/bplugins-admin/utils/product-18628.json`:
+  - Free = the readme's 9 "Free Features".
+  - Pro = those 9 rows + 5 Pro-only rows taken from the readme's "Services Section Pro" list.
+- `src/bplugins-admin/utils/data.js`: `proFeatures` (Welcome Pro box) = the same 5 items, with a comment pointing to the readme.
+- `npm run build`: only `build/admin-dashboard.{js,asset.php}` changed. No maps.
+- **Browser:**
+  - Feature Comparison: "5 features are exclusive to Pro"; the 9 free rows show ✓ in both columns.
+  - Pricing and Welcome show the 5 Pro items. No `&amp;` shown. No console errors. Test token deleted.
+- Docs: `docs/07-admin-dashboard.md` (rule: the feature lists follow readme.txt), `CLAUDE.md` hard facts.
+- Committed on `release/1.5.1`, merged into `main` and pushed. Git tag `1.5.1` moved to that merge. `services-section.zip` (48 files) is the same as this build. The user uploads it to SVN.
+
 ## 2026-12-10: Feature Comparison — typography is Pro, item linking is free (version stays 1.5.1)
 - **Request:** fix the two remaining Feature Comparison conflicts without changing the version.
 - `src/bplugins-admin/utils/product-18628.json`:

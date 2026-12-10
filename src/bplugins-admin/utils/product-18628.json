@@ -10,19 +10,39 @@
 			"description": null,
 			"features": [
 				{
-					"title": "Built-In Icon Library &amp; Image Upload",
-					"description": null
-				},
-				{
-					"title": "Ready-Made Service Templates",
-					"description": null
-				},
-				{
 					"title": "9 Layouts: Default and Layout 1 to Layout 8",
 					"description": null
 				},
 				{
+					"title": "9 Ready-Made Templates",
+					"description": null
+				},
+				{
+					"title": "Built-In Icon Library &amp; Image Upload",
+					"description": null
+				},
+				{
+					"title": "Responsive Columns for Desktop, Tablet &amp; Mobile",
+					"description": null
+				},
+				{
+					"title": "Section, Item &amp; Hover Backgrounds",
+					"description": null
+				},
+				{
 					"title": "Item Linking: Whole Item, Title or Button",
+					"description": null
+				},
+				{
+					"title": "Icon, Title, Description &amp; Link Colors (with Hover)",
+					"description": null
+				},
+				{
+					"title": "Layout Options: Circle, Sliding Background, Content Box, Card &amp; Border Accent Colors",
+					"description": null
+				},
+				{
+					"title": "Shortcode for Saved Sections",
 					"description": null
 				}
 			]
@@ -48,39 +68,23 @@
 			],
 			"features": [
 				{
-					"title": "Built-In Icon Library &amp; Image Upload",
-					"description": null
-				},
-				{
-					"title": "Ready-Made Service Templates",
-					"description": null
-				},
-				{
-					"title": "Custom Typography for Content",
-					"description": null
-				},
-				{
 					"title": "9 Layouts: Default and Layout 1 to Layout 8",
 					"description": null
 				},
 				{
-					"title": "Advanced Padding &amp; Spacing",
+					"title": "9 Ready-Made Templates",
 					"description": null
 				},
 				{
-					"title": "Full Border &amp; Radius Control",
+					"title": "Built-In Icon Library &amp; Image Upload",
 					"description": null
 				},
 				{
-					"title": "Directional Animation Settings",
+					"title": "Responsive Columns for Desktop, Tablet &amp; Mobile",
 					"description": null
 				},
 				{
-					"title": "Decorative Border Layer in Layout 8",
-					"description": null
-				},
-				{
-					"title": "Advanced Shadow &amp; Hover Effects",
+					"title": "Section, Item &amp; Hover Backgrounds",
 					"description": null
 				},
 				{
@@ -88,23 +92,35 @@
 					"description": null
 				},
 				{
-					"title": "Open Links in New Tab",
+					"title": "Icon, Title, Description &amp; Link Colors (with Hover)",
 					"description": null
 				},
 				{
-					"title": "Circle Background Opacity",
+					"title": "Layout Options: Circle, Sliding Background, Content Box, Card &amp; Border Accent Colors",
 					"description": null
 				},
 				{
-					"title": "Hover Opacity Controls",
+					"title": "Shortcode for Saved Sections",
 					"description": null
 				},
 				{
-					"title": "Box Radius Customization",
+					"title": "8 Extra Blocks: Centered Circle, Elegant Cards, Feature Spotlight, Glow Cards, Layered Cards, Minimal Features, Ribbon Cards &amp; Vertical Timeline",
 					"description": null
 				},
 				{
-					"title": "Border Style, Width &amp; Color",
+					"title": "Advanced Styling for the Services Section Block: Spacing, Borders, Shadows &amp; Typography",
+					"description": null
+				},
+				{
+					"title": "Show or Hide the Icon, Title &amp; Description",
+					"description": null
+				},
+				{
+					"title": "Open Links in a New Tab",
+					"description": null
+				},
+				{
+					"title": "Sliding Direction for Layout 4",
 					"description": null
 				}
 			]
