@@ -142,7 +142,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 The compiled JavaScript and CSS in `build/` are made with `@wordpress/scripts` (webpack) from human-readable source code that is public:
 
 * Plugin source: [github.com/bPlugins/services-section-wp](https://github.com/bPlugins/services-section-wp) – the `src/` folder holds the block and admin dashboard code; `package.json`, `webpack.config.js` and the `webpack/` folder hold the build setup. Each release is tagged there with its version number; the source of this release is the tag [1.5.1](https://github.com/bPlugins/services-section-wp/tree/1.5.1).
-* The shared bPlugins UI library that the source imports, **bpl-tools** (GPL): [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools/). Every file in `build/` of this release is built with [bpl-tools version 2.0.1](https://github.com/bPlugins/bpl-tools/tree/v2.0.1).
+* The shared bPlugins UI library that the source imports, **bpl-tools** (GPL): [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools/).
 
 To build: put the `bpl-tools` folder next to this plugin's folder (both inside `wp-content/plugins`), run `npm install` in both folders, then run `npm run build` in this plugin's folder.
 
