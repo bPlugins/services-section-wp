@@ -2,6 +2,20 @@
 
 Newest first. Each entry: date, what changed, files touched, docs updated.
 
+## 2026-12-10: Feature Comparison — typography is Pro, item linking is free (version stays 1.5.1)
+- **Request:** fix the two remaining Feature Comparison conflicts without changing the version.
+- `src/bplugins-admin/utils/product-18628.json`:
+  - Free plan: "Custom Typography for Content" removed. The free block has no typography control; it was a Pro control (`BControlPro`) since the first commit, and the readme lists it as Pro.
+  - Pro plan: "Flexible Item Linking Options" renamed to "Item Linking: Whole Item, Title or Button", the readme's wording.
+  - The same linking row is added to the Free plan, because the free block has a link per item and Link In (Service Element / Title / Button).
+- `npm run build`: only `build/admin-dashboard.{js,asset.php}` changed. No maps.
+- **Browser:**
+  - Typography is now "Pro only".
+  - Item Linking shows ✓ Free ✓ Pro.
+  - "11 features are exclusive to Pro".
+  - Pricing still renders. No console errors. Test token deleted.
+- Not committed. SVN 1.5.1 (r3857833) does not contain this change yet.
+
 ## 2026-12-10: Feature Comparison — layouts are free (matches readme)
 - **Request:** make the Pro-only "Layouts 2–8 with Pro Styles" row free, in line with readme.txt. Only this.
 - `src/bplugins-admin/utils/product-18628.json`: the Pro row "Layouts 2&ndash;8 with Pro Styles" is renamed "9 Layouts: Default and Layout 1 to Layout 8" (the readme's wording), and the same row is added to the Free plan, so the table shows ✓ Free ✓ Pro. Nothing else in the JSON changed.
