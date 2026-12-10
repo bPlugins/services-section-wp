@@ -164,7 +164,7 @@ No page, in the editor or on the frontend, loads a font from Google: the Google 
 
 == Credits ==
 
-* Font Awesome Free 6.7.2 icons and fonts (bundled) – Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT – https://fontawesome.com/license/free
+* Font Awesome Free 7.3.1 icons and fonts (bundled) – Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT – https://fontawesome.com/license/free
 * Lato and Roboto fonts used by the admin dashboard (bundled) – SIL Open Font License 1.1 – https://openfontlicense.org
 * JavaScript libraries compiled into `build/` (all MIT License): immer 10.1.1 (https://github.com/immerjs/immer), React Router 7.9.4 with react-router-dom (https://github.com/remix-run/react-router) and the `react-dom/client` entry of React DOM 18.3.1 (https://github.com/facebook/react; React itself comes from WordPress).
 
@@ -176,6 +176,7 @@ No page, in the editor or on the frontend, loads a font from Google: the Google 
 * **Improved:** Links in service titles and descriptions are checked after HTML entities are decoded, so encoded `javascript:` links are removed.
 * **Changed:** Services Section posts no longer appear in the site search (they have no page of their own and are shown through the shortcode).
 * **Improved:** Unused code and styles removed from the plugin and its build.
+* **Updated:** Bundled Font Awesome Free from 6.7.2 to 7.3.1 (WOFF2 fonts). Icons chosen before keep working and keep their size.
 
 = 1.5.0 - 07 December, 26 =
 * **Changed:** The plugin now contains only free code. All 9 layouts are selectable, and no feature is locked or checks a license.

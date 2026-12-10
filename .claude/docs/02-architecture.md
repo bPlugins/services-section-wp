@@ -19,7 +19,7 @@ services-section/
 │   ├── ssbPlugin/inc/AdminMenu.php        ServicesSection\AdminMenu: "Help & Demos" submenu container
 │   ├── ssbPlugin/inc/CustomColumn.php     ServicesSection\CustomColumn: ShortCode column in CPT list
 │   ├── ssbPlugin/inc/Ajax.php          ServicesSection\Ajax: uninstall-option AJAX only
-│   └── assets/css/font-awesome.min.css + webfonts/  Font Awesome 6.7.2 (brands/regular/solid)
+│   └── assets/css/font-awesome.min.css + webfonts/  Font Awesome 7.3.1 (brands/regular/solid .woff2; CSS made by .claude/tools/make-fa7-css.js)
 ├── languages/                 services-section.pot only (the empty en_US .po/.mo/.json copies were removed 2026-12-09)
 ├── src/
 │   ├── blocks/services/       Parent block (editor bundle entry; also imports ../service)

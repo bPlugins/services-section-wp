@@ -2,6 +2,38 @@
 
 Newest first. Each entry: date, what changed, files touched, docs updated.
 
+## 2026-12-10: Font Awesome Free 7.3.1 (from 6.7.2)
+- **Request:** use the latest Font Awesome (7), then check old users, style, functionality and UI. No commit or push was asked for.
+- **Files:**
+  - `includes/assets/css/font-awesome.min.css`: rebuilt from FA 7.3.1 `css/all.min.css` with the new `.claude/tools/make-fa7-css.js`.
+  - `includes/assets/webfonts/`: `fa-{brands-400,regular-400,solid-900}.woff2` added and the 3 `.ttf` removed (FA 7 ships only woff2; 254 KB instead of 705 KB).
+  - `includes/ssbPlugin/inc/Enqueue.php`: style version `7.3.1` (2 places).
+  - `readme.txt`: Credits line, plus one line in the 1.5.1 changelog. The same line is in `src/bplugins-admin/utils/data.js`.
+  - `build/admin-dashboard.{js,asset.php}`: `npm run build`, for the changelog line only.
+- **Compat parts in the CSS (for old content):**
+  - The FA 7 base rule is edited in place: `width:var(--fa-width,auto)` and no `text-align:center`, so icons keep their FA 6 width. `.fa-fw`/`.fa-width-fixed` keep 1.25em and centred. `.fa-li` and `.fa-stack-*` are untouched.
+  - `.fa-arrow-turn-right` is still an alias of `.fa-share`.
+  - The `Font Awesome 6 Free` and `Font Awesome 6 Brands` @font-face names stay available.
+  - `.fa-vector-square` shows `object-group`. The icon was removed in FA 7; the bpl-tools picker offered it until 2025-12-23.
+  - No v4compatibility font.
+- **Tests:**
+  - **UI capture** (editor + frontend + shortcode + admin), before vs after: 29,391 values compared, 77 differences. All 77 are expected:
+    - 50 font name "Font Awesome 6" → "7";
+    - 25 `::before` content with FA 7's empty alt text (`"" / ""`);
+    - 2 `.ttf` → `.woff2` URL.
+    - **No size, position or colour change** (rects within 1px).
+  - **Pixels:** only anti-aliasing and the small FA 7 redraw of the icons themselves (0.4–0.8% per screenshot), plus 1% on the Welcome page (new changelog line). The 10% inspector diff was a one-off 3px scroll artifact; a re-run differs only in the 25px icon preview.
+  - **6.7.2 vs 7.3.1 render test** at 40px:
+    - Saved classes (`fa-solid/fas/far/fab/fa`, `arrow-turn-right`, `fa-fw`, `fa-2x`, `fa-li`, `fa-stack`, gradient icon, centred block icon) keep exactly the same box.
+    - All 2,098 icons of the current picker render. 31 of them showed nothing with 6.7.2 and are now fixed, and 5 regular icons that had no glyph in 6.7.2 now have one.
+    - 573 icons have a slightly different natural width from the FA 7 redesign: 530 by at most 0.125em, 43 by more (max 0.5em).
+    - The old picker lists (2,025 icons) all render.
+    - 3 icons were merged by FA 7 (`headphones-simple`, `user-large-slash`, `handshake-simple-slash` now show their main icon).
+  - **Plugin Check** (packed, `--include-experimental`): no errors. PHP lint OK. Served woff2: `application/font-woff2`, 200.
+  - **Environment note:** `animated-text-block` was deactivated by someone else during the test. On page 241 its block is no longer above the services block, so the wrapper margin is 0 there. This has nothing to do with FA, and the plugin was not touched.
+  - **Clean-up:** auto-drafts 424, 426, 427, 429, 430 and 431 and the test session token deleted.
+- **Docs updated:** CLAUDE.md, docs/01, 02, 03, 10, 11, 13.
+
 ## 2026-12-10: Version 1.5.1 (remaining review-artifact items, release tag)
 - **Request:** fix the items still open in the review artifact, update the version, test old users/style/functionality/UI, then push to git.
 - **Version 1.5.1:** `plugin.php` header and `SERVICES_SECTION_VERSION`; readme `Stable tag` and the source link `tree/1.5.1`; new 1.5.1 changelog in the readme and `data.js` (the "Pricing bundled / Our Plugins removed" line moved there from 1.5.0, because SVN 1.5.0 did not contain it).

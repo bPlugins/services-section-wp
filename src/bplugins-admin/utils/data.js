@@ -172,6 +172,7 @@ export const welcomeInfo = (adminUrl = '') => ({
 				'<strong>Improved:</strong> Links in service titles and descriptions are checked after HTML entities are decoded, so encoded javascript: links are removed.',
 				'<strong>Changed:</strong> Services Section posts no longer appear in the site search (they have no page of their own and are shown through the shortcode).',
 				'<strong>Improved:</strong> Unused code and styles removed from the plugin and its build.',
+				'<strong>Updated:</strong> Bundled Font Awesome Free from 6.7.2 to 7.3.1 (WOFF2 fonts). Icons chosen before keep working and keep their size.',
 			]
 		},
 		{

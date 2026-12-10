@@ -18,7 +18,7 @@ class Enqueue {
      * on pages where the block is actually present.
      */
     function enqueueBlockAssets() {
-        wp_register_style( 'services-section-font-awesome', SERVICES_SECTION_DIR_URL . 'includes/assets/css/font-awesome.min.css', [], '6.7.2' );
+        wp_register_style( 'services-section-font-awesome', SERVICES_SECTION_DIR_URL . 'includes/assets/css/font-awesome.min.css', [], '7.3.1' );
     }
 
     /**
@@ -38,7 +38,7 @@ class Enqueue {
         global $typenow;
 
         if ( 'services_section' === $typenow ) {
-            wp_enqueue_style( 'services-section-font-awesome', SERVICES_SECTION_DIR_URL . 'includes/assets/css/font-awesome.min.css', [], '6.7.2' );
+            wp_enqueue_style( 'services-section-font-awesome', SERVICES_SECTION_DIR_URL . 'includes/assets/css/font-awesome.min.css', [], '7.3.1' );
 
             // Block styles reach the editor and its iframe through block.json, so they are not enqueued here.
 
