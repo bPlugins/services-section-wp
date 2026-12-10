@@ -10,7 +10,8 @@
  */
 // `.planBadge.isPro` is the "Pro Plan" badge of the Pro-edition dashboard (see webpack/FreeEditionLoader.js);
 // the free dashboard always renders `.planBadge.isFree`.
-const UNUSED_CLASSES = ['.labelPro', '.planBadge.isPro'];
+// `.bPlVideoModal` belongs to the bpl-tools onboarding video player, which this plugin does not use.
+const UNUSED_CLASSES = ['.labelPro', '.planBadge.isPro', '.bPlVideoModal'];
 
 // A rule without nested blocks: "selectors{declarations}", preceded by the start, "{" or "}".
 const RULE = /(?<=^|[{}])([^{}@][^{}]*)\{[^{}]*\}/g;

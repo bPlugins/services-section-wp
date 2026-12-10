@@ -12,13 +12,6 @@ export const layouts = [
   { label: __("Layout 8", "services-section"), value: "layout8" }
 ];
 
-export const animationDirectionOption = [
-  { label: __("Left", "services-section"), value: "left" },
-  { label: __("Right", "services-section"), value: "right" },
-  { label: __("Top", "services-section"), value: "top" },
-  { label: __("Bottom", "services-section"), value: "bottom" },
-]
-
  const linkPosition = [
   { label: __("Service Element", "services-section"), value: "service" },
   { label: __("Title", "services-section"), value: "title" },

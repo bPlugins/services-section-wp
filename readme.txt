@@ -2,7 +2,7 @@
 Contributors: bplugins, abuhayat, shihabshamim
 Tags: block, our service, services section, services template, service card
 Tested up to: 7.2
-Stable tag: 1.5.0
+Stable tag: 1.5.1
 Requires PHP: 7.4
 Requires at least: 6.5
 Donate link: https://www.buymeacoffee.com/abuhayat
@@ -141,7 +141,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 The compiled JavaScript and CSS in `build/` are made with `@wordpress/scripts` (webpack) from human-readable source code that is public:
 
-* Plugin source: [github.com/bPlugins/services-section-wp](https://github.com/bPlugins/services-section-wp) – the `src/` folder holds the block and admin dashboard code; `package.json`, `webpack.config.js` and the `webpack/` folder hold the build setup. Each release is tagged there with its version number; the source of this release is the tag [1.5.0](https://github.com/bPlugins/services-section-wp/tree/1.5.0).
+* Plugin source: [github.com/bPlugins/services-section-wp](https://github.com/bPlugins/services-section-wp) – the `src/` folder holds the block and admin dashboard code; `package.json`, `webpack.config.js` and the `webpack/` folder hold the build setup. Each release is tagged there with its version number; the source of this release is the tag [1.5.1](https://github.com/bPlugins/services-section-wp/tree/1.5.1).
 * The shared bPlugins UI library that the source imports, **bpl-tools** (GPL): [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools/). Every file in `build/` of this release is built with [bpl-tools version 2.0.1](https://github.com/bPlugins/bpl-tools/tree/v2.0.1).
 
 To build: put the `bpl-tools` folder next to this plugin's folder (both inside `wp-content/plugins`), run `npm install` in both folders, then run `npm run build` in this plugin's folder.
@@ -170,6 +170,13 @@ No page, in the editor or on the frontend, loads a font from Google: the Google 
 
 == Changelog ==
 
+= 1.5.1 - 10 December, 26 =
+* **Changed:** The Pricing and Feature Comparison pages use plan data bundled with the plugin, so the admin pages make no request to bplugins.com. The "Our Plugins" page, which could install and activate other plugins, was removed.
+* **Fixed:** When the plugin is deleted, the data shared with Services Section Pro is kept while Pro is installed, also when the plugin folder is a symlink.
+* **Improved:** Links in service titles and descriptions are checked after HTML entities are decoded, so encoded `javascript:` links are removed.
+* **Changed:** Services Section posts no longer appear in the site search (they have no page of their own and are shown through the shortcode).
+* **Improved:** Unused code and styles removed from the plugin and its build.
+
 = 1.5.0 - 07 December, 26 =
 * **Changed:** The plugin now contains only free code. All 9 layouts are selectable, and no feature is locked or checks a license.
 * **Removed:** Pro blocks, license activation and premium checks (Pro features ship in the separate Services Section Pro plugin).
@@ -183,7 +190,6 @@ No page, in the editor or on the frontend, loads a font from Google: the Google 
 * **Changed:** No upgrade card in the block settings, and the Plugins screen links and the Help & Demos menu item use the normal WordPress colours.
 * **Improved:** Safer output of service titles and descriptions, stricter checks of the layout and column values, and more accurate texts on the Help & Demos pages.
 * **Updated:** Bundled Font Awesome Free from 6.4.2 to 6.7.2. All icons chosen before keep working.
-* **Changed:** The Pricing and Feature Comparison pages use plan data bundled with the plugin, so the admin pages make no request to bplugins.com. The "Our Plugins" page, which could install and activate other plugins, was removed.
 
 = 1.4.8 - 02 December, 26 =
 * **New:** Added a Black Friday deal page with live sale prices; the promotional banner and plugin action link now open it.

@@ -27,7 +27,7 @@ services-section/
 │   ├── bplugins-admin/        Admin dashboard React app (dashboard.js) + CPT list helper (post.js)
 │   ├── components/ClipBoardCopy.js + ClipBoard.scss  Shortcode copier shown in the CPT editor
 │   ├── custom_css/_layout2..8.scss     Service layout SCSS partials (imported in services/style.scss)
-│   └── utils/                 data.js, options.js, themes.js, icons.js, sanitizeURL.js, functions.js
+│   └── utils/                 data.js, options.js, themes.js, icons.js, sanitizeURL.js, safeInlineHTML.js, cssSafe.js, hoverBG.js (functions.js deleted 2026-12-10)
 └── build/                     Compiled output (committed). PHP registers build/blocks/services + build/blocks/service
 ```
 
@@ -40,7 +40,7 @@ Sibling dependency: `../bpl-tools/` (shared bPlugins component, utility and admi
 ## Boot sequence (PHP)
 1. `plugin.php`
    - No Pro guard since 2026-12-09: the free code always loads, so the free plugin and Services Section Pro can both be active. The guard added on 2026-12-06 stopped everything from loading when `services-section-pro/plugin.php` was active; it was removed on request. Conflicts when both are active: docs/10 #32.
-   - Defines `SERVICES_SECTION_VERSION` (`'1.5.0'`), `SERVICES_SECTION_DIR_URL`, `SERVICES_SECTION_DIR_PATH`.
+   - Defines `SERVICES_SECTION_VERSION` (`'1.5.1'`), `SERVICES_SECTION_DIR_URL`, `SERVICES_SECTION_DIR_PATH`.
    - Requires `ssbPlugin/plugin.php` (the Deal and promo-banner requires were removed on 2026-12-06).
    - Adds plugin action links: "Help & Demos", then "Upgrade to Pro" (always; the BFCM deal branch and the `SSB_PromoBanner::is_pro_active()` check went on 2026-12-06).
 2. `ssbPlugin/plugin.php` instantiates `ServicesSection\Init`, `AdminMenu`, `Enqueue`, `ShortCode`, `CustomColumn` and `Ajax`.

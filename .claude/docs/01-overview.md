@@ -9,7 +9,7 @@
 |---|---|
 | Plugin name | Services Section - Block |
 | Folder | `services-section/` (main file `plugin.php`) |
-| Version | 1.5.0 (`plugin.php` header, `SERVICES_SECTION_VERSION`, readme Stable tag) |
+| Version | 1.5.1 (`plugin.php` header, `SERVICES_SECTION_VERSION`, readme Stable tag) |
 | Author | bPlugins (package.json author: Wasek Bellah) |
 | Text domain | `services-section` |
 | Requires | WP 6.5+, PHP 7.4+; tested up to 7.2 |

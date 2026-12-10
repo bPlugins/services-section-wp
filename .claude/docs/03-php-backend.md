@@ -3,7 +3,7 @@
 ## Constants (plugin.php)
 | Constant | Value |
 |---|---|
-| `SERVICES_SECTION_VERSION` | `'1.5.0'` (the `localhost` → `time()` branch was removed on 2026-12-07) |
+| `SERVICES_SECTION_VERSION` | `'1.5.1'` (the `localhost` → `time()` branch was removed on 2026-12-07) |
 | `SERVICES_SECTION_DIR_URL` | `plugin_dir_url(__FILE__)` |
 | `SERVICES_SECTION_DIR_PATH` | `plugin_dir_path(__FILE__)` |
 

@@ -4,6 +4,7 @@ Found during exploration on 2026-12-05. Items that the Pro cleanup (same day) fi
 "Verify" means the finding comes from reading the code and should be confirmed in a running site.
 
 ## Functional
+33. 🟡 **A raw control character (e.g. a tab) in a service title or description stops that card from rendering on the frontend** (found 2026-12-10). The `data-attributes` JSON then contains the raw character and the card stays empty, with no console error (cause not confirmed; most likely the JSON parse fails). Reproduced with a title saved through `wp_insert_post` with `&#x09;`, which kses turned into a real tab. Present in the 1.5.0 build too (tested by swapping `build/blocks/service/view.js` back), so it is not a 1.5.1 regression. Normal editor input is unlikely to contain it. Possible fix: escape control characters when printing `data-attributes`, or parse inside try/catch and strip them.
 5. 🟡 **Fragile hydration order in service/view.js.** It `JSON.parse`s the parent's `data-attributes` *outside* the try/catch. services/view.js
    removes that attribute after mounting. This works only because the child script's DOMContentLoaded listener is registered first. If the order flips, all items crash.
 7. 🟡 **`circleBefore` default is malformed** in `service/block.json`: `bg`, `opacity`, `hovOpacity` and `border` sit outside `default`, so the stored default is only `{width,height}`. JS fallbacks hide this only while the attribute is undefined.

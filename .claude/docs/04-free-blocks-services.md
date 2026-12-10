@@ -17,7 +17,7 @@ src/blocks/service/
   Components/Common/{Style.js, Single/Icon.js, ServiceLink/ServiceLink.js, Layouts/<Default|Layout2..8>/*.js}
 src/custom_css/_layout2..8.scss     (imported inside .wp-block-services-section-service in services/style.scss)
 src/utils/data.js                   prefix 'ssbServices', childPrefix 'ssbService', handleLayoutAttributes()
-src/utils/options.js                layouts, animationDirectionOption, filteredLinkPosition(), getBgCSS
+src/utils/options.js                layouts, filteredLinkPosition() (animationDirectionOption and getBgCSS removed 2026-12-10, unused)
 src/utils/themes.js                 9 template presets (toolbar picker), no isPro flags
 ```
 
@@ -94,7 +94,7 @@ Link Settings. The destructure defaults (contentBox/circleBefore objects) were i
 Supports: `align:false`, `reusable:false`, `html:false`. `save: () => null`. The child gets `layout` from its parent through
 `withSelect` in the editor, and from the parent's `data-attributes` on the frontend.
 
-Title and desc are edited inline with `RichText`. On the frontend they are output with `dangerouslySetInnerHTML` through `src/utils/safeInlineHTML.js` (2026-12-09): bpl-tools `escapeHTML` (b, strong, i, em, span, a, br allowed) plus a second pass that keeps only quoted style/href/target/rel/class attributes and drops unsafe `href` protocols (sanitizeURL). Normal content renders the same; unquoted `on*` attributes and `javascript:` links are removed. `services/render.php` allow-lists `layout` (default, layout1–8) and `absint`s the column counts.
+Title and desc are edited inline with `RichText`. On the frontend they are output with `dangerouslySetInnerHTML` through `src/utils/safeInlineHTML.js` (2026-12-09): bpl-tools `escapeHTML` (b, strong, i, em, span, a, br allowed) plus a second pass that keeps only quoted style/href/target/rel/class attributes and drops unsafe `href` protocols (sanitizeURL). Normal content renders the same; unquoted `on*` attributes and `javascript:` links are removed. Since 1.5.1 the `href` is checked after HTML entities are decoded (a textarea decodes them like the browser), so `javascript&colon;`, `&#106;avascript:` and `jav&#x09;ascript:` are removed too; the kept attribute text is unchanged. `services/render.php` allow-lists `layout` (default, layout1–8) and `absint`s the column counts.
 
 ## The 8 service layouts (Components/Common/Layouts), all kept
 | Layout | Markup | Specifics |

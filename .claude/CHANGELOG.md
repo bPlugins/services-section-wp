@@ -2,6 +2,31 @@
 
 Newest first. Each entry: date, what changed, files touched, docs updated.
 
+## 2026-12-10: Version 1.5.1 (remaining review-artifact items, release tag)
+- **Request:** fix the items still open in the review artifact, update the version, test old users/style/functionality/UI, then push to git.
+- **Version 1.5.1:** `plugin.php` header and `SERVICES_SECTION_VERSION`; readme `Stable tag` and the source link `tree/1.5.1`; new 1.5.1 changelog in the readme and `data.js` (the "Pricing bundled / Our Plugins removed" line moved there from 1.5.0, because SVN 1.5.0 did not contain it).
+- **Code:**
+  - `src/utils/safeInlineHTML.js`: `href` checked after entity decoding.
+  - `includes/ssbPlugin/inc/ShortCode.php`: `exclude_from_search => true`.
+  - New `webpack/SettingsDefaultsLoader.js` + rule in `webpack.config.js`.
+  - `webpack/StripUnusedCssRulesPlugin.js`: `.bPlVideoModal`.
+  - `.distignore`: `package-lock.json`.
+  - Deleted `src/utils/functions.js`, plus `titleIcon`/`iconColor` (`src/utils/icons.js`) and `animationDirectionOption` (`src/utils/options.js`).
+- **Not changed:**
+  - Demo URL `services-sectio-vertical-timeline-block` (unverified, captcha).
+  - No CI workflow (PROC-4, not a WordPress.org requirement).
+  - No GitHub release (gh is not logged in; the tag exists).
+- **Build:** `npm run build`. Changed: `admin-dashboard.{js,css,asset.php}`, `blocks/service/view.{js,asset.php}` and `blocks/services/index.{js,asset.php}`. Unchanged: `services/view.js`, `admin-post.*` and all CSS of the blocks. In `build/`: 0 × api.bplugins.com, wp/v2/plugins, api.wordpress.org, "tracking and analytics", googleapis; 0 `.bPlVideoModal` CSS rules.
+- **Tests:**
+  - UI capture editor + frontend + admin, before vs after: 29,390 values, **no difference**, 59 screenshots identical.
+  - Sanitizer in Chromium: 7 encoded/unsafe payloads removed. 8 normal links (`&amp;` query, mailto, tel, relative, `#hash`, empty, style/class span, entity in path) keep byte-identical output.
+  - Frontend test page: encoded `javascript:` links have no `href`, normal links stay, no alert, no JS error.
+  - Site search no longer lists a `services_section` post (`exclude_from_search` true).
+  - Plugin Check (packed plugin, `--include-experimental`): no errors. PHP lint: 19 files OK. ESLint OK. debug.log: 0 new lines.
+  - Found and recorded (pre-existing, also in 1.5.0): a raw tab in a title stops the card from rendering (docs/10 #33).
+  - Clean-up: test pages/posts 419–421, auto-drafts 415–418 and the test session token deleted.
+- **Docs updated:** CLAUDE.md, docs/01, 02, 03, 04, 06, 09, 10.
+
 ## 2026-12-10: WordPress.org review email fixes (phoning home, WP_PLUGIN_DIR, changing active plugins)
 - **Request:** fix the 3 issues of the review email without breaking old users, style, functionality or UI; test; report. No version change and no commit were asked for (the email wants a new version for SVN: the user decides). Report: [WPORG-EMAIL-3-ISSUES-FIX-REPORT-2026-12-10.md](WPORG-EMAIL-3-ISSUES-FIX-REPORT-2026-12-10.md).
 - **1. Phoning home:**
