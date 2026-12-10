@@ -49,6 +49,12 @@ module.exports = {
 				enforce: 'pre',
 				use: [ path.resolve( __dirname, 'webpack/FreeEditionLoader.js' ) ]
 			},
+			// Pricing and Feature Comparison use the bundled product data instead of fetching it from api.bplugins.com.
+			{
+				test: /bpl-tools[\\/]Admin[\\/](Pricing|FeatureCompare)[\\/]index\.js$/,
+				enforce: 'pre',
+				use: [ path.resolve( __dirname, 'webpack/BundledProductLoader.js' ) ]
+			},
 			// The plugin never turns on bpl-tools Google Fonts: leave the unused fonts.googleapis.com link out of the build.
 			{
 				test: /bpl-tools[\\/]utils[\\/]getCSS\.js$/,

@@ -10,7 +10,8 @@ export const dashboardInfo = (info) => {
 		description: 'Use Services Section Block to provide services of your business to clients with customizable settings.',
 		slug,
 		version,
-		displayOurPlugins: true,
+		// No "Our Plugins" button or page (it installed and activated other plugins, which WordPress.org does not allow).
+		displayOurPlugins: false,
 		media: {
 			// Bundled with the plugin, so the dashboard loads no remote media: logo.png and services-section.svg are the same files
 			// browsers got from ps.w.org/services-section/assets/icon-128x128.png and icon.svg. (The remote "banner" entry was
@@ -176,6 +177,7 @@ export const welcomeInfo = (adminUrl = '') => ({
 				'<strong>Improved:</strong> Plugin code uses the services_section prefix, and all admin strings can be translated.',
 				'<strong>Changed:</strong> No upgrade card in the block settings; the Plugins screen links and the Help & Demos menu item use the normal WordPress colours.',
 				'<strong>Improved:</strong> Safer output of service titles and descriptions, stricter checks of the layout and column values, and more accurate texts on the Help & Demos pages.',
+				'<strong>Changed:</strong> The Pricing and Feature Comparison pages use plan data bundled with the plugin, so the admin pages make no request to bplugins.com. The "Our Plugins" page, which could install and activate other plugins, was removed.',
 			]
 		},
 		{

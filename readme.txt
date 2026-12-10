@@ -148,12 +148,9 @@ To build: put the `bpl-tools` folder next to this plugin's folder (both inside `
 
 == External services ==
 
-This plugin connects to the following external services, all from its own admin pages. Nothing is sent from the visitor-facing pages of your site.
+This plugin does not contact any external service by itself. The admin pages only contain links: an external site is opened only when an administrator clicks one of the links below. Nothing is sent from the visitor-facing pages of your site.
 
-**bPlugins product API (api.bplugins.com)**
-Used to show current prices and plan details on the plugin's admin pages *Help & Demos → Pricing* and *Feature Comparison*.
-When an administrator opens one of these pages, the browser requests the public product data of this plugin (plugin ID 18628). No personal data is sent. Like any browser request, it reveals the administrator's IP address, browser user agent and, through the browser's Referer/Origin headers, your site's address.
-Provided by bPlugins: [Terms of Service](https://bplugins.com/terms-of-service/), [Privacy Policy](https://bplugins.com/privacy-policy/).
+The prices and plan details on the admin pages *Help & Demos → Pricing* and *Feature Comparison* are bundled with the plugin; these pages make no request to bplugins.com or any other server.
 
 **Freemius Checkout (checkout.freemius.com)**
 The buy buttons on the Pricing and Feature Comparison pages are links that open the Freemius hosted checkout page in a new browser tab, to complete a purchase of the Pro plugin. No Freemius script is included in the plugin, and nothing is sent before an administrator clicks a buy button. The data entered in the checkout is sent to Freemius.
@@ -162,10 +159,6 @@ The buy buttons on the Pricing and Feature Comparison pages are links that open 
 **bBlocks demo site (bblockswp.com)**
 Each card on the *Help & Demos → Demos* admin page is a link that opens a live demo on bblockswp.com in a new browser tab. The dashboard itself never loads the demo site (no frame), so nothing is sent to bblockswp.com unless an administrator clicks a demo card. After the click the browser opens the demo page like any other website, which reveals the administrator's IP address and browser user agent; the link uses `rel="noopener noreferrer"`, so your site's address is not sent as the referrer.
 [bPlugins Terms of Service](https://bplugins.com/terms-of-service/), [bPlugins Privacy Policy](https://bplugins.com/privacy-policy/).
-
-**WordPress.org (ps.w.org, api.wordpress.org)**
-The *Our Plugins* admin page lists bPlugins plugins from the WordPress.org plugins API and shows their icons from the WordPress.org plugin directory. This plugin's own icon on the admin pages is bundled with the plugin. Like any browser request, these requests reveal the administrator's IP address, browser user agent and, through the browser's Referer header, your site's address.
-[WordPress.org Privacy Policy](https://wordpress.org/about/privacy/).
 
 No page, in the editor or on the frontend, loads a font from Google: the Google Fonts link of the bundled bpl-tools library is left out of this plugin's build.
 
@@ -190,6 +183,7 @@ No page, in the editor or on the frontend, loads a font from Google: the Google 
 * **Changed:** No upgrade card in the block settings, and the Plugins screen links and the Help & Demos menu item use the normal WordPress colours.
 * **Improved:** Safer output of service titles and descriptions, stricter checks of the layout and column values, and more accurate texts on the Help & Demos pages.
 * **Updated:** Bundled Font Awesome Free from 6.4.2 to 6.7.2. All icons chosen before keep working.
+* **Changed:** The Pricing and Feature Comparison pages use plan data bundled with the plugin, so the admin pages make no request to bplugins.com. The "Our Plugins" page, which could install and activate other plugins, was removed.
 
 = 1.4.8 - 02 December, 26 =
 * **New:** Added a Black Friday deal page with live sale prices; the promotional banner and plugin action link now open it.

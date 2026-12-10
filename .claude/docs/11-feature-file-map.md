@@ -3,7 +3,7 @@
 | Feature / question | Where |
 |---|---|
 | Plugin bootstrap, constants | `plugin.php` |
-| Is the Pro plugin active? | Not checked since 2026-12-09: the free plugin always loads and both can be active (docs/10 #23). `uninstall.php` still keeps the data while the Pro folder exists. |
+| Is the Pro plugin active? | Not checked since 2026-12-09: the free plugin always loads and both can be active (docs/10 #32). `uninstall.php` still keeps the data while the Pro folder exists. |
 | Block registration (services + service) | `includes/ssbPlugin/inc/Init.php` → `registerBlocks()` |
 | Block category "Services Section" | `Init.php` → `registerBlockCategory()` |
 | Font Awesome loading | `includes/ssbPlugin/inc/Enqueue.php` (`fontAwesome` handle) + `services/block.json` style |
@@ -12,6 +12,8 @@
 | `[services_section id]` rendering | `ShortCode.php` → `renderShortcode()`, `displayContent()` |
 | ShortCode column in the posts list | `inc/CustomColumn.php` + `src/bplugins-admin/post.js` |
 | Uninstall toggle AJAX | `inc/Ajax.php` → `saveUninstallOption()` |
+| Pricing / Feature Comparison prices (bundled, no remote request) | `src/bplugins-admin/utils/product-18628.json` + `bundledProduct.js`, swapped in by `webpack/BundledProductLoader.js` |
+| Uninstall: keep data while Pro is installed | `uninstall.php` → `file_exists( WP_PLUGIN_DIR . '/services-section-pro/plugin.php' )` |
 | "Help & Demos" page container + data-info | `inc/AdminMenu.php` |
 | Dashboard React app and routes | `src/bplugins-admin/dashboard.js`, `Components/App.js`, `Components/Layout.js` |
 | Dashboard texts, demos, pricing | `src/bplugins-admin/utils/data.js` |

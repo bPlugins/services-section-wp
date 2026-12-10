@@ -67,7 +67,7 @@ Found during exploration on 2026-12-05. Items that the Pro cleanup (same day) fi
 ## Not fixed in the 1.5.0 review pass (see the fix report)
 - Toolbar deprecation from bpl-tools `BplBlockPreview` (shared library).
 - `__experimentalUnitControl` (no stable replacement).
-- bpl-tools api.bplugins.com pricing fetch (disclosed in the readme).
+- ~~bpl-tools api.bplugins.com pricing fetch~~: fixed on 2026-12-10, the plan data is bundled (docs/07).
 - Legacy frontend Google font for old typography (kept for old designs, disclosed).
 - ℹ️ Orphaned options `ssbBlocks`, `ssbUtils` may stay in existing databases (unused, harmless).
 - ℹ️ `immer` is still in package.json although unused.
